@@ -23,6 +23,7 @@
     { name: 'VORTEX', file: 'vortex.min.js' },
     { name: 'WARP', file: 'warp.min.js' },
     { name: 'WEB', file: 'web.min.js' },
+    { name: 'BOMBS', file: 'bombs.min.js' },
   ];
   // List box below the title lettering, 4 rows; hint box under it
   const BX1 = 60,
