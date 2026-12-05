@@ -21,7 +21,18 @@
     msb: true,
     buffer: E.toArrayBuffer(E.memoryArea(0x10000000 + 32768, 30000)),
   });
-  G.flip = () => Pip.blitImage(G, 40, 11);
+  // The title image is 400x320, the full height of the display: its middle
+  // 300 rows go in G, and the 11 rows above G and the 9 rows below it are
+  // kept in two small strips that are shown along with G while the title
+  // screen is up.
+  let edge;
+  G.flip = () => {
+    Pip.blitImage(G, 40, 11);
+    if (edge) {
+      Pip.blitImage(edge[0], 40, 0);
+      Pip.blitImage(edge[1], 40, 311);
+    }
+  };
 
   // Everything is drawn at least 8px inside the buffer, clear of the rounded
   // screen bezel. The answer lists are held in `let` so Pip.remove can release
@@ -100,32 +111,52 @@
     Pip.audioStartVar(Pip.audioBuiltin(name));
   }
 
-  // 400x300 2bpp title image streamed straight into the screen buffer
-  function drawTitleBg() {
-    const f = E.openFile('USER/MAGIC_8_BALL/title.bin', 'r');
-    const a = new Uint8Array(G.buffer);
-    let o = 0;
-    let b = f.read(2048);
-    while (b) {
+  // Reads the next n bytes of an open file into an ArrayBuffer
+  function readInto(f, buf, n) {
+    const a = new Uint8Array(buf);
+    let o = 0,
+      b;
+    while (o < n && (b = f.read(Math.min(2048, n - o)))) {
       a.set(b, o);
       o += b.length;
-      b = f.read(2048);
     }
+  }
+
+  // 400x320 2bpp title image: the strip above G, G itself, the strip below
+  function drawTitleBg() {
+    const f = E.openFile('USER/MAGIC_8_BALL/title.bin', 'r');
+    edge = [
+      Graphics.createArrayBuffer(400, 11, 2, { msb: true }),
+      Graphics.createArrayBuffer(400, 9, 2, { msb: true }),
+    ];
+    readInto(f, edge[0].buffer, 1100);
+    readInto(f, G.buffer, 30000);
+    readInto(f, edge[1].buffer, 900);
     f.close();
+  }
+
+  // Blanks the strips above and below G and lets them go
+  function edgesOff() {
+    if (!edge) return;
+    edge[0].clear();
+    edge[1].clear();
+    Pip.blitImage(edge[0], 40, 0);
+    Pip.blitImage(edge[1], 40, 311);
+    edge = undefined;
   }
 
   // Classic / Plus boxes over the title image; the selected one is filled
   function drawTitle() {
     'ram';
     for (let i = 0; i < 2; i++) {
-      const y = 196 + i * 49;
+      const y = 197 + i * 49;
       const on = titleSelection === i;
-      G.setColor(on ? 3 : 0).fillRect(240, y, 360, y + 40);
-      G.setColor(on ? 3 : 2).drawRect(240, y, 360, y + 40);
+      G.setColor(on ? 3 : 0).fillRect(206, y, 326, y + 40);
+      G.setColor(on ? 3 : 2).drawRect(206, y, 326, y + 40);
       G.setColor(on ? 0 : 3)
         .setFontMonofonto23()
         .setFontAlign(0, 0)
-        .drawString(i ? 'Plus' : 'Classic', 300, y + 20);
+        .drawString(i ? 'Plus' : 'Classic', 266, y + 20);
     }
     G.flip();
   }
@@ -214,6 +245,7 @@
       drawTitle();
     } else {
       click('OK');
+      edgesOff();
       mode = titleSelection + 1;
       idx = mode === 1 ? rnd(20) : rnd(C.ANSWERS.length);
       drawBall(0, 0, idx);
@@ -250,7 +282,7 @@
     Pip.removeListener('knob2', onKnob2);
     Pip.removeListener('torch', onTorch);
     Pip.audioStop();
-    G = C = cache = undefined;
+    G = C = cache = edge = undefined;
     g.clear();
   }
   Pip.remove = unhook;

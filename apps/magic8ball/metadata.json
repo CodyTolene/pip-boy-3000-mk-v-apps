@@ -2,7 +2,7 @@
   "id": "magic8ball",
   "name": "Magic 8 Ball+",
   "author": "@Theeohn",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "A classic and an updated Magic 8 Ball, all 20 original and plenty of new responses. Plus a few rare responses if you keep asking! Spin or press a wheel to get a new answer!",
   "icon": "assets/magic8ball.png",
   "previews": [],

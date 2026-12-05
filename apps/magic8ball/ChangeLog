@@ -1,3 +1,7 @@
+1.0.1
+https://github.com/CodyTolene/pip-boy-3000-mk-v-apps/pull/
+- The title image now fills the screen from the very top to the very bottom, with the Classic and Plus boxes placed over it as on the 3000a.
+
 1.0.0
 https://github.com/CodyTolene/pip-boy-3000-mk-v-apps/pull/
 - Add new app. Pip-Boy 3000 Mk V port of the Magic 8 Ball+ 3000a holotape (https://github.com/Theeohn/Magic-8-Ball-3000a).
