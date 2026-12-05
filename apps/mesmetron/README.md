@@ -39,7 +39,7 @@ screen, edge to edge.
 
 | Screensaver | Variants                                   |
 | ----------- | ------------------------------------------ |
-| BOMBS       | Light drop, steady drop, heavy barrage     |
+| BOMBS       | Heavy barrage, light drop, steady drop     |
 | BOUNCER     | Clock, RobCo logo, roach                   |
 | BURST       | Slow, medium, fast                         |
 | FIREWORKS   | 3, 4 or 5 shells in the air at once        |
