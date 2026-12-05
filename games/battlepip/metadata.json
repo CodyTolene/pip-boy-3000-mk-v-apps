@@ -1,0 +1,59 @@
+{
+  "id": "battlepip",
+  "name": "Battle-Pip",
+  "author": "@Theeohn",
+  "version": "1.0.0",
+  "description": "Place your airships, and blow up the enemies with the fog of war hiding them from you!",
+  "icon": "assets/battlepip.png",
+  "previews": [],
+  "tags": "game,strategy",
+  "type": "app",
+  "readme": "README.md",
+  "storage": [
+    {
+      "name": "USER/battlepip.js",
+      "url": "app.min.js"
+    },
+    {
+      "name": "USER/BATTLEPIP/title.bin",
+      "url": "assets/title.bin"
+    },
+    {
+      "name": "USER/BATTLEPIP/title.wav",
+      "url": "assets/title.wav"
+    },
+    {
+      "name": "USER/BATTLEPIP/sonar1.wav",
+      "url": "assets/sonar1.wav"
+    },
+    {
+      "name": "USER/BATTLEPIP/sonar2.wav",
+      "url": "assets/sonar2.wav"
+    },
+    {
+      "name": "USER/BATTLEPIP/hit.wav",
+      "url": "assets/hit.wav"
+    },
+    {
+      "name": "USER/BATTLEPIP/miss.wav",
+      "url": "assets/miss.wav"
+    },
+    {
+      "name": "USER/BATTLEPIP/win.wav",
+      "url": "assets/win.wav"
+    },
+    {
+      "name": "USER/BATTLEPIP/lose.wav",
+      "url": "assets/lose.wav"
+    },
+    {
+      "name": "USER/BATTLEPIP/gowin.wav",
+      "url": "assets/gowin.wav"
+    },
+    {
+      "name": "USER/BATTLEPIP/golose.wav",
+      "url": "assets/golose.wav"
+    }
+  ],
+  "storageOptional": []
+}
