@@ -2,7 +2,7 @@
   "id": "mesmetron",
   "name": "Mesmetron",
   "author": "@Theeohn",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Screensavers of all kinds rendered locally, no videos. Modular so you can make and add your own!",
   "icon": "assets/mesmetron.png",
   "previews": [],
@@ -57,6 +57,10 @@
     {
       "name": "USER/MESMETRON/web.min.js",
       "url": "assets/web.min.js"
+    },
+    {
+      "name": "USER/MESMETRON/bombs.min.js",
+      "url": "assets/bombs.min.js"
     },
     {
       "name": "USER/MESMETRON/title.bin",

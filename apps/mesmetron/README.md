@@ -47,6 +47,7 @@ Each one has three variants on the right wheel.
 | VORTEX      | Triangles, squares, pentagons              |
 | WARP        | Slow, medium, fast                         |
 | WEB         | Atomic orbits, twisting helix, starburst   |
+| BOMBS       | Light drop, steady drop, heavy barrage     |
 
 ### Make Your Own
 

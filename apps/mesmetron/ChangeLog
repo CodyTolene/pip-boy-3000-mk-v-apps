@@ -1,3 +1,7 @@
+1.1.0
+https://github.com/CodyTolene/pip-boy-3000-mk-v-apps/pull/
+- Add the BOMBS screensaver: bombs falling at a slant on a black screen, each at its own speed. Variants: light drop, steady drop, heavy barrage.
+
 1.0.0
 https://github.com/CodyTolene/pip-boy-3000-mk-v-apps/pull/
 - Add new app. Pip-Boy 3000 Mk V port of the Mesmetron 3000a holotape.
