@@ -1,0 +1,17 @@
+1.1.2
+https://github.com/CodyTolene/pip-boy-3000-mk-v-apps/pull/
+- Pressing the power button now restarts the Pip-Boy, like the official apps, instead of just turning the screen off. The app puts back the settings it changed first.
+
+1.1.1
+https://github.com/CodyTolene/pip-boy-3000-mk-v-apps/pull/
+- Fix the BOMBS screensaver showing a black screen.
+- The title image and every screensaver now fill the whole screen, top to bottom.
+- Sort the screensaver list alphabetically.
+
+1.1.0
+https://github.com/CodyTolene/pip-boy-3000-mk-v-apps/pull/
+- Add the BOMBS screensaver: bombs falling at a slant on a black screen, each at its own speed. Variants: light drop, steady drop, heavy barrage.
+
+1.0.0
+https://github.com/CodyTolene/pip-boy-3000-mk-v-apps/pull/
+- Add new app. Pip-Boy 3000 Mk V port of the Mesmetron 3000a holotape.
