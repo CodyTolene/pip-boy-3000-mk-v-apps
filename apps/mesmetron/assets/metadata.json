@@ -1,0 +1,79 @@
+{
+  "id": "mesmetron",
+  "name": "Mesmetron",
+  "author": "@Theeohn",
+  "version": "1.0.0",
+  "description": "Screensavers of all kinds rendered locally, no videos. Modular so you can make and add your own!",
+  "icon": "assets/mesmetron.png",
+  "previews": [],
+  "tags": "screensaver,fun",
+  "type": "app",
+  "readme": "README.md",
+  "storage": [
+    {
+      "name": "USER/mesmetron.js",
+      "url": "app.min.js"
+    },
+    {
+      "name": "USER/MESMETRON/title.min.js",
+      "url": "assets/title.min.js"
+    },
+    {
+      "name": "USER/MESMETRON/bouncer.min.js",
+      "url": "assets/bouncer.min.js"
+    },
+    {
+      "name": "USER/MESMETRON/fireworks.min.js",
+      "url": "assets/fireworks.min.js"
+    },
+    {
+      "name": "USER/MESMETRON/burst.min.js",
+      "url": "assets/burst.min.js"
+    },
+    {
+      "name": "USER/MESMETRON/matrix.min.js",
+      "url": "assets/matrix.min.js"
+    },
+    {
+      "name": "USER/MESMETRON/ribbon.min.js",
+      "url": "assets/ribbon.min.js"
+    },
+    {
+      "name": "USER/MESMETRON/spiral.min.js",
+      "url": "assets/spiral.min.js"
+    },
+    {
+      "name": "USER/MESMETRON/shapes.min.js",
+      "url": "assets/shapes.min.js"
+    },
+    {
+      "name": "USER/MESMETRON/vortex.min.js",
+      "url": "assets/vortex.min.js"
+    },
+    {
+      "name": "USER/MESMETRON/warp.min.js",
+      "url": "assets/warp.min.js"
+    },
+    {
+      "name": "USER/MESMETRON/web.min.js",
+      "url": "assets/web.min.js"
+    },
+    {
+      "name": "USER/MESMETRON/title.bin",
+      "url": "assets/title.bin"
+    },
+    {
+      "name": "USER/MESMETRON/wild.wav",
+      "url": "assets/wild.wav"
+    },
+    {
+      "name": "USER/MESMETRON/rc.json",
+      "url": "assets/rc.json"
+    },
+    {
+      "name": "USER/MESMETRON/roach.json",
+      "url": "assets/roach.json"
+    }
+  ],
+  "storageOptional": []
+}
