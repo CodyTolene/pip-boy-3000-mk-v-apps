@@ -22,7 +22,18 @@
     msb: true,
     buffer: E.toArrayBuffer(E.memoryArea(0x10000000 + 32768, 30000)),
   });
-  G.flip = () => Pip.blitImage(G, 40, 11);
+  // The title image is 400x320, the full height of the display: its middle
+  // 300 rows go in G, and the 11 rows above G and the 9 rows below it are
+  // kept in two small strips that are shown along with G while the title
+  // screen is up.
+  let edge;
+  G.flip = () => {
+    Pip.blitImage(G, 40, 11);
+    if (edge) {
+      Pip.blitImage(edge[0], 40, 0);
+      Pip.blitImage(edge[1], 40, 311);
+    }
+  };
 
   // Keep the Pip-Boy awake during a game; restored on exit.
   const idle = settings.idleTimeout;
@@ -213,22 +224,42 @@
       G.drawString(lines[i], C.RX, startY + i * lh);
   }
 
-  // 400x300 2bpp image streamed straight into the screen buffer
+  // Reads the next n bytes of an open file into an ArrayBuffer
+  function readInto(f, buf, n) {
+    const a = new Uint8Array(buf);
+    let o = 0,
+      b;
+    while (o < n && (b = f.read(Math.min(2048, n - o)))) {
+      a.set(b, o);
+      o += b.length;
+    }
+  }
+
+  // 400x320 2bpp title image: the strip above G, G itself, the strip below
   function drawFullscreenBin(path) {
     let f;
     try {
       f = E.openFile(path, 'r');
     } catch (e) {}
     if (!f) return;
-    const a = new Uint8Array(G.buffer);
-    let o = 0,
-      b = f.read(2048);
-    while (b) {
-      a.set(b, o);
-      o += b.length;
-      b = f.read(2048);
-    }
+    edge = [
+      Graphics.createArrayBuffer(400, 11, 2, { msb: true }),
+      Graphics.createArrayBuffer(400, 9, 2, { msb: true }),
+    ];
+    readInto(f, edge[0].buffer, 1100);
+    readInto(f, G.buffer, 30000);
+    readInto(f, edge[1].buffer, 900);
     f.close();
+  }
+
+  // Blanks the strips above and below G and lets them go
+  function edgesOff() {
+    if (!edge) return;
+    edge[0].clear();
+    edge[1].clear();
+    Pip.blitImage(edge[0], 40, 0);
+    Pip.blitImage(edge[1], 40, 311);
+    edge = undefined;
   }
 
   // "BATTLE-PIP" as a 1bpp image, drawn rotated up the left edge
@@ -484,6 +515,7 @@
   }
 
   function goPlacement() {
+    edgesOff();
     newGame();
     state = STATE.PLACEMENT;
     G.clear();
@@ -872,7 +904,15 @@
     Pip.audioStop();
     settings.idleTimeout = idle;
     if (Pip.kickIdleTimer) Pip.kickIdleTimer();
-    board = pShips = eShips = cpuTargets = textCache = logoImg = G = undefined;
+    board =
+      pShips =
+      eShips =
+      cpuTargets =
+      textCache =
+      logoImg =
+      G =
+      edge =
+        undefined;
     g.clear();
   }
   Pip.remove = unhook;
