@@ -8,13 +8,14 @@
 // top right toward the bottom left. Every bomb is the same shape and size;
 // each falls at its own speed, so some overtake others and they can pass
 // over one another.
-// Variants: a light drop, a steady drop, a heavy barrage (more bombs, faster).
+// Variants: a heavy barrage (more bombs, faster) to start, then a light drop
+// and a steady drop.
 // See web.js for how a screensaver file works.
 (function (M) {
   const G = M.G,
     R = M.rnd;
-  const MAX = 25;
-  const COUNT = new Uint8Array([12, 18, 25]),
+  const MAX = 30;
+  const COUNT = new Uint8Array([17, 23, 30]),
     SPEED = new Float32Array([0.8, 1, 1.3]);
   // Direction of fall: 50 degrees from straight down, toward the left
   const DX = -0.766,
@@ -89,6 +90,9 @@
   M.mod = {
     init: function (v) {
       if (!img) makeSprite();
+      // Start on the heavy barrage: the launcher's first variant (0) is the
+      // heavy one, then light, then steady.
+      v = (v + 2) % 3;
       n = COUNT[v];
       sp = SPEED[v];
       for (let i = 0; i < n; i++) {
