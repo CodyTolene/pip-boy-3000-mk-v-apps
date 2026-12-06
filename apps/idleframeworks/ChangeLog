@@ -1,0 +1,4 @@
+1.0.0
+https://github.com/CodyTolene/pip-boy-3000-mk-v-apps/pull/
+- Add new app. Pip-Boy 3000 Mk V port of the PIP-CO Idle Frameworks 3000a holotape (https://github.com/LlamaYeYe/PIP-CO-Idle-Framworks).
+- Reads the separately installed Mesmetron and Pipquarium apps. It does not include copies of them.
