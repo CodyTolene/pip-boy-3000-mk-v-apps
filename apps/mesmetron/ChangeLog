@@ -2,6 +2,7 @@
 https://github.com/CodyTolene/pip-boy-3000-mk-v-apps/pull/
 - Pressing the power button now restarts the Pip-Boy, like the official apps, instead of just turning the screen off. The app puts back the settings it changed first.
 - The BOMBS screensaver starts on the heavy barrage, and every setting drops 5 more bombs.
+- In the BOMBS screensaver, where bombs overlap the shared part is drawn one shade darker, or two shades darker where three or more overlap. A lone bomb is now the brightest green.
 
 1.1.1
 https://github.com/CodyTolene/pip-boy-3000-mk-v-apps/pull/
