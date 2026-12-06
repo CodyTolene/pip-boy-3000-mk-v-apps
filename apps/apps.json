@@ -250,6 +250,57 @@
     "storageOptional": []
   },
   {
+    "id": "idleframeworks",
+    "name": "PIP-CO Idle Frameworks",
+    "author": "@LlamaYeYe",
+    "version": "1.0.0",
+    "description": "Adds a 2-minute Pip-Boy idle screensaver you can point at the built-in PIP-BOY 3000 animation, or hand off to an installed Mesmetron screensaver or Pipquarium, with a live preview for whichever is selected.",
+    "icon": "idleframeworks/assets/idleframeworks.png",
+    "previews": [],
+    "tags": "system,screensaver",
+    "type": "app",
+    "readme": "idleframeworks/README.md",
+    "storage": [
+      {
+        "name": "USER/idleframeworks.js",
+        "url": "idleframeworks/app.min.js"
+      },
+      {
+        "name": "USER/IDLE_FRAMEWORKS/RUNTIME.min.js",
+        "url": "idleframeworks/assets/RUNTIME.min.js"
+      },
+      {
+        "name": "USER/IDLE_FRAMEWORKS/BOMBRUN.min.js",
+        "url": "idleframeworks/assets/BOMBRUN.min.js"
+      },
+      {
+        "name": "USER/IDLE_FRAMEWORKS/MESIDLE.min.js",
+        "url": "idleframeworks/assets/MESIDLE.min.js"
+      },
+      {
+        "name": "USER/IDLE_FRAMEWORKS/PIPQRUN.min.js",
+        "url": "idleframeworks/assets/PIPQRUN.min.js"
+      },
+      {
+        "name": "USER/IDLE_FRAMEWORKS/BOMB.bin",
+        "url": "idleframeworks/assets/BOMB.bin"
+      },
+      {
+        "name": "USER/IDLE_FRAMEWORKS/LOGO.bin",
+        "url": "idleframeworks/assets/LOGO.bin"
+      },
+      {
+        "name": "USER/IDLE_FRAMEWORKS/FALLOUT.wav",
+        "url": "idleframeworks/assets/FALLOUT.wav"
+      },
+      {
+        "name": "USER/IDLE_FRAMEWORKS/TITLE.bin",
+        "url": "idleframeworks/assets/TITLE.bin"
+      }
+    ],
+    "storageOptional": []
+  },
+  {
     "id": "startupanimations",
     "name": "PIP-CO Startup Systems",
     "author": "@LlamaYeYe",
