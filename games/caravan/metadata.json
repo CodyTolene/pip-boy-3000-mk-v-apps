@@ -1,0 +1,123 @@
+{
+  "id": "caravan",
+  "name": "Caravan",
+  "author": "@LlamaYeYe",
+  "version": "1.0.0",
+  "description": "Playable Fallout: New Vegas Caravan for The Wand Company Pip-Boy 3000 Mk V, with a low-memory runtime that loads one piece of the game at a time for stable repeated play.",
+  "icon": "assets/caravan.png",
+  "previews": [],
+  "tags": "game",
+  "type": "app",
+  "readme": "README.md",
+  "storage": [
+    {
+      "name": "USER/caravan.js",
+      "url": "app.min.js"
+    },
+    {
+      "name": "USER/CARAVAN/CARAVAN_DRAW_SCREEN.min.js",
+      "url": "assets/CARAVAN_DRAW_SCREEN.min.js"
+    },
+    {
+      "name": "USER/CARAVAN/CARAVAN_GAME.min.js",
+      "url": "assets/CARAVAN_GAME.min.js"
+    },
+    {
+      "name": "USER/CARAVAN/CARAVAN_GAME_AUDIO.min.js",
+      "url": "assets/CARAVAN_GAME_AUDIO.min.js"
+    },
+    {
+      "name": "USER/CARAVAN/CARAVAN_GAME_ENGINE.min.js",
+      "url": "assets/CARAVAN_GAME_ENGINE.min.js"
+    },
+    {
+      "name": "USER/CARAVAN/CARAVAN_MENU.min.js",
+      "url": "assets/CARAVAN_MENU.min.js"
+    },
+    {
+      "name": "USER/CARAVAN/CARAVAN_PLAY_MENU.min.js",
+      "url": "assets/CARAVAN_PLAY_MENU.min.js"
+    },
+    {
+      "name": "USER/CARAVAN/CARAVAN_RESULT_MENU.min.js",
+      "url": "assets/CARAVAN_RESULT_MENU.min.js"
+    },
+    {
+      "name": "USER/CARAVAN/CARAVAN_SFX_ENGINE.min.js",
+      "url": "assets/CARAVAN_SFX_ENGINE.min.js"
+    },
+    {
+      "name": "USER/CARAVAN/CARAVAN_TUTORIAL.min.js",
+      "url": "assets/CARAVAN_TUTORIAL.min.js"
+    },
+    {
+      "name": "USER/CARAVAN/CARAVAN_VOLUME_APPLY.min.js",
+      "url": "assets/CARAVAN_VOLUME_APPLY.min.js"
+    },
+    {
+      "name": "USER/CARAVAN/CARAVAN_VOLUME_PREVIEW.min.js",
+      "url": "assets/CARAVAN_VOLUME_PREVIEW.min.js"
+    },
+    {
+      "name": "USER/CARAVAN/CARAVAN_VOLUME_SOUND.min.js",
+      "url": "assets/CARAVAN_VOLUME_SOUND.min.js"
+    },
+    {
+      "name": "USER/CARAVAN/CARAVAN_WIN_AUDIO.min.js",
+      "url": "assets/CARAVAN_WIN_AUDIO.min.js"
+    },
+    {
+      "name": "USER/CARAVAN/BOTTLE_CAP_PREVIEW.wav",
+      "url": "assets/BOTTLE_CAP_PREVIEW.wav"
+    },
+    {
+      "name": "USER/CARAVAN/BOTTLE_CAP_RESULT1.wav",
+      "url": "assets/BOTTLE_CAP_RESULT1.wav"
+    },
+    {
+      "name": "USER/CARAVAN/BOTTLE_CAP_RESULT2.wav",
+      "url": "assets/BOTTLE_CAP_RESULT2.wav"
+    },
+    {
+      "name": "USER/CARAVAN/BOTTLE_CAP_RESULT3.wav",
+      "url": "assets/BOTTLE_CAP_RESULT3.wav"
+    },
+    {
+      "name": "USER/CARAVAN/CARAVAN_GRAPHICS.bin",
+      "url": "assets/CARAVAN_GRAPHICS.bin"
+    },
+    {
+      "name": "USER/CARAVAN/CARAVAN_RESULT_CAPS.bin",
+      "url": "assets/CARAVAN_RESULT_CAPS.bin"
+    },
+    {
+      "name": "USER/CARAVAN/CARAVAN_SFX.bin",
+      "url": "assets/CARAVAN_SFX.bin"
+    },
+    {
+      "name": "USER/CARAVAN/CARAVAN_SFX.idx",
+      "url": "assets/CARAVAN_SFX.idx"
+    },
+    {
+      "name": "USER/CARAVAN/CARAVAN_VOLUME.bin",
+      "url": "assets/CARAVAN_VOLUME.bin"
+    },
+    {
+      "name": "USER/CARAVAN/GAME_OVER_WIN.wav",
+      "url": "assets/GAME_OVER_WIN.wav"
+    },
+    {
+      "name": "USER/CARAVAN/LAZY_DAYS-TIRED_PREVIEW.wav",
+      "url": "assets/LAZY_DAYS-TIRED_PREVIEW.wav"
+    },
+    {
+      "name": "USER/CARAVAN/LAZY_DAYZ-TIRED.wav",
+      "url": "assets/LAZY_DAYZ-TIRED.wav"
+    },
+    {
+      "name": "USER/CARAVAN/VOLUME_SOUND.cfg",
+      "url": "assets/VOLUME_SOUND.cfg"
+    }
+  ],
+  "storageOptional": []
+}
