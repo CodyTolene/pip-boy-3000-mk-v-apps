@@ -2,7 +2,7 @@
   "id": "hamcoled",
   "name": "HAMCo LED",
   "author": "@joemt",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Control the Pip-Boy RGB LEDs with saved colors, brightness levels, and sixteen animated effects from the Apps menu.",
   "icon": "app.png",
   "previews": [],
