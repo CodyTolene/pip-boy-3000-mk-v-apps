@@ -1,0 +1,17 @@
+{
+  "id": "bookit",
+  "name": "Book-It",
+  "author": "@Theeohn",
+  "version": "1.0.1",
+  "description": "A .txt file reader for your Pip-Boy. Auto-bookmarking per page change, supports sub-folders to help organize, and brightness control with the left wheel while reading.",
+  "icon": "assets/bookit.png",
+  "previews": [],
+  "tags": "reading,tool",
+  "type": "app",
+  "readme": "README.md",
+  "storage": [
+    { "name": "USER/bookit.js", "url": "app.min.js" },
+    { "name": "USER/BOOK_IT/subs.json", "url": "assets/subs.json" }
+  ],
+  "storageOptional": []
+}

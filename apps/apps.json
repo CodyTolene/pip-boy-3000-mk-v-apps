@@ -1,5 +1,28 @@
 [
   {
+    "id": "bookit",
+    "name": "Book-It",
+    "author": "@Theeohn",
+    "version": "1.0.1",
+    "description": "A .txt file reader for your Pip-Boy. Auto-bookmarking per page change, supports sub-folders to help organize, and brightness control with the left wheel while reading.",
+    "icon": "bookit/assets/bookit.png",
+    "previews": [],
+    "tags": "reading,tool",
+    "type": "app",
+    "readme": "bookit/README.md",
+    "storage": [
+      {
+        "name": "USER/bookit.js",
+        "url": "bookit/app.min.js"
+      },
+      {
+        "name": "USER/BOOK_IT/subs.json",
+        "url": "bookit/assets/subs.json"
+      }
+    ],
+    "storageOptional": []
+  },
+  {
     "id": "customradio",
     "name": "Custom Radio",
     "author": "@CodyTolene",
@@ -76,6 +99,131 @@
       {
         "name": "USER/fileexplorer.js",
         "url": "fileexplorer/app.min.js"
+      }
+    ],
+    "storageOptional": []
+  },
+  {
+    "id": "thegoat",
+    "name": "G.O.A.T.",
+    "author": "@Theeohn",
+    "version": "1.0.1",
+    "description": "A text-based recreation of the Vault 101 Generalized Occupational Aptitude Test (G.O.A.T.) from Fallout 3. This holotape recreates all 10 original test questions and answers. Your answers are tallied by skill, and at the end of the test you're assigned a Vault job.",
+    "icon": "thegoat/assets/thegoat.png",
+    "previews": [],
+    "tags": "quiz,fun",
+    "type": "app",
+    "readme": "thegoat/README.md",
+    "storage": [
+      {
+        "name": "USER/thegoat.js",
+        "url": "thegoat/app.min.js"
+      }
+    ],
+    "storageOptional": []
+  },
+  {
+    "id": "magic8ball",
+    "name": "Magic 8 Ball+",
+    "author": "@Theeohn",
+    "version": "1.0.2",
+    "description": "A classic and an updated Magic 8 Ball, all 20 original and plenty of new responses. Plus a few rare responses if you keep asking! Spin or press a wheel to get a new answer!",
+    "icon": "magic8ball/assets/magic8ball.png",
+    "previews": [],
+    "tags": "game,fun",
+    "type": "app",
+    "readme": "magic8ball/README.md",
+    "storage": [
+      {
+        "name": "USER/magic8ball.js",
+        "url": "magic8ball/app.min.js"
+      },
+      {
+        "name": "USER/MAGIC_8_BALL/title.bin",
+        "url": "magic8ball/assets/title.bin"
+      }
+    ],
+    "storageOptional": []
+  },
+  {
+    "id": "mesmetron",
+    "name": "Mesmetron",
+    "author": "@Theeohn",
+    "version": "1.1.2",
+    "description": "Screensavers of all kinds rendered locally, no videos. Modular so you can make and add your own!",
+    "icon": "mesmetron/assets/mesmetron.png",
+    "previews": [],
+    "tags": "screensaver,fun",
+    "type": "app",
+    "readme": "mesmetron/README.md",
+    "storage": [
+      {
+        "name": "USER/mesmetron.js",
+        "url": "mesmetron/app.min.js"
+      },
+      {
+        "name": "USER/MESMETRON/title.min.js",
+        "url": "mesmetron/assets/title.min.js"
+      },
+      {
+        "name": "USER/MESMETRON/bouncer.min.js",
+        "url": "mesmetron/assets/bouncer.min.js"
+      },
+      {
+        "name": "USER/MESMETRON/fireworks.min.js",
+        "url": "mesmetron/assets/fireworks.min.js"
+      },
+      {
+        "name": "USER/MESMETRON/burst.min.js",
+        "url": "mesmetron/assets/burst.min.js"
+      },
+      {
+        "name": "USER/MESMETRON/matrix.min.js",
+        "url": "mesmetron/assets/matrix.min.js"
+      },
+      {
+        "name": "USER/MESMETRON/ribbon.min.js",
+        "url": "mesmetron/assets/ribbon.min.js"
+      },
+      {
+        "name": "USER/MESMETRON/spiral.min.js",
+        "url": "mesmetron/assets/spiral.min.js"
+      },
+      {
+        "name": "USER/MESMETRON/shapes.min.js",
+        "url": "mesmetron/assets/shapes.min.js"
+      },
+      {
+        "name": "USER/MESMETRON/vortex.min.js",
+        "url": "mesmetron/assets/vortex.min.js"
+      },
+      {
+        "name": "USER/MESMETRON/warp.min.js",
+        "url": "mesmetron/assets/warp.min.js"
+      },
+      {
+        "name": "USER/MESMETRON/web.min.js",
+        "url": "mesmetron/assets/web.min.js"
+      },
+      {
+        "name": "USER/MESMETRON/bombs.min.js",
+        "url": "mesmetron/assets/bombs.min.js"
+      },
+      {
+        "name": "USER/MESMETRON/title.bin",
+        "url": "mesmetron/assets/title.bin"
+      },
+      {
+        "name": "USER/MESMETRON/wild.wav",
+        "url": "mesmetron/assets/wild.wav"
+      },
+      {
+        "name": "USER/MESMETRON/rc.json",
+        "url": "mesmetron/assets/rc.json"
+      },
+      {
+        "name": "USER/MESMETRON/roach.json",
+        "url": "mesmetron/assets/roach.json"
       }
     ],
     "storageOptional": []
@@ -354,6 +502,60 @@
       {
         "name": "USER/StatsDisplay/SPECIAL/gLuck.json",
         "url": "statsdisplay/StatsDisplay/SPECIAL/gLuck.json"
+      }
+    ],
+    "storageOptional": []
+  },
+  {
+    "id": "sukechi",
+    "name": "Sukechi",
+    "author": "@Theeohn",
+    "version": "1.0.1",
+    "description": "Like an etch-a-sketch but for your Pip-Boy, with shades to choose from, plus an eraser! Autosaves your drawing to USER/SUKECHI/ every 45 seconds.",
+    "icon": "sukechi/assets/sukechi.png",
+    "previews": [],
+    "tags": "art,tool",
+    "type": "app",
+    "readme": "sukechi/README.md",
+    "storage": [
+      {
+        "name": "USER/sukechi.js",
+        "url": "sukechi/app.min.js"
+      }
+    ],
+    "storageOptional": []
+  },
+  {
+    "id": "vaulttectimer",
+    "name": "Vault-Tec Timer",
+    "author": "@trekker87 @Theeohn",
+    "version": "1.0.1",
+    "description": "A countdown timer with customizable alerts, and a stopwatch with lap function.",
+    "icon": "vaulttectimer/assets/vaulttectimer.png",
+    "previews": [],
+    "tags": "tool,clock",
+    "type": "app",
+    "readme": "vaulttectimer/README.md",
+    "storage": [
+      {
+        "name": "USER/vaulttectimer.js",
+        "url": "vaulttectimer/app.min.js"
+      },
+      {
+        "name": "USER/VAULT_TEC_TIMER/title.min.js",
+        "url": "vaulttectimer/assets/title.min.js"
+      },
+      {
+        "name": "USER/VAULT_TEC_TIMER/timer.min.js",
+        "url": "vaulttectimer/assets/timer.min.js"
+      },
+      {
+        "name": "USER/VAULT_TEC_TIMER/stopwatch.min.js",
+        "url": "vaulttectimer/assets/stopwatch.min.js"
+      },
+      {
+        "name": "USER/VAULT_TEC_TIMER/title.bin",
+        "url": "vaulttectimer/assets/title.bin"
       }
     ],
     "storageOptional": []
