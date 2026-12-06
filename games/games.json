@@ -42,6 +42,211 @@
     "storageOptional": []
   },
   {
+    "id": "battlepip",
+    "name": "Battle-Pip",
+    "author": "@Theeohn",
+    "version": "1.0.2",
+    "description": "Place your airships, and blow up the enemies with the fog of war hiding them from you!",
+    "icon": "battlepip/assets/battlepip.png",
+    "previews": [],
+    "tags": "game,strategy",
+    "type": "app",
+    "readme": "battlepip/README.md",
+    "storage": [
+      {
+        "name": "USER/battlepip.js",
+        "url": "battlepip/app.min.js"
+      },
+      {
+        "name": "USER/BATTLEPIP/title.bin",
+        "url": "battlepip/assets/title.bin"
+      },
+      {
+        "name": "USER/BATTLEPIP/title.wav",
+        "url": "battlepip/assets/title.wav"
+      },
+      {
+        "name": "USER/BATTLEPIP/sonar1.wav",
+        "url": "battlepip/assets/sonar1.wav"
+      },
+      {
+        "name": "USER/BATTLEPIP/sonar2.wav",
+        "url": "battlepip/assets/sonar2.wav"
+      },
+      {
+        "name": "USER/BATTLEPIP/hit.wav",
+        "url": "battlepip/assets/hit.wav"
+      },
+      {
+        "name": "USER/BATTLEPIP/miss.wav",
+        "url": "battlepip/assets/miss.wav"
+      },
+      {
+        "name": "USER/BATTLEPIP/win.wav",
+        "url": "battlepip/assets/win.wav"
+      },
+      {
+        "name": "USER/BATTLEPIP/lose.wav",
+        "url": "battlepip/assets/lose.wav"
+      },
+      {
+        "name": "USER/BATTLEPIP/gowin.wav",
+        "url": "battlepip/assets/gowin.wav"
+      },
+      {
+        "name": "USER/BATTLEPIP/golose.wav",
+        "url": "battlepip/assets/golose.wav"
+      }
+    ],
+    "storageOptional": []
+  },
+  {
+    "id": "caravan",
+    "name": "Caravan",
+    "author": "@LlamaYeYe",
+    "version": "1.0.0",
+    "description": "Playable Fallout: New Vegas Caravan for The Wand Company Pip-Boy 3000 Mk V, with a low-memory runtime that loads one piece of the game at a time for stable repeated play.",
+    "icon": "caravan/assets/caravan.png",
+    "previews": [],
+    "tags": "game",
+    "type": "app",
+    "readme": "caravan/README.md",
+    "storage": [
+      {
+        "name": "USER/caravan.js",
+        "url": "caravan/app.min.js"
+      },
+      {
+        "name": "USER/CARAVAN/CARAVAN_DRAW_SCREEN.min.js",
+        "url": "caravan/assets/CARAVAN_DRAW_SCREEN.min.js"
+      },
+      {
+        "name": "USER/CARAVAN/CARAVAN_GAME.min.js",
+        "url": "caravan/assets/CARAVAN_GAME.min.js"
+      },
+      {
+        "name": "USER/CARAVAN/CARAVAN_GAME_AUDIO.min.js",
+        "url": "caravan/assets/CARAVAN_GAME_AUDIO.min.js"
+      },
+      {
+        "name": "USER/CARAVAN/CARAVAN_GAME_ENGINE.min.js",
+        "url": "caravan/assets/CARAVAN_GAME_ENGINE.min.js"
+      },
+      {
+        "name": "USER/CARAVAN/CARAVAN_MENU.min.js",
+        "url": "caravan/assets/CARAVAN_MENU.min.js"
+      },
+      {
+        "name": "USER/CARAVAN/CARAVAN_PLAY_MENU.min.js",
+        "url": "caravan/assets/CARAVAN_PLAY_MENU.min.js"
+      },
+      {
+        "name": "USER/CARAVAN/CARAVAN_RESULT_MENU.min.js",
+        "url": "caravan/assets/CARAVAN_RESULT_MENU.min.js"
+      },
+      {
+        "name": "USER/CARAVAN/CARAVAN_SFX_ENGINE.min.js",
+        "url": "caravan/assets/CARAVAN_SFX_ENGINE.min.js"
+      },
+      {
+        "name": "USER/CARAVAN/CARAVAN_TUTORIAL.min.js",
+        "url": "caravan/assets/CARAVAN_TUTORIAL.min.js"
+      },
+      {
+        "name": "USER/CARAVAN/CARAVAN_VOLUME_APPLY.min.js",
+        "url": "caravan/assets/CARAVAN_VOLUME_APPLY.min.js"
+      },
+      {
+        "name": "USER/CARAVAN/CARAVAN_VOLUME_PREVIEW.min.js",
+        "url": "caravan/assets/CARAVAN_VOLUME_PREVIEW.min.js"
+      },
+      {
+        "name": "USER/CARAVAN/CARAVAN_VOLUME_SOUND.min.js",
+        "url": "caravan/assets/CARAVAN_VOLUME_SOUND.min.js"
+      },
+      {
+        "name": "USER/CARAVAN/CARAVAN_WIN_AUDIO.min.js",
+        "url": "caravan/assets/CARAVAN_WIN_AUDIO.min.js"
+      },
+      {
+        "name": "USER/CARAVAN/BOTTLE_CAP_PREVIEW.wav",
+        "url": "caravan/assets/BOTTLE_CAP_PREVIEW.wav"
+      },
+      {
+        "name": "USER/CARAVAN/BOTTLE_CAP_RESULT1.wav",
+        "url": "caravan/assets/BOTTLE_CAP_RESULT1.wav"
+      },
+      {
+        "name": "USER/CARAVAN/BOTTLE_CAP_RESULT2.wav",
+        "url": "caravan/assets/BOTTLE_CAP_RESULT2.wav"
+      },
+      {
+        "name": "USER/CARAVAN/BOTTLE_CAP_RESULT3.wav",
+        "url": "caravan/assets/BOTTLE_CAP_RESULT3.wav"
+      },
+      {
+        "name": "USER/CARAVAN/CARAVAN_GRAPHICS.bin",
+        "url": "caravan/assets/CARAVAN_GRAPHICS.bin"
+      },
+      {
+        "name": "USER/CARAVAN/CARAVAN_RESULT_CAPS.bin",
+        "url": "caravan/assets/CARAVAN_RESULT_CAPS.bin"
+      },
+      {
+        "name": "USER/CARAVAN/CARAVAN_SFX.bin",
+        "url": "caravan/assets/CARAVAN_SFX.bin"
+      },
+      {
+        "name": "USER/CARAVAN/CARAVAN_SFX.idx",
+        "url": "caravan/assets/CARAVAN_SFX.idx"
+      },
+      {
+        "name": "USER/CARAVAN/CARAVAN_VOLUME.bin",
+        "url": "caravan/assets/CARAVAN_VOLUME.bin"
+      },
+      {
+        "name": "USER/CARAVAN/GAME_OVER_WIN.wav",
+        "url": "caravan/assets/GAME_OVER_WIN.wav"
+      },
+      {
+        "name": "USER/CARAVAN/LAZY_DAYS-TIRED_PREVIEW.wav",
+        "url": "caravan/assets/LAZY_DAYS-TIRED_PREVIEW.wav"
+      },
+      {
+        "name": "USER/CARAVAN/LAZY_DAYZ-TIRED.wav",
+        "url": "caravan/assets/LAZY_DAYZ-TIRED.wav"
+      },
+      {
+        "name": "USER/CARAVAN/VOLUME_SOUND.cfg",
+        "url": "caravan/assets/VOLUME_SOUND.cfg"
+      }
+    ],
+    "storageOptional": []
+  },
+  {
+    "id": "fanorona",
+    "name": "Fanorona",
+    "author": "@Theeohn",
+    "version": "1.0.1",
+    "description": "An abstract strategy board game for 2 players, similar to checkers. Originates from Madagascar.",
+    "icon": "fanorona/assets/fanorona.png",
+    "previews": [],
+    "tags": "game,strategy",
+    "type": "app",
+    "readme": "fanorona/README.md",
+    "storage": [
+      {
+        "name": "USER/fanorona.js",
+        "url": "fanorona/app.min.js"
+      },
+      {
+        "name": "USER/FANORONA/LICENSE",
+        "url": "fanorona/assets/LICENSE"
+      }
+    ],
+    "storageOptional": []
+  },
+  {
     "id": "flappyroach",
     "name": "Flappy Roach",
     "author": "@JLDenson",
@@ -349,6 +554,25 @@
     ]
   },
   {
+    "id": "poker",
+    "name": "Poker",
+    "author": "@Theeohn",
+    "version": "1.0.1",
+    "description": "A single-player poker game against a dealer CPU. 5 and 7 card draw game modes with a betting system in place.",
+    "icon": "poker/assets/poker.png",
+    "previews": [],
+    "tags": "game,cards",
+    "type": "app",
+    "readme": "poker/README.md",
+    "storage": [
+      {
+        "name": "USER/poker.js",
+        "url": "poker/app.min.js"
+      }
+    ],
+    "storageOptional": []
+  },
+  {
     "id": "portahack",
     "name": "Porta Hack",
     "author": "@pip-4111 @CodyTolene",
@@ -373,6 +597,144 @@
       {
         "name": "USER/PORTA_HACK/STARTHACK.avi",
         "url": "portahack/assets/STARTHACK.avi"
+      }
+    ],
+    "storageOptional": []
+  },
+  {
+    "id": "radroachraces",
+    "name": "Radroach Races",
+    "author": "@Theeohn @CodyTolene",
+    "version": "1.0.1",
+    "description": "A version of the internet famous Horse Race Tests game now for your Pip-boy. Start the game up, choose a map, 5 seconds to place your bets and they're off! Using logic similar to the DVD bouncing logo to race to the mutfruit at the end, who will win? 5 Roaches, 20 separate tracks. Endless hours of fun watching, betting, and forming your own headcanons! Art by @The Nuka Lounge",
+    "icon": "radroachraces/assets/radroachraces.png",
+    "previews": [],
+    "tags": "game",
+    "type": "app",
+    "readme": "radroachraces/README.md",
+    "storage": [
+      {
+        "name": "USER/radroachraces.js",
+        "url": "radroachraces/app.min.js"
+      },
+      {
+        "name": "USER/RADROACH_RACES/title.min.js",
+        "url": "radroachraces/assets/title.min.js"
+      },
+      {
+        "name": "USER/RADROACH_RACES/race.min.js",
+        "url": "radroachraces/assets/race.min.js"
+      },
+      {
+        "name": "USER/RADROACH_RACES/maps.min.js",
+        "url": "radroachraces/assets/maps.min.js"
+      },
+      {
+        "name": "USER/RADROACH_RACES/roach.json",
+        "url": "radroachraces/assets/roach.json"
+      },
+      {
+        "name": "USER/RADROACH_RACES/titleimg.bin",
+        "url": "radroachraces/assets/titleimg.bin"
+      },
+      {
+        "name": "USER/RADROACH_RACES/circlew.bin",
+        "url": "radroachraces/assets/circlew.bin"
+      },
+      {
+        "name": "USER/RADROACH_RACES/trianglew.bin",
+        "url": "radroachraces/assets/trianglew.bin"
+      },
+      {
+        "name": "USER/RADROACH_RACES/deltaw.bin",
+        "url": "radroachraces/assets/deltaw.bin"
+      },
+      {
+        "name": "USER/RADROACH_RACES/squarew.bin",
+        "url": "radroachraces/assets/squarew.bin"
+      },
+      {
+        "name": "USER/RADROACH_RACES/diamondw.bin",
+        "url": "radroachraces/assets/diamondw.bin"
+      },
+      {
+        "name": "USER/RADROACH_RACES/bugle.wav",
+        "url": "radroachraces/assets/bugle.wav"
+      },
+      {
+        "name": "USER/RADROACH_RACES/flap.wav",
+        "url": "radroachraces/assets/flap.wav"
+      },
+      {
+        "name": "USER/RADROACH_RACES/winner.wav",
+        "url": "radroachraces/assets/winner.wav"
+      }
+    ],
+    "storageOptional": []
+  },
+  {
+    "id": "solitaire",
+    "name": "Solitaire",
+    "author": "@Theeohn",
+    "version": "1.0.1",
+    "description": "One of the most famous single-player card games, now playable on the Pip-Boy!",
+    "icon": "solitaire/assets/solitaire.png",
+    "previews": [],
+    "tags": "game,cards",
+    "type": "app",
+    "readme": "solitaire/README.md",
+    "storage": [
+      {
+        "name": "USER/solitaire.js",
+        "url": "solitaire/app.min.js"
+      },
+      {
+        "name": "USER/SOLITAIRE/13.json",
+        "url": "solitaire/assets/13.json"
+      },
+      {
+        "name": "USER/SOLITAIRE/atomic.json",
+        "url": "solitaire/assets/atomic.json"
+      },
+      {
+        "name": "USER/SOLITAIRE/bison.json",
+        "url": "solitaire/assets/bison.json"
+      },
+      {
+        "name": "USER/SOLITAIRE/gomorrah.json",
+        "url": "solitaire/assets/gomorrah.json"
+      },
+      {
+        "name": "USER/SOLITAIRE/lucky.json",
+        "url": "solitaire/assets/lucky.json"
+      },
+      {
+        "name": "USER/SOLITAIRE/pebbles.json",
+        "url": "solitaire/assets/pebbles.json"
+      },
+      {
+        "name": "USER/SOLITAIRE/sierra.json",
+        "url": "solitaire/assets/sierra.json"
+      },
+      {
+        "name": "USER/SOLITAIRE/silver.json",
+        "url": "solitaire/assets/silver.json"
+      },
+      {
+        "name": "USER/SOLITAIRE/tops.json",
+        "url": "solitaire/assets/tops.json"
+      },
+      {
+        "name": "USER/SOLITAIRE/ultra.json",
+        "url": "solitaire/assets/ultra.json"
+      },
+      {
+        "name": "USER/SOLITAIRE/vaultb.json",
+        "url": "solitaire/assets/vaultb.json"
+      },
+      {
+        "name": "USER/SOLITAIRE/wild.json",
+        "url": "solitaire/assets/wild.json"
       }
     ],
     "storageOptional": []
