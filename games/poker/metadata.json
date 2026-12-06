@@ -1,0 +1,19 @@
+{
+  "id": "poker",
+  "name": "Poker",
+  "author": "@Theeohn",
+  "version": "1.0.1",
+  "description": "A single-player poker game against a dealer CPU. 5 and 7 card draw game modes with a betting system in place.",
+  "icon": "assets/poker.png",
+  "previews": [],
+  "tags": "game,cards",
+  "type": "app",
+  "readme": "README.md",
+  "storage": [
+    {
+      "name": "USER/poker.js",
+      "url": "app.min.js"
+    }
+  ],
+  "storageOptional": []
+}
