@@ -104,6 +104,25 @@
     "storageOptional": []
   },
   {
+    "id": "thegoat",
+    "name": "G.O.A.T.",
+    "author": "@Theeohn",
+    "version": "1.0.1",
+    "description": "A text-based recreation of the Vault 101 Generalized Occupational Aptitude Test (G.O.A.T.) from Fallout 3. This holotape recreates all 10 original test questions and answers. Your answers are tallied by skill, and at the end of the test you're assigned a Vault job.",
+    "icon": "thegoat/assets/thegoat.png",
+    "previews": [],
+    "tags": "quiz,fun",
+    "type": "app",
+    "readme": "thegoat/README.md",
+    "storage": [
+      {
+        "name": "USER/thegoat.js",
+        "url": "thegoat/app.min.js"
+      }
+    ],
+    "storageOptional": []
+  },
+  {
     "id": "hamcoled",
     "name": "HAMCo LED",
     "author": "@joemt",
@@ -122,24 +141,6 @@
       {
         "name": "USER/HAMCO_LED/HamCoLedLoader.js",
         "url": "hamcoled/HamCoLedLoader.js"
-      },
-    ],
-  },
-  {
-    "id": "thegoat",
-    "name": "G.O.A.T.",
-    "author": "@Theeohn",
-    "version": "1.0.1",
-    "description": "A text-based recreation of the Vault 101 Generalized Occupational Aptitude Test (G.O.A.T.) from Fallout 3. This holotape recreates all 10 original test questions and answers. Your answers are tallied by skill, and at the end of the test you're assigned a Vault job.",
-    "icon": "thegoat/assets/thegoat.png",
-    "previews": [],
-    "tags": "quiz,fun",
-    "type": "app",
-    "readme": "thegoat/README.md",
-    "storage": [
-      {
-        "name": "USER/thegoat.js",
-        "url": "thegoat/app.min.js"
       }
     ],
     "storageOptional": []

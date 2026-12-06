@@ -30,8 +30,9 @@ Included effects:
 
 Settings are saved to `USER/HAMCO_LED.json`. The persistent helper loader is
 installed to `USER/HAMCO_LED/` so the selected state can be restored separately.
-The animation engine turns the LEDs off during sleep and resumes the saved effect
-on wake. Choosing the firmware default restores normal Pip-Boy LED behavior.
+The animation engine turns the LEDs off during sleep and resumes the saved
+effect on wake. Choosing the firmware default restores normal Pip-Boy LED
+behavior.
 
 ### Controls
 
