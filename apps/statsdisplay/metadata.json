@@ -4,200 +4,203 @@
   "author": "@gnargle",
   "version": "2.5.1",
   "description": "The SPECIAL/Skills/Perks menu for the Pip-Boy 3000 Mk V.",
-  "icon": "app.png",
+  "icon": "storage/APP.png",
   "previews": [],
   "tags": "system",
   "type": "app",
   "readme": "README.md",
   "storage": [
-    { "name": "USER/statsdisplay.js", "url": "app.js" },
+    {
+      "name": "USER/statsdisplay.js",
+      "url": "storage/APP.ts"
+    },
     {
       "name": "USER/StatsDisplay/PERKS/ALL/actionboy.json",
-      "url": "StatsDisplay/PERKS/ALL/actionboy.json"
+      "url": "storage/ACTIONBOY.json"
     },
     {
       "name": "USER/StatsDisplay/PERKS/ALL/actiongirl.json",
-      "url": "StatsDisplay/PERKS/ALL/actiongirl.json"
+      "url": "storage/ACTIONGIRL.json"
     },
     {
       "name": "USER/StatsDisplay/PERKS/ALL/blackwidow.json",
-      "url": "StatsDisplay/PERKS/ALL/blackwidow.json"
+      "url": "storage/BLACKWIDOW.json"
     },
     {
       "name": "USER/StatsDisplay/PERKS/ALL/cannibal.json",
-      "url": "StatsDisplay/PERKS/ALL/cannibal.json"
+      "url": "storage/CANNIBAL.json"
     },
     {
       "name": "USER/StatsDisplay/PERKS/ALL/cherchez.json",
-      "url": "StatsDisplay/PERKS/ALL/cherchez.json"
+      "url": "storage/CHERCHEZ.json"
     },
     {
       "name": "USER/StatsDisplay/PERKS/ALL/childatheart.json",
-      "url": "StatsDisplay/PERKS/ALL/childatheart.json"
+      "url": "storage/CHILDATHEART.json"
     },
     {
       "name": "USER/StatsDisplay/PERKS/ALL/comprehension.json",
-      "url": "StatsDisplay/PERKS/ALL/comprehension.json"
+      "url": "storage/COMPREHENSION.json"
     },
     {
       "name": "USER/StatsDisplay/PERKS/ALL/computerwhiz.json",
-      "url": "StatsDisplay/PERKS/ALL/computerwhiz.json"
+      "url": "storage/COMPUTERWHIZ.json"
     },
     {
       "name": "USER/StatsDisplay/PERKS/ALL/confirmedbachelor.json",
-      "url": "StatsDisplay/PERKS/ALL/confirmedbachelor.json"
+      "url": "storage/CONFIRMEDBACHELOR.json"
     },
     {
       "name": "USER/StatsDisplay/PERKS/ALL/educated.json",
-      "url": "StatsDisplay/PERKS/ALL/educated.json"
+      "url": "storage/EDUCATED.json"
     },
     {
       "name": "USER/StatsDisplay/PERKS/ALL/entomologist.json",
-      "url": "StatsDisplay/PERKS/ALL/entomologist.json"
+      "url": "storage/ENTOMOLOGIST.json"
     },
     {
       "name": "USER/StatsDisplay/PERKS/ALL/fortunefinder.json",
-      "url": "StatsDisplay/PERKS/ALL/fortunefinder.json"
+      "url": "storage/FORTUNEFINDER.json"
     },
     {
       "name": "USER/StatsDisplay/PERKS/ALL/foureyes.json",
-      "url": "StatsDisplay/PERKS/ALL/foureyes.json"
+      "url": "storage/FOUREYES.json"
     },
     {
       "name": "USER/StatsDisplay/PERKS/ALL/friendofthenight.json",
-      "url": "StatsDisplay/PERKS/ALL/friendofthenight.json"
+      "url": "storage/FRIENDOFTHENIGHT.json"
     },
     {
       "name": "USER/StatsDisplay/PERKS/ALL/heaveho.json",
-      "url": "StatsDisplay/PERKS/ALL/heaveho.json"
+      "url": "storage/HEAVEHO.json"
     },
     {
       "name": "USER/StatsDisplay/PERKS/ALL/hunter.json",
-      "url": "StatsDisplay/PERKS/ALL/hunter.json"
+      "url": "storage/HUNTER.json"
     },
     {
       "name": "USER/StatsDisplay/PERKS/ALL/intensetraining.json",
-      "url": "StatsDisplay/PERKS/ALL/intensetraining.json"
+      "url": "storage/INTENSETRAINING.json"
     },
     {
       "name": "USER/StatsDisplay/PERKS/ALL/ladykiller.json",
-      "url": "StatsDisplay/PERKS/ALL/ladykiller.json"
+      "url": "storage/LADYKILLER.json"
     },
     {
       "name": "USER/StatsDisplay/PERKS/ALL/missfortune.json",
-      "url": "StatsDisplay/PERKS/ALL/missfortune.json"
+      "url": "storage/MISSFORTUNE.json"
     },
     {
       "name": "USER/StatsDisplay/PERKS/ALL/mysteriousstranger.json",
-      "url": "StatsDisplay/PERKS/ALL/mysteriousstranger.json"
+      "url": "storage/MYSTERIOUSSTRANGER.json"
     },
     {
       "name": "USER/StatsDisplay/PERKS/ALL/radchild.json",
-      "url": "StatsDisplay/PERKS/ALL/radchild.json"
+      "url": "storage/RADCHILD.json"
     },
     {
       "name": "USER/StatsDisplay/PERKS/ALL/rapidreload.json",
-      "url": "StatsDisplay/PERKS/ALL/rapidreload.json"
+      "url": "storage/RAPIDRELOAD.json"
     },
     {
       "name": "USER/StatsDisplay/PERKS/ALL/retention.json",
-      "url": "StatsDisplay/PERKS/ALL/retention.json"
+      "url": "storage/RETENTION.json"
     },
     {
       "name": "USER/StatsDisplay/PERKS/ALL/runngun.json",
-      "url": "StatsDisplay/PERKS/ALL/runngun.json"
+      "url": "storage/RUNNGUN.json"
     },
     {
       "name": "USER/StatsDisplay/PERKS/ALL/stealthgirl.json",
-      "url": "StatsDisplay/PERKS/ALL/stealthgirl.json"
+      "url": "storage/STEALTHGIRL.json"
     },
     {
       "name": "USER/StatsDisplay/PERKS/ALL/swiftlearner.json",
-      "url": "StatsDisplay/PERKS/ALL/swiftlearner.json"
+      "url": "storage/SWIFTLEARNER.json"
     },
     {
       "name": "USER/StatsDisplay/PERKS/ALL/weaponhandling.json",
-      "url": "StatsDisplay/PERKS/ALL/weaponhandling.json"
+      "url": "storage/WEAPONHANDLING.json"
     },
     {
       "name": "USER/StatsDisplay/SKILLS/barter.json",
-      "url": "StatsDisplay/SKILLS/barter.json"
+      "url": "storage/BARTER.json"
     },
     {
       "name": "USER/StatsDisplay/SKILLS/energyweapons.json",
-      "url": "StatsDisplay/SKILLS/energyweapons.json"
+      "url": "storage/ENERGYWEAPONS.json"
     },
     {
       "name": "USER/StatsDisplay/SKILLS/explosives.json",
-      "url": "StatsDisplay/SKILLS/explosives.json"
+      "url": "storage/EXPLOSIVES.json"
     },
     {
       "name": "USER/StatsDisplay/SKILLS/guns.json",
-      "url": "StatsDisplay/SKILLS/guns.json"
+      "url": "storage/GUNS.json"
     },
     {
       "name": "USER/StatsDisplay/SKILLS/lockpicks.json",
-      "url": "StatsDisplay/SKILLS/lockpicks.json"
+      "url": "storage/LOCKPICKS.json"
     },
     {
       "name": "USER/StatsDisplay/SKILLS/medicine.json",
-      "url": "StatsDisplay/SKILLS/medicine.json"
+      "url": "storage/MEDICINE.json"
     },
     {
       "name": "USER/StatsDisplay/SKILLS/meleeweapons.json",
-      "url": "StatsDisplay/SKILLS/meleeweapons.json"
+      "url": "storage/MELEEWEAPONS.json"
     },
     {
       "name": "USER/StatsDisplay/SKILLS/repair.json",
-      "url": "StatsDisplay/SKILLS/repair.json"
+      "url": "storage/REPAIR.json"
     },
     {
       "name": "USER/StatsDisplay/SKILLS/science.json",
-      "url": "StatsDisplay/SKILLS/science.json"
+      "url": "storage/SCIENCE.json"
     },
     {
       "name": "USER/StatsDisplay/SKILLS/sneak.json",
-      "url": "StatsDisplay/SKILLS/sneak.json"
+      "url": "storage/SNEAK.json"
     },
     {
       "name": "USER/StatsDisplay/SKILLS/speech.json",
-      "url": "StatsDisplay/SKILLS/speech.json"
+      "url": "storage/SPEECH.json"
     },
     {
       "name": "USER/StatsDisplay/SKILLS/survival.json",
-      "url": "StatsDisplay/SKILLS/survival.json"
+      "url": "storage/SURVIVAL.json"
     },
     {
       "name": "USER/StatsDisplay/SKILLS/unarmed.json",
-      "url": "StatsDisplay/SKILLS/unarmed.json"
+      "url": "storage/UNARMED.json"
     },
     {
       "name": "USER/StatsDisplay/SPECIAL/aStrength.json",
-      "url": "StatsDisplay/SPECIAL/aStrength.json"
+      "url": "storage/ASTRENGTH.json"
     },
     {
       "name": "USER/StatsDisplay/SPECIAL/bPerception.json",
-      "url": "StatsDisplay/SPECIAL/bPerception.json"
+      "url": "storage/BPERCEPTION.json"
     },
     {
       "name": "USER/StatsDisplay/SPECIAL/cEndurance.json",
-      "url": "StatsDisplay/SPECIAL/cEndurance.json"
+      "url": "storage/CENDURANCE.json"
     },
     {
       "name": "USER/StatsDisplay/SPECIAL/dCharisma.json",
-      "url": "StatsDisplay/SPECIAL/dCharisma.json"
+      "url": "storage/DCHARISMA.json"
     },
     {
       "name": "USER/StatsDisplay/SPECIAL/eIntelligence.json",
-      "url": "StatsDisplay/SPECIAL/eIntelligence.json"
+      "url": "storage/EINTELLIGENCE.json"
     },
     {
       "name": "USER/StatsDisplay/SPECIAL/fAgility.json",
-      "url": "StatsDisplay/SPECIAL/fAgility.json"
+      "url": "storage/FAGILITY.json"
     },
     {
       "name": "USER/StatsDisplay/SPECIAL/gLuck.json",
-      "url": "StatsDisplay/SPECIAL/gLuck.json"
+      "url": "storage/GLUCK.json"
     }
   ],
   "storageOptional": []

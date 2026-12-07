@@ -1,3 +1,7 @@
+1.1.7
+https://github.com/CodyTolene/pip-boy-3000-mk-v-apps/pull/
+- Remove a duplicated copy of the `checkWin` function (TypeScript conversion).
+
 1.1.6
 https://github.com/CodyTolene/pip-boy-3000-mk-v-apps/pull/4
 - Added sound effects to the game.

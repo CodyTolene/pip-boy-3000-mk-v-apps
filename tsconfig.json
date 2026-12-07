@@ -1,12 +1,22 @@
 {
   "compilerOptions": {
-    "module": "NodeNext",
-    "moduleResolution": "NodeNext",
+    "target": "ES2020",
+    "lib": ["ES2020"],
+    "moduleDetection": "force",
+    "types": [],
     "noEmit": true,
-    "resolveJsonModule": true,
     "strict": true,
-    "target": "ES2022",
-    "types": ["node"]
+    "noImplicitOverride": true,
+    "erasableSyntaxOnly": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "useUnknownInCatchVariables": false
   },
-  "include": [".scripts/**/*.ts"]
+  "include": [
+    "apps/**/*.d.ts",
+    "apps/**/*.ts",
+    "games/**/*.d.ts",
+    "games/**/*.ts",
+    "types/**/*.d.ts"
+  ]
 }

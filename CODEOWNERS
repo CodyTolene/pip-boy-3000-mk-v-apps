@@ -1,37 +1,36 @@
 * @CodyTolene
 
-/apps/customradio/    @CodyTolene
-/apps/diceroller/     @CodyTolene
-/apps/fileexplorer/   @CodyTolene
-/apps/inventoryapp/   @AidansLab
-/apps/mtgtracker/     @tylerjbartlett
-/apps/pipboynotes/    @gnargle
-/apps/piptube/        @CodyTolene
-/apps/pipuiplus/      @MercurialPony @CodyTolene @gnargle
-/apps/statsdisplay/   @gnargle
-/games/asteroid/       @rblakesley
-/games/asteropips/     @killes007
-/games/flappyroach/    @JLDenson
-/games/gameexample/    @CodyTolene
-/games/pip2048/        @killes007
-/games/pipdoom/        @CodyTolene
-/games/pippong/        @CodyTolene
-/games/pipsnake/       @CodyTolene
-/games/piptactoe/      @pip-4111
-/games/piptris/        @CodyTolene
-/games/portahack/      @pip-4111 @CodyTolene
-/games/vaultbreaker/   @TetrisKid48
-/apps/bookit/         @Theeohn
-/apps/magic8ball/     @Theeohn
-/apps/mesmetron/      @Theeohn
-/apps/sukechi/        @Theeohn
-/apps/thegoat/        @Theeohn
-/apps/vaulttectimer/  @Theeohn
-/games/battlepip/      @Theeohn
-/games/fanorona/       @Theeohn
-/games/poker/          @Theeohn
-/games/radroachraces/  @Theeohn
-/games/solitaire/      @Theeohn
-/games/caravan/        @LlamaYeYe
-/apps/idleframeworks/  @LlamaYeYe
+/apps/bookit/            @Theeohn
+/apps/customradio/       @CodyTolene
+/apps/diceroller/        @CodyTolene
+/apps/fileexplorer/      @CodyTolene
+/apps/hamcoled/          @joemt
+/apps/idleframeworks/    @LlamaYeYe
+/apps/magic8ball/        @Theeohn
+/apps/mesmetron/         @Theeohn
+/apps/mtgtracker/        @tylerjbartlett
+/apps/notes/             @gnargle
+/apps/piptube/           @CodyTolene
 /apps/startupanimations/ @LlamaYeYe
+/apps/statsdisplay/      @gnargle
+/apps/sukechi/           @Theeohn
+/apps/thegoat/           @Theeohn
+/apps/vaulttectimer/     @trekker87 @Theeohn
+/games/asteroid/         @rblakesley
+/games/asteropips/       @killes007
+/games/battlepip/        @Theeohn
+/games/caravan/          @LlamaYeYe
+/games/fanorona/         @Theeohn
+/games/flappyroach/      @JLDenson
+/games/gameexample/      @CodyTolene
+/games/pip2048/          @killes007
+/games/pipdoom/          @CodyTolene
+/games/pippong/          @CodyTolene
+/games/pipsnake/         @CodyTolene
+/games/piptactoe/        @pip-4111 @JLDenson
+/games/piptris/          @CodyTolene
+/games/poker/            @Theeohn
+/games/portahack/        @pip-4111 @CodyTolene
+/games/radroachraces/    @Theeohn @CodyTolene
+/games/solitaire/        @Theeohn
+/games/vaultbreaker/     @TetrisKid48

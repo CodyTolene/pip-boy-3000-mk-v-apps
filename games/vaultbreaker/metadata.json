@@ -4,11 +4,16 @@
   "author": "@TetrisKid48",
   "version": "1.0.2",
   "description": "A classic brick-breaking game.",
-  "icon": "vaultbreaker.png",
+  "icon": "storage/VAULTBREAKER.png",
   "previews": [],
   "tags": "game",
   "type": "app",
   "readme": "README.md",
-  "storage": [{ "name": "USER/vaultbreaker.js", "url": "VaultBreaker.js" }],
+  "storage": [
+    {
+      "name": "USER/vaultbreaker.js",
+      "url": "storage/VAULTBREAKER.ts"
+    }
+  ],
   "storageOptional": []
 }

@@ -4,7 +4,7 @@
   "author": "@Theeohn @CodyTolene",
   "version": "1.0.1",
   "description": "A version of the internet famous Horse Race Tests game now for your Pip-boy. Start the game up, choose a map, 5 seconds to place your bets and they're off! Using logic similar to the DVD bouncing logo to race to the mutfruit at the end, who will win? 5 Roaches, 20 separate tracks. Endless hours of fun watching, betting, and forming your own headcanons! Art by @The Nuka Lounge",
-  "icon": "assets/radroachraces.png",
+  "icon": "storage/RADROACHRACES.png",
   "previews": [],
   "tags": "game",
   "type": "app",
@@ -12,59 +12,59 @@
   "storage": [
     {
       "name": "USER/radroachraces.js",
-      "url": "app.min.js"
+      "url": "storage/APP.ts"
     },
     {
       "name": "USER/RADROACH_RACES/title.min.js",
-      "url": "assets/title.min.js"
+      "url": "storage/TITLE.ts"
     },
     {
       "name": "USER/RADROACH_RACES/race.min.js",
-      "url": "assets/race.min.js"
+      "url": "storage/RACE.ts"
     },
     {
       "name": "USER/RADROACH_RACES/maps.min.js",
-      "url": "assets/maps.min.js"
+      "url": "storage/MAPS.ts"
     },
     {
       "name": "USER/RADROACH_RACES/roach.json",
-      "url": "assets/roach.json"
+      "url": "storage/ROACH.json"
     },
     {
       "name": "USER/RADROACH_RACES/titleimg.bin",
-      "url": "assets/titleimg.bin"
+      "url": "storage/TITLEIMG.bin"
     },
     {
       "name": "USER/RADROACH_RACES/circlew.bin",
-      "url": "assets/circlew.bin"
+      "url": "storage/CIRCLEW.bin"
     },
     {
       "name": "USER/RADROACH_RACES/trianglew.bin",
-      "url": "assets/trianglew.bin"
+      "url": "storage/TRIANGLEW.bin"
     },
     {
       "name": "USER/RADROACH_RACES/deltaw.bin",
-      "url": "assets/deltaw.bin"
+      "url": "storage/DELTAW.bin"
     },
     {
       "name": "USER/RADROACH_RACES/squarew.bin",
-      "url": "assets/squarew.bin"
+      "url": "storage/SQUAREW.bin"
     },
     {
       "name": "USER/RADROACH_RACES/diamondw.bin",
-      "url": "assets/diamondw.bin"
+      "url": "storage/DIAMONDW.bin"
     },
     {
       "name": "USER/RADROACH_RACES/bugle.wav",
-      "url": "assets/bugle.wav"
+      "url": "storage/BUGLE.wav"
     },
     {
       "name": "USER/RADROACH_RACES/flap.wav",
-      "url": "assets/flap.wav"
+      "url": "storage/FLAP.wav"
     },
     {
       "name": "USER/RADROACH_RACES/winner.wav",
-      "url": "assets/winner.wav"
+      "url": "storage/WINNER.wav"
     }
   ],
   "storageOptional": []

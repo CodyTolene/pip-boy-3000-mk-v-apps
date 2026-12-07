@@ -4,14 +4,20 @@
   "author": "@CodyTolene",
   "version": "1.0.0",
   "description": "PipTube lets Vault residents browse holotapes and loop training films directly in the Pip-Boy's DATA interface, calibrated for the approved 340x210 viewport.",
-  "icon": "assets/piptube.png",
-  "previews": ["piptube.mp4"],
+  "icon": "storage/PIPTUBE.png",
+  "previews": ["previews/PIPTUBE.mp4"],
   "tags": "media,video",
   "type": "app",
   "readme": "README.md",
   "storage": [
-    { "name": "USER/piptube.js", "url": "app.min.js" },
-    { "name": "USER/PIPTUBE/piptube.min.js", "url": "assets/piptube.min.js" }
+    {
+      "name": "USER/piptube.js",
+      "url": "storage/APP.ts"
+    },
+    {
+      "name": "USER/PIPTUBE/piptube.min.js",
+      "url": "storage/PIPTUBE.ts"
+    }
   ],
   "storageOptional": []
 }

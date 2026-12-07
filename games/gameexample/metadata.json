@@ -4,11 +4,16 @@
   "author": "@CodyTolene",
   "version": "1.0.2",
   "description": "A game example that you can use as a template for your own game.",
-  "icon": "gameexample.png",
-  "previews": ["gameexample.mp4"],
+  "icon": "storage/GAMEEXAMPLE.png",
+  "previews": ["previews/GAMEEXAMPLE.mp4"],
   "tags": "game,experiment",
   "type": "app",
   "readme": "README.md",
-  "storage": [{ "name": "USER/gameexample.js", "url": "app.min.js" }],
+  "storage": [
+    {
+      "name": "USER/gameexample.js",
+      "url": "storage/APP.ts"
+    }
+  ],
   "storageOptional": []
 }

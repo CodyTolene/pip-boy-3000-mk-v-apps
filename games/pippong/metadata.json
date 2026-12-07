@@ -2,13 +2,18 @@
   "id": "pippong",
   "name": "Pip-Pong",
   "author": "@CodyTolene",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "description": "Pip-Pong is a simple game where you control a paddle that hits a ball back and forth.",
-  "icon": "pippong.png",
-  "previews": ["pippong.mp4"],
+  "icon": "storage/PIPPONG.png",
+  "previews": ["previews/PIPPONG.mp4"],
   "tags": "game",
   "type": "app",
   "readme": "README.md",
-  "storage": [{ "name": "USER/pippong.js", "url": "PipPong.min.js" }],
+  "storage": [
+    {
+      "name": "USER/pippong.js",
+      "url": "storage/PIPPONG.ts"
+    }
+  ],
   "storageOptional": []
 }

@@ -4,21 +4,39 @@
   "author": "@CodyTolene",
   "version": "3.1.1",
   "description": "Stack, rotate, and clear falling blocks in this Tetris inspired mini-game. Simple, addictive, and perfect for idle moments between scavenging runs or stimpak breaks.",
-  "icon": "assets/piptris.png",
-  "previews": ["piptris.mp4"],
+  "icon": "storage/PIPTRIS.png",
+  "previews": ["previews/PIPTRIS.mp4"],
   "tags": "game",
   "type": "app",
   "readme": "README.md",
   "storage": [
-    { "name": "USER/piptris.js", "url": "app.min.js" },
-    { "name": "USER/PIPTRIS/piptris.min.js", "url": "assets/piptris.min.js" },
-    { "name": "USER/PIPTRIS/piptris.json", "url": "assets/piptris.json" },
-    { "name": "USER/PIPTRIS/block.json", "url": "assets/block.json" },
-    { "name": "USER/PIPTRIS/gear.json", "url": "assets/gear.json" },
-    { "name": "USER/PIPTRIS/nuke.json", "url": "assets/nuke.json" },
+    {
+      "name": "USER/piptris.js",
+      "url": "storage/APP.ts"
+    },
+    {
+      "name": "USER/PIPTRIS/piptris.min.js",
+      "url": "storage/PIPTRIS.ts"
+    },
+    {
+      "name": "USER/PIPTRIS/piptris.json",
+      "url": "storage/PIPTRIS.json"
+    },
+    {
+      "name": "USER/PIPTRIS/block.json",
+      "url": "storage/BLOCK.json"
+    },
+    {
+      "name": "USER/PIPTRIS/gear.json",
+      "url": "storage/GEAR.json"
+    },
+    {
+      "name": "USER/PIPTRIS/nuke.json",
+      "url": "storage/NUKE.json"
+    },
     {
       "name": "USER/PIPTRIS/radioactive.json",
-      "url": "assets/radioactive.json"
+      "url": "storage/RADIOACTIVE.json"
     }
   ],
   "storageOptional": [
@@ -26,25 +44,25 @@
       "label": "Big Band Swing (Music)",
       "name": "USER/PIPTRIS/piptris-big-band-swing.wav",
       "sizeKB": 826,
-      "url": "assets/piptris-big-band-swing.wav"
+      "url": "optional/PIPTRIS-BIG-BAND-SWING.wav"
     },
     {
       "label": "Electro Swing (Music)",
       "name": "USER/PIPTRIS/piptris-electro-swing.wav",
       "sizeKB": 1150,
-      "url": "assets/piptris-electro-swing.wav"
+      "url": "optional/PIPTRIS-ELECTRO-SWING.wav"
     },
     {
       "label": "Symphony (Music)",
       "name": "USER/PIPTRIS/piptris-symphony.wav",
       "sizeKB": 1614,
-      "url": "assets/piptris-symphony.wav"
+      "url": "optional/PIPTRIS-SYMPHONY.wav"
     },
     {
       "label": "Whimsical (Music)",
       "name": "USER/PIPTRIS/piptris-whimsical.wav",
       "sizeKB": 1635,
-      "url": "assets/piptris-whimsical.wav"
+      "url": "optional/PIPTRIS-WHIMSICAL.wav"
     }
   ]
 }

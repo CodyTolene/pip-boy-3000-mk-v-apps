@@ -4,7 +4,7 @@
   "author": "@Theeohn",
   "version": "1.0.1",
   "description": "One of the most famous single-player card games, now playable on the Pip-Boy!",
-  "icon": "assets/solitaire.png",
+  "icon": "storage/SOLITAIRE.png",
   "previews": [],
   "tags": "game,cards",
   "type": "app",
@@ -12,55 +12,55 @@
   "storage": [
     {
       "name": "USER/solitaire.js",
-      "url": "app.min.js"
+      "url": "storage/APP.ts"
     },
     {
       "name": "USER/SOLITAIRE/13.json",
-      "url": "assets/13.json"
+      "url": "storage/13.json"
     },
     {
       "name": "USER/SOLITAIRE/atomic.json",
-      "url": "assets/atomic.json"
+      "url": "storage/ATOMIC.json"
     },
     {
       "name": "USER/SOLITAIRE/bison.json",
-      "url": "assets/bison.json"
+      "url": "storage/BISON.json"
     },
     {
       "name": "USER/SOLITAIRE/gomorrah.json",
-      "url": "assets/gomorrah.json"
+      "url": "storage/GOMORRAH.json"
     },
     {
       "name": "USER/SOLITAIRE/lucky.json",
-      "url": "assets/lucky.json"
+      "url": "storage/LUCKY.json"
     },
     {
       "name": "USER/SOLITAIRE/pebbles.json",
-      "url": "assets/pebbles.json"
+      "url": "storage/PEBBLES.json"
     },
     {
       "name": "USER/SOLITAIRE/sierra.json",
-      "url": "assets/sierra.json"
+      "url": "storage/SIERRA.json"
     },
     {
       "name": "USER/SOLITAIRE/silver.json",
-      "url": "assets/silver.json"
+      "url": "storage/SILVER.json"
     },
     {
       "name": "USER/SOLITAIRE/tops.json",
-      "url": "assets/tops.json"
+      "url": "storage/TOPS.json"
     },
     {
       "name": "USER/SOLITAIRE/ultra.json",
-      "url": "assets/ultra.json"
+      "url": "storage/ULTRA.json"
     },
     {
       "name": "USER/SOLITAIRE/vaultb.json",
-      "url": "assets/vaultb.json"
+      "url": "storage/VAULTB.json"
     },
     {
       "name": "USER/SOLITAIRE/wild.json",
-      "url": "assets/wild.json"
+      "url": "storage/WILD.json"
     }
   ],
   "storageOptional": []

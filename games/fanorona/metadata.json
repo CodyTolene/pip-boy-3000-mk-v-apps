@@ -4,7 +4,7 @@
   "author": "@Theeohn",
   "version": "1.0.1",
   "description": "An abstract strategy board game for 2 players, similar to checkers. Originates from Madagascar.",
-  "icon": "assets/fanorona.png",
+  "icon": "storage/FANORONA.png",
   "previews": [],
   "tags": "game,strategy",
   "type": "app",
@@ -12,11 +12,11 @@
   "storage": [
     {
       "name": "USER/fanorona.js",
-      "url": "app.min.js"
+      "url": "storage/APP.ts"
     },
     {
       "name": "USER/FANORONA/LICENSE",
-      "url": "assets/LICENSE"
+      "url": "storage/LICENSE"
     }
   ],
   "storageOptional": []

@@ -1,0 +1,64 @@
+name: Validate Apps
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/validate.yml'
+      - '.scripts/**'
+      - 'apps/**'
+      - 'games/**'
+      - 'types/**'
+      - 'eslint.config.js'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'prettier.config.cjs'
+      - 'tsconfig.json'
+
+concurrency:
+  group: apps-validate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Validate and production build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Verify sources and production build
+        run: npm run verify
+
+      - name: Reject committed build output
+        shell: bash
+        run: |
+          # Apps stay TypeScript sources in git; built JS and the catalogs are
+          # release artifacts only. A .min.js is allowed only as a prebuilt
+          # module with no .ts next to it (check-layout enforces that part).
+          stray=$(find apps games -type f -iname '*.js' ! -iname '*.min.js' -print -quit)
+          if [ -n "$stray" ] || [ -e apps/apps.json ] || [ -e games/games.json ]; then
+            echo 'Generated JavaScript and catalogs must not be committed.' >&2
+            exit 1
+          fi
+
+      - name: Package production output
+        working-directory: dist
+        run: zip -q -r pip-boy-3000-mk-v-apps.zip pip-boy-3000-mk-v-apps
+
+      - name: Upload production artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: pip-boy-3000-mk-v-apps-${{ github.sha }}
+          path: dist/pip-boy-3000-mk-v-apps.zip
+          if-no-files-found: error
+          retention-days: 1

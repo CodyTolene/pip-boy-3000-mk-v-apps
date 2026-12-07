@@ -1,19 +1,42 @@
 {
   "name": "pip-boy-3000-mk-v-apps",
-  "private": true,
   "version": "1.0.0",
+  "description": "TypeScript sources for Pip-Boy 3000 Mk V apps and games.",
+  "private": true,
+  "license": "PolyForm-Noncommercial-1.0.0",
   "type": "module",
-  "scripts": {
-    "build": "node --experimental-strip-types .scripts/build.ts",
-    "format": "prettier --write .",
-    "min": "node .scripts/minify.js",
-    "min:watch": "node .scripts/minify.js --watch",
-    "prepare": "husky"
+  "engines": {
+    "node": ">=22.18"
   },
+  "scripts": {
+    "build": "node .scripts/build.ts",
+    "format": "prettier --write .",
+    "device": "node .scripts/device.ts",
+    "prepare": "husky",
+    "upload": "node .scripts/upload.ts",
+    "verify": "node .scripts/verify.ts"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/CodyTolene/pip-boy-3000-mk-v-apps.git"
+  },
+  "bugs": {
+    "url": "https://github.com/CodyTolene/pip-boy-3000-mk-v-apps/issues"
+  },
+  "homepage": "https://github.com/CodyTolene/pip-boy-3000-mk-v-apps#readme",
   "devDependencies": {
-    "@types/node": "^25.5.0",
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.2.0",
+    "@types/pngjs": "^6.0.5",
+    "ajv": "^8.20.0",
+    "eslint": "^10.8.1",
     "husky": "^9.1.7",
-    "prettier": "^3.8.1",
-    "terser": "^5.39.0"
+    "pngjs": "^7.0.0",
+    "prettier": "^3.9.6",
+    "serialport": "^13.0.0",
+    "terser": "^5.50.0",
+    "ts-blank-space": "^0.9.0",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.67.0"
   }
 }

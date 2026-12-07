@@ -2,13 +2,18 @@
   "id": "asteroid",
   "name": "Asteroids",
   "author": "@rblakesley",
-  "version": "0.03",
+  "version": "0.04",
   "description": "An Asteroids Game",
-  "icon": "app.png",
-  "previews": ["asteroid.mp4"],
+  "icon": "storage/APP.png",
+  "previews": ["previews/ASTEROID.mp4"],
   "tags": "game",
   "type": "app",
   "readme": "README.md",
-  "storage": [{ "name": "USER/asteroid.js", "url": "app.js" }],
+  "storage": [
+    {
+      "name": "USER/asteroid.js",
+      "url": "storage/APP.ts"
+    }
+  ],
   "storageOptional": []
 }
