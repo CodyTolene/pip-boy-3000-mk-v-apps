@@ -99,10 +99,6 @@
           "description": "File in the app directory. A script entry points at its .ts source; the build ships the .min.js made from it.",
           "$ref": "#/definitions/relativePath"
         },
-        "minify": {
-          "description": "Set to false to install the readable .js build of a .ts source instead of the .min.js. For apps that were device-tested unminified.",
-          "type": "boolean"
-        },
         "label": {
           "description": "Shown in the optional file picker.",
           "type": "string",

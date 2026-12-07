@@ -70,9 +70,9 @@ function prefixAssetPath(
 }
 
 /**
- * Rewrites a storage list for production: script sources become built files,
- * the repository-only `minify` flag is dropped, and (for a catalog) paths are
- * prefixed with the app's folder. Pass an empty `entryDir` to leave paths
+ * Rewrites a storage list for production: script sources become their built
+ * `.min.js` files and (for a catalog) paths are prefixed with the app's
+ * folder. Pass an empty `entryDir` to leave paths
  * relative to the app folder.
  */
 export function toProductionStorage(
@@ -88,12 +88,11 @@ export function toProductionStorage(
       return item;
     }
 
-    const { minify, ...rest } = item;
+    const rest = { ...item };
     for (const key of ['url', 'previewMp3', 'previewMp4']) {
       const value = rest[key];
       if (typeof value !== 'string') continue;
-      const built =
-        key === 'url' ? toProductionUrl(value, minify !== false) : value;
+      const built = key === 'url' ? toProductionUrl(value) : value;
       rest[key] = entryDir
         ? (prefixAssetPath(built, entryDir) ?? built)
         : built;

@@ -12,7 +12,7 @@
  *
  * Everything is read from the production artifact under `dist/`, so the bytes
  * sent are the bytes a pip-boy.com install would fetch. In that artifact a
- * script's `url` already points at its built `.min.js` (or `.js`), while
+ * script's `url` already points at its built `.min.js`, while
  * `name` is the path on the SD card.
  *
  * The `.info` file is written the way a pip-boy.com install writes it.

@@ -4,22 +4,31 @@
   "author": "@CodyTolene",
   "version": "1.2.1",
   "description": "Toss tabletop dice: D2, D4, D6, D8, D10, D12, D20, and D100. War never changes, but your roll might!",
-  "icon": "assets/diceroller.png",
-  "previews": ["diceroller.mp4"],
+  "icon": "storage/DICEROLLER.png",
+  "previews": ["previews/DICEROLLER.mp4"],
   "tags": "game,tool",
   "type": "app",
   "readme": "README.md",
   "storage": [
-    { "name": "USER/diceroller.js", "url": "app.ts" },
+    {
+      "name": "USER/diceroller.js",
+      "url": "storage/APP.ts"
+    },
     {
       "name": "USER/DICE_ROLLER/diceroller.min.js",
-      "url": "assets/diceroller.ts"
+      "url": "storage/DICEROLLER.ts"
     },
-    { "name": "USER/DICE_ROLLER/coin-drop.wav", "url": "assets/coin-drop.wav" },
-    { "name": "USER/DICE_ROLLER/coin-flip.wav", "url": "assets/coin-flip.wav" },
+    {
+      "name": "USER/DICE_ROLLER/coin-drop.wav",
+      "url": "storage/COIN-DROP.wav"
+    },
+    {
+      "name": "USER/DICE_ROLLER/coin-flip.wav",
+      "url": "storage/COIN-FLIP.wav"
+    },
     {
       "name": "USER/DICE_ROLLER/dice-throw.wav",
-      "url": "assets/dice-throw.wav"
+      "url": "storage/DICE-THROW.wav"
     }
   ],
   "storageOptional": []

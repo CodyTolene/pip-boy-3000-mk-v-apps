@@ -121,7 +121,7 @@ How to read the markers in this file:
 .scripts/             # build, verify, upload and device tooling (TypeScript)
 apps/<id>/            # One folder per app
 games/<id>/           # One folder per game
-types/                # Mk V typings: espruino, graphics, pip, firmware, app
+types/                # Mk V typings: espruino, graphics, pip, firmware, app, legacy
 dist/                 # Build output (gitignored), see 2.5
 AGENTS.md             # This file
 CODEOWNERS            # One line per app/game folder
@@ -132,32 +132,52 @@ Apps live under `apps/<id>/`, games under `games/<id>/`. Layout for new apps:
 
 ```
 apps/<id>/            (or games/<id>/)
-├── app.ts            # TypeScript source
 ├── metadata.json     # Registration entry for pip-boy.com
 ├── README.md         # Description, controls, credits, license
 ├── ChangeLog         # Version history
 ├── LICENSE           # Optional, when the app's license differs from the repo's
-└── assets/           # Icon, images, sounds, extra .ts modules, data files
+├── storage/          # Required files: every metadata `storage` url
+│   ├── APP.ts        # Main TypeScript source
+│   ├── TYPES.d.ts    # The app's own type definitions
+│   ├── ICON.png      # Icon
+│   └── ...           # Images, sounds, extra .ts modules, data files
+├── optional/         # `storageOptional` files, when used
+└── previews/         # Preview media, when used
 ```
+
+This is the layout of the `pip-boy-3000-holotapes` repo.
+
+- **Only those four files and the three folders sit in an app folder.**
+  `npm run verify` rejects anything else at the top level.
+- **Every `storage` url is a file directly under `storage/`,** every
+  `storageOptional` url directly under `optional/`, every preview (and an
+  optional entry's `previewMp3` / `previewMp4`) directly under `previews/`,
+  and the icon directly under `storage/`. No subfolders.
+- **Repository file names are upper-case with lower-case extensions**
+  (`APP.ts`, `TITLE.bin`, `TYPES.d.ts`). The path on the SD card is the
+  entry's `name` in `metadata.json` and keeps whatever case the app expects;
+  renaming a repository file never changes what is installed.
+- **Type definitions live in `storage/TYPES.d.ts`,** never in a `.ts` source:
+  every `interface` and `type` alias the app declares. The file is a global
+  declaration file (no `import` / `export`), so prefix each name with the
+  app's name in PascalCase (`BookItSaveFile`) and give it a JSDoc line. It is
+  never built or installed. A file-local `declare let` / `declare const` for a
+  global the app uses stays in the `.ts`, because it cannot be global.
 
 - **Sources are TypeScript and build output is not committed.** `npm run build`
   erases the types and writes a readable `.js` and a minified `.min.js` for
   every `.ts` into `dist/pip-boy-3000-mk-v-apps/`; the minified build is what
-  gets installed (M17, M23). Never commit a `.js`, or a `.min.js` beside a
-  `.ts`: `npm run verify` and CI reject them.
-- The only committed `.min.js` files are prebuilt modules whose source is not in
-  the repo (no `.ts` beside them). They are copied to the build unchanged; never
-  edit or regenerate them.
+  gets installed (M17, M23). Never commit a `.js` or a `.min.js`:
+  `npm run verify` and CI reject them.
+- **Every script is a typed `.ts` source, built the same way.** There are no
+  prebuilt modules, no per-app build options and no `// @ts-nocheck`.
 - The catalogs `apps/apps.json` and `games/games.json` are generated into
   `dist/` only. They are not in the repo.
-- **Legacy sources.** Apps written before the move to TypeScript were renamed
-  from `.js` to `.ts` unchanged, with this first line:
-  `// @ts-nocheck Legacy JavaScript source; remove this line to type-check it.`
-  The build strips that line, so the shipped code is the original JavaScript.
-  Such a file is not type-checked and ESLint only parses it. Keep the line when
-  making a small change to a legacy app; remove it only when asked to type the
-  app. **New apps, ports and rewrites never carry it.**
-- Previews (`.mp4` clips, screenshots) sit in the app folder and are listed in
+- **Older apps were typed without changing their code.** Apps written before
+  the move to TypeScript had types added around the JavaScript they already
+  shipped, so they pass the type checker but still contain the patterns listed
+  in 2.6. Passing `tsc` does not make an app a model to copy.
+- Previews (`.mp4` clips, screenshots) sit in `previews/` and are listed in
   `metadata.json` `previews`.
 - There are **no `APPINFO/*.info` files in the repo**: the app loader writes
   the `.info` file at install time from `metadata.json`. They only exist in
@@ -236,37 +256,45 @@ built-in type stripping) and `npm install`. Details are in
 | `npm run upload` | Builds, then installs one app on a Pip-Boy connected by USB (`-- <id> --dry-run` prints a plan). |
 | `npm run device` | Holds the serial port open: console (`eval`, `send`) and a device log.                           |
 
-- **Build pipeline, per `.ts`:** strip the legacy `@ts-nocheck` line → erase
-  types (`ts-blank-space`; no transpile, no polyfills) → Prettier → `<name>.js`
-  → terser (`compress` + `mangle`, `compress.directives: false`) →
+- **Build pipeline, the same for every `.ts`:** erase types (`ts-blank-space`;
+  no transpile, no polyfills) → Prettier → `<name>.js` → terser (`compress` +
+  `mangle`, `compress.directives: false`, `compress.hoist_funs: true`) →
   `<name>.min.js`. The output is plain text, **not pretokenised**: the launcher
   `eval`s the file as a string (section 8).
 - **TypeScript must be erasable:** types, interfaces and annotations only. No
   `enum`, `namespace`, parameter properties, decorators, `import` or `export`
   (`erasableSyntaxOnly` enforces it). The typings in `types/` are global; don't
   redeclare `Pip`, `g`, `E` or `settings` in an app.
-- **Typed apps use real types.** No `any` and no `unknown` in new code; declare
-  an interface for the app's own data. `types/` leaves 3000a-only APIs
-  (`Pip.playSound`, `Pip.onExclusive`, `h`, …) undeclared on purpose, makes
-  `clearInterval` / `clearTimeout` / `clearWatch` require an id, and marks
+- **Apps use real types.** No `any`, no `unknown`, no `@ts-nocheck`,
+  `@ts-ignore` or `eslint-disable`, and an explicit return type on every
+  function (ESLint enforces all of it); declare an interface for the app's own
+  data. `types/` leaves 3000a-only APIs
+  (`Pip.playSound`, `Pip.onExclusive`, `h`, …) undeclared on purpose and marks
   `Math.randInt` and `setFontMonofonto14` optional, so several M-checks fail at
   compile time.
+- **`types/legacy.d.ts`** declares what older apps use so they type-check as
+  shipped: argument-less `clearInterval()` / `clearTimeout()` / `clearWatch()`
+  / `Pip.removeAllListeners()`, hex-string colours on `g`, some FW.JS globals.
+  A declaration there is not permission: M19 and section 6 still apply to new
+  code, and the compiler will not catch an argument-less clear.
 - `'ram'` / `'jit'` directives survive the build (the verify step `minifier`
   checks this). After changing a hot function, confirm with
   `grep -c '"ram"' dist/pip-boy-3000-mk-v-apps/apps/<id>/app.min.js`. Never
   edit anything under `dist/`; change the source and rebuild.
-- **`"minify": false`** on a `storage` entry ships the readable `.js` instead
-  of the `.min.js`. It exists for a few legacy apps that were installed
-  unminified; new apps must not use it (M23).
+- **Function hoisting.** The minifier moves every function declaration to the
+  top of its scope (terser `hoist_funs`) in every script, because Espruino does
+  not hoist them: older sources that call a function above its declaration
+  throw a `ReferenceError` on the device without it (seen with PipDoom on
+  firmware 1.33). It is a safety net, not a licence: the readable `.js` is not
+  reordered, so still declare functions before use (3.4, S22).
 - **Terser / Espruino scoping hazard:** terser follows normal block scoping and
   may reuse a short name in an inner block, while Espruino scopes `let`/`const`
   more like `var`. A minified loop variable can then overwrite a parameter that
   is needed later, causing device-only failures such as "Function not found!".
   This is why device tests run against the minified build (S19).
-- In `dist/`, the build rewrites each script `url` from `.ts` to `.min.js` (or
-  `.js`), drops `minify`, and in the catalogs prefixes `icon`, `readme`,
-  `previews` and `storage[].url` / `storageOptional[].url` with the app's
-  folder name.
+- In `dist/`, the build rewrites each script `url` from `.ts` to `.min.js`,
+  and in the catalogs prefixes `icon`, `readme`, `previews` and
+  `storage[].url` / `storageOptional[].url` with the app's folder name.
 - Code style is Prettier with the repo config (`singleQuote`, `printWidth: 80`,
   `trailingComma: 'all'`, `proseWrap: 'always'`). `.prettierignore` skips
   `dist/`, `*.min.js`, `ChangeLog` and this file; keep this file wrapped at 80
@@ -290,17 +318,17 @@ built-in type stripping) and `npm install`. Details are in
 Most apps in this repo predate these rules and do not follow them. Patterns you
 will find, and must not copy into new code:
 
-- Bootstrap `app.ts` files that strip the OS out of memory (argument-less
+- Bootstrap `APP.ts` files that strip the OS out of memory (argument-less
   `clearInterval()` / `clearTimeout()` / `clearWatch()`,
   `Pip.removeAllListeners()`, deleting OS globals such as `bC`) and then `eval`
   the real app from `USER/<APP_ID>/`, leaving by `E.reboot()`.
 - A `setWatch` on `BTN_POWER` that calls `E.reboot()`, some after unhooking
   first.
 - Drawing on the OS buffers `bC` / `bH` / `bF` or on `g`.
-- Source files not named `app.ts`, icons outside `assets/`, an unminified
-  build installed directly (`"minify": false`), `var`, ids that differ in case
-  from the installed file, one-line or dated ChangeLog entries.
-- The `@ts-nocheck` first line (2.1).
+- `var`, ids that differ in case from the
+  installed file, one-line or dated ChangeLog entries.
+- Functions called above their declaration (they only work on the device
+  because the minifier hoists them, 2.5).
 
 Rules for touching them:
 
@@ -919,14 +947,14 @@ rule here exists to keep an app's footprint small and to leave nothing behind.
   "author": "@your-username",
   "version": "1.0.0",
   "description": "One or two sentences.",
-  "icon": "assets/myapp.png",
+  "icon": "storage/ICON.png",
   "previews": [],
   "tags": "tool",
   "type": "app",
   "readme": "README.md",
   "storage": [
-    { "name": "USER/myapp.js", "url": "app.ts" },
-    { "name": "USER/MYAPP/title.bin", "url": "assets/title.bin" }
+    { "name": "USER/myapp.js", "url": "storage/APP.ts" },
+    { "name": "USER/MYAPP/title.bin", "url": "storage/TITLE.bin" }
   ],
   "storageOptional": []
 }
@@ -938,12 +966,12 @@ rule here exists to keep an app's footprint small and to leave nothing behind.
 | `name`            | Shown in INV > APPS and on pip-boy.com.                                                 |
 | `author`          | GitHub handle(s) prefixed with `@`, space-separated.                                    |
 | `version`         | Semver. New apps and ports start at `1.0.0`. Bump it on every change to the app.        |
-| `icon`            | PNG in the app folder, normally `assets/<id>.png`.                                      |
-| `previews`        | Preview files in the app folder (e.g. `<id>.mp4`); may be empty.                        |
+| `icon`            | PNG directly under `storage/`.                                                          |
+| `previews`        | Preview files directly under `previews/`; may be empty.                                 |
 | `tags`            | Comma-separated, e.g. `game`, `tool`, `media`. Games are marked by tag, not type.       |
 | `type`            | `"app"` for apps **and** games (every repo entry uses `"app"`).                         |
 | `storage[].name`  | SD-card path: `USER/<id>.js` first, then `USER/<APP_ID>/...` assets.                    |
-| `storage[].url`   | Path relative to the app folder (`app.ts`, `assets/...`). Scripts point at the `.ts`.   |
+| `storage[].url`   | A file directly under `storage/` (`storage/APP.ts`). Scripts point at the `.ts`.        |
 | `storageOptional` | Same shape as `storage`; files the user may choose to install (e.g. large media packs). |
 
 Everything an app reads at runtime, including lazily loaded modules, needs a
@@ -961,7 +989,7 @@ written by `npm run build` into `dist/pip-boy-3000-mk-v-apps/apps/` and
 are not committed.
 
 `metadata.json` is validated against `.scripts/metadata.schema.json` (no extra
-fields). Script entries may add `"minify": false` (2.5); optional entries may
+fields). Optional entries may
 add `label`, `sizeKB`, `previewMp3` and `previewMp4`.
 
 ### 4.3 `APPINFO/<id>.info`
@@ -998,7 +1026,7 @@ has its own `R`/`S` series, so name the target in a review ("Mk V S03").
 
 | #   | Check                                                                                                                                              | How to verify                                                                           |
 | --- | -------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
-| M01 | Code is scoped (IIFE invoked with `})();`, or a block) and runs on load. No 3000a return object.                                                   | Read the start and end of `app.ts`.                                                     |
+| M01 | Code is scoped (IIFE invoked with `})();`, or a block) and runs on load. No 3000a return object.                                                   | Read the start and end of `APP.ts`.                                                     |
 | M02 | Starts by calling and deleting `Pip.removeSubmenu` and `Pip.remove`.                                                                               | First lines of the scope.                                                               |
 | M03 | Cleanup is one named `unhook()` assigned to `Pip.remove`.                                                                                          | Search for `Pip.remove =`.                                                              |
 | M04 | Every `Pip.on` has a matching `Pip.removeListener` in `Pip.remove`.                                                                                | Cross-reference event names and handler names.                                          |
@@ -1014,13 +1042,13 @@ has its own `R`/`S` series, so name the target in a review ("Mk V S03").
 | M14 | `metadata.json`: valid semver, `type: "app"`, `storage[0].name` is `USER/<id>.js`, icon exists.                                                    | Read the file.                                                                          |
 | M15 | `.info` (hand-off / release packages) `files` = `APPINFO/<id>.info` + storage names; `id`/`name`/`version` match metadata and `ChangeLog`.         | Compare the three files. In the repo, compare metadata and `ChangeLog`.                 |
 | M16 | Every runtime file path in the code is installed by `storage` (or created by the app).                                                             | `grep` for `USER/` and `E.openFile`.                                                    |
-| M17 | No build output is committed (`.js`, a `.min.js` beside a `.ts`, catalogs) and `npm run verify` passes.                                            | Run `npm run verify` (see the note below).                                              |
+| M17 | No JavaScript or build output is committed (`.js`, `.min.js`, catalogs) and `npm run verify` passes.                                               | Run `npm run verify` (see the note below).                                              |
 | M18 | `README.md` has a description and a controls table; `ChangeLog` has an entry for the current version.                                              | Read the files.                                                                         |
 | M19 | No argument-less `clearInterval()`, `clearTimeout()`, `clearWatch()` or `Pip.removeAllListeners()`.                                                | `grep` for `clearInterval()`, `clearTimeout()`, `clearWatch()`, `removeAllListeners()`. |
 | M20 | Every `clearInterval` / `clearTimeout` / `clearWatch` is guarded (`if (h)`), and handles are reset to `undefined`.                                 | Read each call and each timeout callback.                                               |
 | M21 | `Pip.remove` releases every large structure (buffer, caches, loaded data, big tables).                                                             | List the app's large `let`s; each must be set to `undefined` in `Pip.remove`.           |
 | M22 | No unbounded growth: no array, cache or saved list that grows with use without a cap.                                                              | Read every `push`, index assignment and cache.                                          |
-| M23 | Only the minified build is installed: script `url`s point at `.ts` with no `"minify": false`.                                                      | Read `metadata.json`.                                                                   |
+| M23 | Only the minified build is installed: every script `url` points at a `.ts` source.                                                                 | Read `metadata.json`.                                                                   |
 | M24 | One press of the power button unhooks the app: the screen timer checks `Pip.sleeping` / `BTN_POWER` and calls `unhook()`.                          | Read the flip interval; press power on the device and check nothing keeps running.      |
 | M25 | `unhook()` is safe to run repeatedly (power check, then the OS's `Pip.remove()`).                                                                  | Call it three times in a row in a test; nothing throws, nothing is saved twice.         |
 
@@ -1030,12 +1058,10 @@ Notes on the mandatory checks:
 - **M15:** the repo holds no `.info` files; the check applies in full to
   hand-off folders and release zips.
 - **M17:** the build is the only source of `.min.js` files, so there is nothing
-  to compare. A committed prebuilt `.min.js` (no `.ts` beside it) is allowed
-  only where it already exists; new apps ship source.
-- **M23:** `"minify": false` on a legacy app is a pre-existing note, not a
-  failure of the change under review.
-- **Typed apps:** a new app must pass `tsc` without `@ts-nocheck`, `any` or
-  `unknown`.
+  to compare. Every script ships as source.
+- **M23:** a script `url` ending in `.js` or `.min.js` fails.
+- **Typed apps:** every app must pass `tsc` and ESLint without `@ts-nocheck`,
+  `any` or `unknown`.
 - **M24, M25:** on 1.35 the OS calls `Pip.remove()` after the press and up to
   twice on a long press, hence three calls in the test.
 - New apps, ports and rewrites must pass all of them. For a small change to a
@@ -1128,10 +1154,10 @@ Static review only; not run on hardware.
 | Creating arrays/objects/closures/strings per event                              | Garbage on every input; fragments memory.                                                  |
 | Arrays, caches or save lists that grow without a cap                            | Eventually exhaust the ~65KB shared with the OS.                                           |
 | `readFileSync` + `JSON.parse` of large files                                    | Holds the whole file and the parsed copy at once.                                          |
-| Installing the unminified build (`"minify": false` in a new app)                | Comments and whitespace in functions occupy RAM.                                           |
-| Committing `.js`, a `.min.js` beside a `.ts`, `apps.json` or `games.json`       | Build output lives in `dist/` only; `npm run verify` and CI reject it.                     |
-| Editing anything under `dist/`, or a prebuilt `.min.js`                         | Build output; change the source and rebuild.                                               |
-| `// @ts-nocheck`, `any` or `unknown` in a new app                               | New apps are type-checked against `types/`.                                                |
+| Installing the unminified build                                                 | Comments and whitespace in functions occupy RAM.                                           |
+| Committing `.js`, `.min.js`, `apps.json` or `games.json`                        | Build output lives in `dist/` only; `npm run verify` and CI reject it.                     |
+| Editing anything under `dist/`                                                  | Build output; change the source and rebuild.                                               |
+| `// @ts-nocheck`, `@ts-ignore`, `any` or `unknown`                              | Every app is type-checked against `types/`.                                                |
 | `enum`, `namespace`, parameter properties, `import` / `export`                  | The build only erases types; anything else reaches the device as a syntax error.           |
 | `HOLO/...` paths                                                                | 3000a layout. Mk V apps live in `USER/`.                                                   |
 | Non-JSON files in `APPINFO/` (e.g. a 3000a `HOLO.IMG`)                          | 1.35 stops reading app names at the first file that is not JSON.                           |
@@ -1153,7 +1179,7 @@ A holotape is never installed on the Mk V as-is. It is rewritten as a Mk V app.
 | Target                       | Source repo                          | Source format                                    | Installed on the SD card                          |
 | ---------------------------- | ------------------------------------ | ------------------------------------------------ | ------------------------------------------------- |
 | Pip-Boy 3000 (3000a), FO3/NV | `CodyTolene/pip-boy-3000-holotapes`  | TypeScript `storage/*.ts`, compiled by the build | `APPINFO/<APP_ID>.info` + `HOLO/<APP_ID>/…`       |
-| Pip-Boy 3000 Mk V, TV series | `CodyTolene/pip-boy-3000-mk-v-apps`  | TypeScript `app.ts`, compiled by the build       | `APPINFO/<id>.info` + `USER/<id>.js` + `USER/<APP_ID>/…` |
+| Pip-Boy 3000 Mk V, TV series | `CodyTolene/pip-boy-3000-mk-v-apps`  | TypeScript `APP.ts`, compiled by the build       | `APPINFO/<id>.info` + `USER/<id>.js` + `USER/<APP_ID>/…` |
 
 ### 7.1 Workflow
 
@@ -1254,8 +1280,8 @@ API or layout; _Inverted_ = do the opposite; _Dropped_ = does not apply.
 | R16, R17: required and runtime-loaded files in storage       | M16                                                            | Same           | Every runtime path has a storage entry.                      |
 | R18: README controls + ChangeLog entry                       | M18; ChangeLog format 2.4                                      | Same           | No date line; PR link on line 2.                             |
 | R19: `npm run verify`; no generated JS committed             | M17: `npm run verify`; no build output committed               | Same           | Output is plain minified text, not pretokenised.             |
-| R20–R23: `storage/`, `optional/`, `previews/`, filename case | 2.1 layout                                                     | Dropped        | `apps/<id>/` with `assets/`.                                 |
-| R24: transparent 120×120 icon                                | M14: icon exists                                               | Changed        | Keep a clear PNG icon in `assets/`.                          |
+| R20–R23: `storage/`, `optional/`, `previews/`, filename case | 2.1 layout                                                     | Same           | Same folders and file-name case.                             |
+| R24: transparent 120×120 icon                                | M14: icon exists                                               | Changed        | Keep a clear PNG icon in `storage/`.                         |
 | S01: dirty flags / targeted redraw                           | S01: full `G.flip()` every 50ms                                | Changed        | Redraw into `G`; no partial flips.                           |
 | S02: `'ram'` directive                                       | S02                                                            | Same           |                                                              |
 | S03: defer heavy loading                                     | 3.12: load screens on demand                                   | Same intent    |                                                              |
@@ -1330,12 +1356,12 @@ Ported by the steps in 7.1, the result is the
   "author": "@your-username",
   "version": "1.0.0",
   "description": "Counter demo. Pip-Boy 3000 Mk V port of the 3000a HELLOWORLD holotape.",
-  "icon": "assets/helloworld.png",
+  "icon": "storage/ICON.png",
   "previews": [],
   "tags": "tool",
   "type": "app",
   "readme": "README.md",
-  "storage": [{ "name": "USER/helloworld.js", "url": "app.ts" }],
+  "storage": [{ "name": "USER/helloworld.js", "url": "storage/APP.ts" }],
   "storageOptional": []
 }
 ```
@@ -1465,8 +1491,9 @@ real Mk V.
 - [ ] Names unique among installed apps; no non-JSON files in `APPINFO/` (S20)
 - [ ] `metadata.json` and `ChangeLog` (and any `.info`) agree at `1.0.0` (M14,
       M15)
-- [ ] Typed `app.ts` with no `@ts-nocheck`, `any` or `unknown`; script `url`s
-      point at `.ts`; no build output committed (M17, M23)
+- [ ] Typed `APP.ts` with no `@ts-nocheck`, `any` or `unknown`; script `url`s
+      point at `.ts`; types in `storage/TYPES.d.ts`; no build output committed
+      (M17, M23)
 - [ ] `npm run format` and `npm run verify` run;
       `CODEOWNERS` line added
 - [ ] README has a description and a controls table (M18)
@@ -1653,7 +1680,7 @@ E.defrag(); // defragment (slow — only before a big allocation)
 | Audio             | WAV, mono, 16kHz, 16-bit PCM (`pcm_s16le`). Stereo will not play.                          |
 | Video             | AVI, MS RLE (`msrle`), 8-bit paletted (`pal8`), 12fps, 400px wide; audio mono PCM 11025Hz. |
 | Full-screen image | 400×300, 2bpp, raw, 30,000 bytes (stream into `G.buffer`).                                 |
-| Icon              | PNG in the app folder.                                                                     |
+| Icon              | PNG in the app's `storage/` folder.                                                        |
 
 ```sh
 # Audio

@@ -43,9 +43,8 @@ jobs:
         shell: bash
         run: |
           # Apps stay TypeScript sources in git; built JS and the catalogs are
-          # release artifacts only. A .min.js is allowed only as a prebuilt
-          # module with no .ts next to it (check-layout enforces that part).
-          stray=$(find apps games -type f -iname '*.js' ! -iname '*.min.js' -print -quit)
+          # release artifacts only. Every script is a .ts source.
+          stray=$(find apps games -type f -iname '*.js' -print -quit)
           if [ -n "$stray" ] || [ -e apps/apps.json ] || [ -e games/games.json ]; then
             echo 'Generated JavaScript and catalogs must not be committed.' >&2
             exit 1

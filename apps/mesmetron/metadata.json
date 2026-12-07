@@ -4,7 +4,7 @@
   "author": "@Theeohn",
   "version": "1.1.2",
   "description": "Screensavers of all kinds rendered locally, no videos. Modular so you can make and add your own!",
-  "icon": "assets/mesmetron.png",
+  "icon": "storage/MESMETRON.png",
   "previews": [],
   "tags": "screensaver,fun",
   "type": "app",
@@ -12,71 +12,71 @@
   "storage": [
     {
       "name": "USER/mesmetron.js",
-      "url": "app.ts"
+      "url": "storage/APP.ts"
     },
     {
       "name": "USER/MESMETRON/title.min.js",
-      "url": "assets/title.ts"
+      "url": "storage/TITLE.ts"
     },
     {
       "name": "USER/MESMETRON/bouncer.min.js",
-      "url": "assets/bouncer.ts"
+      "url": "storage/BOUNCER.ts"
     },
     {
       "name": "USER/MESMETRON/fireworks.min.js",
-      "url": "assets/fireworks.ts"
+      "url": "storage/FIREWORKS.ts"
     },
     {
       "name": "USER/MESMETRON/burst.min.js",
-      "url": "assets/burst.ts"
+      "url": "storage/BURST.ts"
     },
     {
       "name": "USER/MESMETRON/matrix.min.js",
-      "url": "assets/matrix.ts"
+      "url": "storage/MATRIX.ts"
     },
     {
       "name": "USER/MESMETRON/ribbon.min.js",
-      "url": "assets/ribbon.ts"
+      "url": "storage/RIBBON.ts"
     },
     {
       "name": "USER/MESMETRON/spiral.min.js",
-      "url": "assets/spiral.ts"
+      "url": "storage/SPIRAL.ts"
     },
     {
       "name": "USER/MESMETRON/shapes.min.js",
-      "url": "assets/shapes.ts"
+      "url": "storage/SHAPES.ts"
     },
     {
       "name": "USER/MESMETRON/vortex.min.js",
-      "url": "assets/vortex.ts"
+      "url": "storage/VORTEX.ts"
     },
     {
       "name": "USER/MESMETRON/warp.min.js",
-      "url": "assets/warp.ts"
+      "url": "storage/WARP.ts"
     },
     {
       "name": "USER/MESMETRON/web.min.js",
-      "url": "assets/web.ts"
+      "url": "storage/WEB.ts"
     },
     {
       "name": "USER/MESMETRON/bombs.min.js",
-      "url": "assets/bombs.ts"
+      "url": "storage/BOMBS.ts"
     },
     {
       "name": "USER/MESMETRON/title.bin",
-      "url": "assets/title.bin"
+      "url": "storage/TITLE.bin"
     },
     {
       "name": "USER/MESMETRON/wild.wav",
-      "url": "assets/wild.wav"
+      "url": "storage/WILD.wav"
     },
     {
       "name": "USER/MESMETRON/rc.json",
-      "url": "assets/rc.json"
+      "url": "storage/RC.json"
     },
     {
       "name": "USER/MESMETRON/roach.json",
-      "url": "assets/roach.json"
+      "url": "storage/ROACH.json"
     }
   ],
   "storageOptional": []

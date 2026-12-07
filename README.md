@@ -41,7 +41,7 @@
   - [Upload to a device](#upload)
   - [Commands](#scripts)
   - [Releases](#releases)
-- [Existing JavaScript apps](#legacy)
+- [One build for every app](#typed-sources)
 - [Contributing](#contributing)
 - [License](#license)
 - [Wrapping Up](#wrapping-up)
@@ -143,15 +143,26 @@ npm install
 
    ```sh
    apps/<id>/           # or games/<id>/
-     app.ts             # Main TypeScript source
      metadata.json      # Registration entry for pip-boy.com
      README.md          # Description, controls, credits, license
      ChangeLog          # Version history
-     assets/            # Icon, images, sounds, extra .ts modules, data files
+     LICENSE            # Optional, when it differs from the repo license
+     storage/           # Required files (the metadata "storage" list)
+       APP.ts           #   main TypeScript source
+       TYPES.d.ts       #   the app's own type definitions
+       ICON.png         #   icon, plus images, sounds, modules, data files
+     optional/          # Files the user may choose to install, when used
+     previews/          # Preview clips and screenshots, when used
    ```
 
-2. Write `app.ts`. A Mk V app runs as soon as it is launched, so the whole file
-   is one invoked function that sets `Pip.remove`.
+   Files in those three folders have upper-case names with lower-case extensions
+   and sit directly in the folder (no subfolders). The name on the SD card comes
+   from `name` in `metadata.json`, not from the file name here.
+
+   This is the same layout as the pip-boy-3000-holotapes repo.
+
+2. Write `storage/APP.ts`. A Mk V app runs as soon as it is launched, so the
+   whole file is one invoked function that sets `Pip.remove`.
 
    <details>
    <summary>Expand/Collapse</summary>
@@ -266,15 +277,15 @@ npm install
      "author": "@your-github-username",
      "version": "1.0.0",
      "description": "One or two sentences.",
-     "icon": "assets/myapp.png",
+     "icon": "storage/ICON.png",
      "previews": [],
      "tags": "tool",
      "type": "app",
      "readme": "README.md",
      "storage": [
-       { "name": "USER/myapp.js", "url": "app.ts" },
-       { "name": "USER/MYAPP/menu.js", "url": "assets/menu.ts" },
-       { "name": "USER/MYAPP/title.bin", "url": "assets/title.bin" }
+       { "name": "USER/myapp.js", "url": "storage/APP.ts" },
+       { "name": "USER/MYAPP/menu.js", "url": "storage/MENU.ts" },
+       { "name": "USER/MYAPP/title.bin", "url": "storage/TITLE.bin" }
      ],
      "storageOptional": []
    }
@@ -376,27 +387,27 @@ builds.
 <!---------------------------------------------------------------------------->
 <!---------------------------------------------------------------------------->
 
-## Existing JavaScript apps <a name="legacy"></a>
+## One build for every app <a name="typed-sources"></a>
 
-The apps that were here before the move to TypeScript were renamed from `.js` to
-`.ts` without rewriting them. Each starts with this line:
+Every script in `apps/` and `games/` is a type-checked TypeScript source, and
+every one goes through the same build. There are no per-app build switches, no
+committed JavaScript and no `// @ts-nocheck`.
 
-```ts
-// @ts-nocheck Legacy JavaScript source; remove this line to type-check it.
-```
-
-The build removes that line, so the shipped code is the original JavaScript.
-While the line is there the file is not type-checked and only parsed by ESLint.
-Delete it when you want an app checked against `types/`, and fix what the
-compiler reports.
-
-Two more things apply to those apps:
-
-- A `storage` entry with `"minify": false` ships the readable `.js` build
-  instead of the `.min.js`. It is there for the few apps that were installed
-  unminified; new apps should not use it.
-- A `.min.js` with no `.ts` beside it is a prebuilt module whose source is not
-  in this repo. It is copied to the build as it is.
+- **Types.** `npm run verify` type-checks each source against `types/` in strict
+  mode and lints it: no `any`, no `unknown`, no `@ts-nocheck` / `@ts-ignore`,
+  and an explicit return type on every function. An app's own `interface` and
+  `type` definitions live in its `storage/TYPES.d.ts`, not in the `.ts` files,
+  with names prefixed by the app's name.
+- **Erasable syntax only.** The build deletes the types and changes nothing
+  else, so the JavaScript that runs on the Pip-Boy is the code you wrote.
+  `enum`, `namespace`, parameter properties, `import` and `export` are rejected.
+- **Function hoisting.** Espruino does not hoist function declarations: a call
+  above the line that declares the function is a `ReferenceError` on the device,
+  even though the same code runs in a browser. The minifier therefore moves
+  every function declaration to the top of its scope, in every script. Still
+  declare functions before you use them; the readable `.js` build is not
+  reordered.
+- **Minified output.** The `.min.js` is what gets installed, for every script.
 
 <p align="right">[ <a href="#index">Index</a> ]</p>
 

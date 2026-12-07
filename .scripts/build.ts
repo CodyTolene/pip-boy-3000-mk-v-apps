@@ -21,8 +21,9 @@
  *   3. Minifies it with terser (see `build/espruino-minify.ts`) and writes it
  *      as `.min.js`. This is the file that is installed on the device.
  *
- * Everything else in an app's folder (assets, README, ChangeLog, prebuilt
- * `.min.js` modules that have no source) is copied as it is.
+ * Every source goes through the same three steps with the same options.
+ * Everything else in an app's folder (assets, README, ChangeLog) is copied
+ * as it is.
  *
  * Generated files are written to `dist/pip-boy-3000-mk-v-apps`. They are
  * release artifacts only and are never committed to the source tree.
@@ -67,11 +68,8 @@ async function compileSource(
 ): Promise<string> {
   const errors: string[] = [];
   // A UTF-8 BOM is valid TypeScript whitespace but is not safe to send to the
-  // Espruino lexer. A leading `// @ts-nocheck` line only matters to the type
-  // checker, so it is not shipped either.
-  const cleaned = source
-    .replace(/^\uFEFF/, '')
-    .replace(/^\/\/ @ts-nocheck[^\n]*\r?\n/, '');
+  // Espruino lexer.
+  const cleaned = source.replace(/^\uFEFF/, '');
   const stripped = blankSpace(cleaned, (node) => {
     const { line } = node
       .getSourceFile()

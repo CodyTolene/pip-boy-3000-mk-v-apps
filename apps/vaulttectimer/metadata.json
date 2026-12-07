@@ -4,26 +4,32 @@
   "author": "@trekker87 @Theeohn",
   "version": "1.0.1",
   "description": "A countdown timer with customizable alerts, and a stopwatch with lap function.",
-  "icon": "assets/vaulttectimer.png",
+  "icon": "storage/VAULTTECTIMER.png",
   "previews": [],
   "tags": "tool,clock",
   "type": "app",
   "readme": "README.md",
   "storage": [
-    { "name": "USER/vaulttectimer.js", "url": "app.ts" },
+    {
+      "name": "USER/vaulttectimer.js",
+      "url": "storage/APP.ts"
+    },
     {
       "name": "USER/VAULT_TEC_TIMER/title.min.js",
-      "url": "assets/title.ts"
+      "url": "storage/TITLE.ts"
     },
     {
       "name": "USER/VAULT_TEC_TIMER/timer.min.js",
-      "url": "assets/timer.ts"
+      "url": "storage/TIMER.ts"
     },
     {
       "name": "USER/VAULT_TEC_TIMER/stopwatch.min.js",
-      "url": "assets/stopwatch.ts"
+      "url": "storage/STOPWATCH.ts"
     },
-    { "name": "USER/VAULT_TEC_TIMER/title.bin", "url": "assets/title.bin" }
+    {
+      "name": "USER/VAULT_TEC_TIMER/title.bin",
+      "url": "storage/TITLE.bin"
+    }
   ],
   "storageOptional": []
 }

@@ -1,7 +1,6 @@
 // @ts-check
 import js from '@eslint/js';
 import { defineConfig } from 'eslint/config';
-import fs from 'fs';
 import path from 'path';
 import tseslint from 'typescript-eslint';
 import { fileURLToPath } from 'url';
@@ -10,51 +9,18 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 const APP_SOURCES = ['apps/**/*.ts', 'games/**/*.ts'];
 
-/**
- * App sources that were converted from JavaScript and are not typed yet.
- * Each starts with a `// @ts-nocheck` line. They are parsed (so a syntax
- * error still fails) but no rule runs on them, because nearly every finding
- * would mean rewriting code that was tested on a device as it is.
- *
- * Deleting the first line of a file opts it in to the type checker and to
- * every rule below. Nothing else needs editing.
- */
-function findLegacySources(directory) {
-  const found = [];
-  for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
-    const fullPath = path.join(directory, entry.name);
-    if (entry.isDirectory()) {
-      found.push(...findLegacySources(fullPath));
-    } else if (entry.name.endsWith('.ts') && !entry.name.endsWith('.d.ts')) {
-      const head = fs.readFileSync(fullPath, 'utf8').slice(0, 200);
-      if (head.replace(/^\uFEFF/, '').startsWith('// @ts-nocheck')) {
-        found.push(
-          path.relative(__dirname, fullPath).split(path.sep).join('/'),
-        );
-      }
-    }
-  }
-  return found;
-}
-
-const LEGACY_SOURCES = ['apps', 'games'].flatMap((section) =>
-  findLegacySources(path.join(__dirname, section)),
-);
-
 export default defineConfig([
   {
     ignores: [
       'dist/**',
       'eslint.config.js',
       'node_modules/**',
-      // Prebuilt modules that have no source in this repository.
-      'apps/**/*.js',
-      'games/**/*.js',
+      // Local scratch space (gitignored): device logs and backups.
+      'tmp/**',
     ],
   },
   {
     files: ['**/*.ts'],
-    ignores: LEGACY_SOURCES,
     extends: [
       js.configs.recommended,
       ...tseslint.configs.recommended,
@@ -257,7 +223,6 @@ export default defineConfig([
     // app's style is a deliberate change to make in its own commit, with a
     // device test behind it.
     files: APP_SOURCES,
-    ignores: LEGACY_SOURCES,
     rules: {
       // --- Espruino platform ---------------------------------------------
       // Bit twiddling is the normal way to pack pixel, tile, and flag data
@@ -292,7 +257,7 @@ export default defineConfig([
         },
       ],
       // Return types are erasable and do not change the JS shipped to the
-      // device, so they are safe to require even on legacy migrations.
+      // device, so they are safe to require of every app.
       '@typescript-eslint/explicit-function-return-type': [
         'error',
         { allowExpressions: true },
@@ -332,6 +297,12 @@ export default defineConfig([
       'guard-for-in': 'off',
       radix: 'off',
       'prefer-rest-params': 'off',
+      // A constant test (`if (false)`, `true && x`, an assignment used as a
+      // condition) is a switch or a slip the app shipped with. Removing it
+      // rewrites the statement; hiding it behind a cast only fools the rule.
+      'no-constant-condition': 'off',
+      'no-constant-binary-expression': 'off',
+      'no-cond-assign': 'off',
 
       // --- Still enforced -------------------------------------------------
       // Apps often create a bare object and add its members over the
@@ -354,7 +325,6 @@ export default defineConfig([
   // Typed app sources: no any / unknown escapes.
   {
     files: APP_SOURCES,
-    ignores: LEGACY_SOURCES,
     rules: {
       '@typescript-eslint/no-explicit-any': 'error',
       '@typescript-eslint/no-restricted-types': [
@@ -376,11 +346,5 @@ export default defineConfig([
       '@typescript-eslint/no-restricted-types': 'off',
       '@typescript-eslint/no-explicit-any': 'off',
     },
-  },
-  {
-    // Legacy sources: parse only (see LEGACY_SOURCES above).
-    files: LEGACY_SOURCES.length > 0 ? LEGACY_SOURCES : ['__none__/*.ts'],
-    languageOptions: { parser: tseslint.parser },
-    linterOptions: { reportUnusedDisableDirectives: 'off' },
   },
 ]);

@@ -4,7 +4,7 @@ dist/
 node_modules/
 tmp/
 
-# Prebuilt modules that have no source in this repo.
+# Minified files are build output; none belong in the repo.
 **/*.min.css
 **/*.min.js
 

@@ -2,28 +2,58 @@
   "id": "pipdoom",
   "name": "Pip-DOOM",
   "author": "@CodyTolene",
-  "version": "1.3.0",
+  "version": "1.3.1",
   "description": "A DOOM inspired RPG engine for the Pip-Boy 3000 Mk V.",
-  "icon": "assets/pipdoom.png",
-  "previews": ["pipdoom.mp4"],
+  "icon": "storage/PIPDOOM.png",
+  "previews": ["previews/PIPDOOM.mp4"],
   "tags": "game",
   "type": "app",
   "readme": "README.md",
   "storage": [
-    { "name": "USER/pipdoom.js", "url": "app.ts" },
-    { "name": "USER/PIP_DOOM/pipdoom.min.js", "url": "assets/pipdoom.ts" },
+    {
+      "name": "USER/pipdoom.js",
+      "url": "storage/APP.ts"
+    },
+    {
+      "name": "USER/PIP_DOOM/pipdoom.min.js",
+      "url": "storage/PIPDOOM.ts"
+    },
     {
       "name": "USER/PIP_DOOM/pipdoom-start.min.js",
-      "url": "assets/pipdoom-start.ts"
+      "url": "storage/PIPDOOM-START.ts"
     },
-    { "name": "USER/PIP_DOOM/F_STEP_1.wav", "url": "assets/F_STEP_1.wav" },
-    { "name": "USER/PIP_DOOM/F_STEP_2.wav", "url": "assets/F_STEP_2.wav" },
-    { "name": "USER/PIP_DOOM/LOGO.json", "url": "assets/LOGO.json" },
-    { "name": "USER/PIP_DOOM/OOF.wav", "url": "assets/OOF.wav" },
-    { "name": "USER/PIP_DOOM/PISTOL_0.json", "url": "assets/PISTOL_0.json" },
-    { "name": "USER/PIP_DOOM/PISTOL_1.json", "url": "assets/PISTOL_1.json" },
-    { "name": "USER/PIP_DOOM/RELOAD.wav", "url": "assets/RELOAD.wav" },
-    { "name": "USER/PIP_DOOM/SHOOT.wav", "url": "assets/SHOOT.wav" }
+    {
+      "name": "USER/PIP_DOOM/F_STEP_1.wav",
+      "url": "storage/F_STEP_1.wav"
+    },
+    {
+      "name": "USER/PIP_DOOM/F_STEP_2.wav",
+      "url": "storage/F_STEP_2.wav"
+    },
+    {
+      "name": "USER/PIP_DOOM/LOGO.json",
+      "url": "storage/LOGO.json"
+    },
+    {
+      "name": "USER/PIP_DOOM/OOF.wav",
+      "url": "storage/OOF.wav"
+    },
+    {
+      "name": "USER/PIP_DOOM/PISTOL_0.json",
+      "url": "storage/PISTOL_0.json"
+    },
+    {
+      "name": "USER/PIP_DOOM/PISTOL_1.json",
+      "url": "storage/PISTOL_1.json"
+    },
+    {
+      "name": "USER/PIP_DOOM/RELOAD.wav",
+      "url": "storage/RELOAD.wav"
+    },
+    {
+      "name": "USER/PIP_DOOM/SHOOT.wav",
+      "url": "storage/SHOOT.wav"
+    }
   ],
   "storageOptional": []
 }

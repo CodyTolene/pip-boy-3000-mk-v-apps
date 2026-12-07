@@ -4,7 +4,7 @@
   "author": "@LlamaYeYe",
   "version": "1.0.0",
   "description": "Adds a 2-minute Pip-Boy idle screensaver you can point at the built-in PIP-BOY 3000 animation, or hand off to an installed Mesmetron screensaver or Pipquarium, with a live preview for whichever is selected.",
-  "icon": "assets/idleframeworks.png",
+  "icon": "storage/IDLEFRAMEWORKS.png",
   "previews": [],
   "tags": "system,screensaver",
   "type": "app",
@@ -12,39 +12,39 @@
   "storage": [
     {
       "name": "USER/idleframeworks.js",
-      "url": "app.ts"
+      "url": "storage/APP.ts"
     },
     {
       "name": "USER/IDLE_FRAMEWORKS/RUNTIME.min.js",
-      "url": "assets/RUNTIME.min.js"
+      "url": "storage/RUNTIME.ts"
     },
     {
       "name": "USER/IDLE_FRAMEWORKS/BOMBRUN.min.js",
-      "url": "assets/BOMBRUN.min.js"
+      "url": "storage/BOMBRUN.ts"
     },
     {
       "name": "USER/IDLE_FRAMEWORKS/MESIDLE.min.js",
-      "url": "assets/MESIDLE.min.js"
+      "url": "storage/MESIDLE.ts"
     },
     {
       "name": "USER/IDLE_FRAMEWORKS/PIPQRUN.min.js",
-      "url": "assets/PIPQRUN.min.js"
+      "url": "storage/PIPQRUN.ts"
     },
     {
       "name": "USER/IDLE_FRAMEWORKS/BOMB.bin",
-      "url": "assets/BOMB.bin"
+      "url": "storage/BOMB.bin"
     },
     {
       "name": "USER/IDLE_FRAMEWORKS/LOGO.bin",
-      "url": "assets/LOGO.bin"
+      "url": "storage/LOGO.bin"
     },
     {
       "name": "USER/IDLE_FRAMEWORKS/FALLOUT.wav",
-      "url": "assets/FALLOUT.wav"
+      "url": "storage/FALLOUT.wav"
     },
     {
       "name": "USER/IDLE_FRAMEWORKS/TITLE.bin",
-      "url": "assets/TITLE.bin"
+      "url": "storage/TITLE.bin"
     }
   ],
   "storageOptional": []

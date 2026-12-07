@@ -4,11 +4,16 @@
   "author": "@Theeohn",
   "version": "1.0.1",
   "description": "Like an etch-a-sketch but for your Pip-Boy, with shades to choose from, plus an eraser! Autosaves your drawing to USER/SUKECHI/ every 45 seconds.",
-  "icon": "assets/sukechi.png",
+  "icon": "storage/SUKECHI.png",
   "previews": [],
   "tags": "art,tool",
   "type": "app",
   "readme": "README.md",
-  "storage": [{ "name": "USER/sukechi.js", "url": "app.ts" }],
+  "storage": [
+    {
+      "name": "USER/sukechi.js",
+      "url": "storage/APP.ts"
+    }
+  ],
   "storageOptional": []
 }

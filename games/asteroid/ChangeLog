@@ -1,3 +1,4 @@
 0.01: New App!
 0.02: Shaped asteroids, tweaks from Bangle.js2 version
 0.03: Add power button handler - reset device on press.
+0.04: Fix asteroids not moving when the game is minified (a variable shared its name with the frame delta).

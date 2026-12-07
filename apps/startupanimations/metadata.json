@@ -4,7 +4,7 @@
   "author": "@LlamaYeYe",
   "version": "1.0.0",
   "description": "Pick a custom Pip-Boy startup animation from Special, Faction, NPC, and Custom Bootup categories, with a low-RAM runtime that swaps the stock boot video for your choice and puts the stock boot back when you pick Default Bootup.",
-  "icon": "assets/startupanimations.png",
+  "icon": "storage/STARTUPANIMATIONS.png",
   "previews": [],
   "tags": "system,video",
   "type": "app",
@@ -12,15 +12,15 @@
   "storage": [
     {
       "name": "USER/startupanimations.js",
-      "url": "app.ts"
+      "url": "storage/APP.ts"
     },
     {
       "name": "USER/STARTUP_ANIMATIONS/STARTUP_RUNTIME.min.js",
-      "url": "assets/STARTUP_RUNTIME.min.js"
+      "url": "storage/STARTUP_RUNTIME.ts"
     },
     {
       "name": "USER/STARTUP_ANIMATIONS/TITLE.bin",
-      "url": "assets/TITLE.bin"
+      "url": "storage/TITLE.bin"
     }
   ],
   "storageOptional": [
@@ -28,85 +28,85 @@
       "label": "Classic Mr. House",
       "name": "USER/STARTUP_ANIMATIONS/CLASSIC_MRHOUSE.avi",
       "sizeKB": 85,
-      "url": "assets/CLASSIC_MRHOUSE.avi"
+      "url": "optional/CLASSIC_MRHOUSE.avi"
     },
     {
       "label": "Classic Mr. House Animated",
       "name": "USER/STARTUP_ANIMATIONS/CLASSIC_MRHOUSE_ANIMATED.avi",
       "sizeKB": 324,
-      "url": "assets/CLASSIC_MRHOUSE_ANIMATED.avi"
+      "url": "optional/CLASSIC_MRHOUSE_ANIMATED.avi"
     },
     {
       "label": "Classic Mr. House Fully Animated",
       "name": "USER/STARTUP_ANIMATIONS/CLASSIC_MRHOUSE_FULLY_ANIMATED.avi",
       "sizeKB": 567,
-      "url": "assets/CLASSIC_MRHOUSE_FULLY_ANIMATED.avi"
+      "url": "optional/CLASSIC_MRHOUSE_FULLY_ANIMATED.avi"
     },
     {
       "label": "Deathclaw Vault Experiment",
       "name": "USER/STARTUP_ANIMATIONS/DEATHCLAW.avi",
       "sizeKB": 184,
-      "url": "assets/DEATHCLAW.avi"
+      "url": "optional/DEATHCLAW.avi"
     },
     {
       "label": "Dogmeat",
       "name": "USER/STARTUP_ANIMATIONS/DOGMEAT.avi",
       "sizeKB": 1275,
-      "url": "assets/DOGMEAT.avi"
+      "url": "optional/DOGMEAT.avi"
     },
     {
       "label": "Enclave PIP-BOY",
       "name": "USER/STARTUP_ANIMATIONS/ENCLAVE_PIPBOY.avi",
       "sizeKB": 3830,
-      "url": "assets/ENCLAVE_PIPBOY.avi"
+      "url": "optional/ENCLAVE_PIPBOY.avi"
     },
     {
       "label": "Mister Handy",
       "name": "USER/STARTUP_ANIMATIONS/MISTER.avi",
       "sizeKB": 383,
-      "url": "assets/MISTER.avi"
+      "url": "optional/MISTER.avi"
     },
     {
       "label": "Mothman",
       "name": "USER/STARTUP_ANIMATIONS/MOTHMAN.avi",
       "sizeKB": 414,
-      "url": "assets/MOTHMAN.avi"
+      "url": "optional/MOTHMAN.avi"
     },
     {
       "label": "Mr. House",
       "name": "USER/STARTUP_ANIMATIONS/MRHOUSE.avi",
       "sizeKB": 773,
-      "url": "assets/MRHOUSE.avi"
+      "url": "optional/MRHOUSE.avi"
     },
     {
       "label": "The Brotherhood of Steel",
       "name": "USER/STARTUP_ANIMATIONS/BOS.avi",
       "sizeKB": 475,
-      "url": "assets/BOS.avi"
+      "url": "optional/BOS.avi"
     },
     {
       "label": "The Enclave",
       "name": "USER/STARTUP_ANIMATIONS/ENCLAVE.avi",
       "sizeKB": 119,
-      "url": "assets/ENCLAVE.avi"
+      "url": "optional/ENCLAVE.avi"
     },
     {
       "label": "The Minutemen",
       "name": "USER/STARTUP_ANIMATIONS/MINUTEMEN.avi",
       "sizeKB": 1224,
-      "url": "assets/MINUTEMEN.avi"
+      "url": "optional/MINUTEMEN.avi"
     },
     {
       "label": "Vault Girl",
       "name": "USER/STARTUP_ANIMATIONS/VAULTGIRL.avi",
       "sizeKB": 136,
-      "url": "assets/VAULTGIRL.avi"
+      "url": "optional/VAULTGIRL.avi"
     },
     {
       "label": "YES MAN",
       "name": "USER/STARTUP_ANIMATIONS/YESMAN.avi",
       "sizeKB": 123,
-      "url": "assets/YESMAN.avi"
+      "url": "optional/YESMAN.avi"
     }
   ]
 }

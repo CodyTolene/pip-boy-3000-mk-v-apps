@@ -34,7 +34,7 @@ export interface StorageEntry {
   name: string;
   /**
    * Path relative to the app folder. In the repository a script entry points
-   * at its `.ts` source; in `dist/` it points at the built `.min.js` / `.js`.
+   * at its `.ts` source; in `dist/` it points at the built `.min.js`.
    */
   url: string;
   /** Shown in the optional file picker. */
@@ -42,11 +42,6 @@ export interface StorageEntry {
   sizeKB?: number;
   previewMp3?: string;
   previewMp4?: string;
-  /**
-   * Repository only. `false` installs the readable `.js` build of a `.ts`
-   * source instead of the `.min.js`. Removed from the production build.
-   */
-  minify?: boolean;
 }
 
 export interface EntryCheck {

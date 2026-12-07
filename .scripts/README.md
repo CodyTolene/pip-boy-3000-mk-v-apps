@@ -24,7 +24,7 @@ serves:
 dist/pip-boy-3000-mk-v-apps/
   apps/
     apps.json            catalog, sorted by name
-    <id>/                metadata.json, README.md, ChangeLog, assets, scripts
+    <id>/                metadata.json, README.md, ChangeLog, storage/, optional/, previews/
   games/
     games.json
     <id>/
@@ -32,39 +32,45 @@ dist/pip-boy-3000-mk-v-apps/
 
 For every `.ts` source the build:
 
-1. removes a leading byte order mark and the `// @ts-nocheck` line that legacy
-   sources carry,
+1. removes a leading byte order mark,
 2. erases the types with `ts-blank-space` (no transpile, no polyfills),
 3. formats the result with Prettier and writes it as `<name>.js`,
-4. minifies it with terser (`compress` + `mangle`, with `compress.directives`
-   off so Espruino's `"ram"` and `"jit"` directives survive) and writes
-   `<name>.min.js`.
+4. minifies it with terser and writes `<name>.min.js`.
+
+Every script is built the same way; there are no per-file or per-app build
+options. The terser options are `compress` + `mangle` with two changes:
+
+- `compress.directives` is off, so Espruino's `"ram"` and `"jit"` directives
+  survive.
+- `compress.hoist_funs` is on, so every function declaration is moved to the top
+  of its scope. Espruino does not hoist function declarations: a call above the
+  declaration is a `ReferenceError` on the device. PipDoom failed that way on a
+  Pip-Boy (firmware 1.33) when built without it.
 
 The output is plain JavaScript text, not pretokenised: the Mk V launcher runs an
 app with `eval(fs.readFile('USER/' + file))`.
 
-Everything else in an app folder is copied as it is, including a `.min.js` that
-has no `.ts` beside it (a prebuilt module with no source in the repo).
+Everything else in an app folder is copied as it is. A `.d.ts` file (an app's
+shared types) is not built or copied.
 
 In the built `metadata.json` and in the catalogs, a script's `url` is rewritten
-from `x.ts` to `x.min.js`, or to `x.js` when the entry has `"minify": false`.
-The `minify` field is removed from the output. Catalog entries have `icon`,
-`readme`, `previews` and each `url` prefixed with the app's folder name.
+from `x.ts` to `x.min.js`. Catalog entries have `icon`, `readme`, `previews` and
+each `url` prefixed with the app's folder name.
 
 ## Verify
 
 `npm run verify` runs, in order, and stops at the first failure:
 
-| Step                | What it checks                                                                                                                       |
-| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| `check-layout`      | No committed build output or catalogs; paths exist with exact case; first `storage` entry is `USER/<x>.js`; unique ids; icon is PNG. |
-| `typecheck`         | `tsc --noEmit` for apps, games and `types/`, then for `.scripts/`.                                                                   |
-| `lint`              | ESLint. Legacy `@ts-nocheck` sources are parsed only.                                                                                |
-| `format-check`      | `prettier --check .`                                                                                                                 |
-| `validate-metadata` | Every `metadata.json` against `metadata.schema.json`.                                                                                |
-| `minifier`          | The minifier keeps `"ram"` / `"jit"` and OS global names.                                                                            |
-| `build`             | The production build.                                                                                                                |
-| `check-files`       | Every path in the built metadata and catalogs exists; no `.ts` or `minify` in `dist/`; no empty scripts.                             |
+| Step                | What it checks                                                                                                                                   |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `check-layout`      | No JavaScript, build output or catalogs committed; paths exist with exact case; first `storage` entry is `USER/<x>.js`; unique ids; icon is PNG. |
+| `typecheck`         | `tsc --noEmit` for apps, games and `types/`, then for `.scripts/`.                                                                               |
+| `lint`              | ESLint, with the same strict rules for every app and game.                                                                                       |
+| `format-check`      | `prettier --check .`                                                                                                                             |
+| `validate-metadata` | Every `metadata.json` against `metadata.schema.json`.                                                                                            |
+| `minifier`          | The minifier keeps `"ram"` / `"jit"` and OS global names.                                                                                        |
+| `build`             | The production build.                                                                                                                            |
+| `check-files`       | Every path in the built metadata and catalogs exists; no `.ts` in `dist/`; no empty scripts.                                                     |
 
 Icon size (120x120) and transparency are reported as warnings, not failures.
 
@@ -129,7 +135,8 @@ An upload needs the port: `release`, run `npm run upload`, then `attach`.
 Some files in this directory were written with AI assistance so please review
 them carefully before you use or change them.
 
-| Date       | Description                                                                                                               | Notes                                                                                                                                                                                    |
-| ---------- | ------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 12/06/2026 | Moved the repo to the TypeScript build used by `pip-boy-3000-holotapes`: `.scripts/`, `types/`, the workflows and config. | Adapted from the holotapes repo with AI assistance. `npm run verify` passes. Uploading with `npm run upload` and the release workflow have not been run yet; nothing tested on a device. |
-| 12/06/2026 | Renamed every app and game source from `.js` to `.ts` (with a `@ts-nocheck` line) and removed the committed build output. | Done with AI assistance. 110 of 135 built scripts are byte-identical to the previous committed files; the rest need a device test.                                                       |
+| Date       | Description                                                                                                                                                                                                      | Notes                                                                                                                                                                                                                                                                                                          |
+| ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 12/06/2026 | Moved the repo to the TypeScript build used by `pip-boy-3000-holotapes`: `.scripts/`, `types/`, the workflows and config.                                                                                        | Adapted from the holotapes repo with AI assistance. `npm run verify` passes. Uploading with `npm run upload` and the release workflow have not been run yet; nothing tested on a device.                                                                                                                       |
+| 12/06/2026 | Renamed every app and game source from `.js` to `.ts` (with a `@ts-nocheck` line) and removed the committed build output.                                                                                        | Done with AI assistance. 110 of 135 built scripts are byte-identical to the previous committed files; the rest need a device test.                                                                                                                                                                             |
+| 12/07/2026 | Typed every app and game source (no `@ts-nocheck`), rebuilt the 18 minified-only modules as TypeScript sources, and made the build identical for every script (function hoisting on, `"minify": false` removed). | Done with AI assistance. Types were added without changing the JavaScript, except three small edits (Notes, Pip-DOOM start screen, PipTacToe; see their ChangeLogs). `npm run verify` passes. The minified output of most apps differs from the earlier release (function order), so each needs a device test. |

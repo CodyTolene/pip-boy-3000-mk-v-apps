@@ -1,3 +1,7 @@
+1.2.2
+https://github.com/CodyTolene/pip-boy-3000-mk-v-apps/pull/
+- Fix an error when a knob is turned on the title screen, before the game starts.
+
 1.2.1
 https://github.com/CodyTolene/pip-boy-apps/pull/12
 - Update torch button (top right) to toggle screen brightness when pressed.

@@ -10,7 +10,7 @@
  * Source layout checks for `apps/` and `games/`.
  *
  * Fails on anything that would make the build ship the wrong files:
- * generated JavaScript committed next to its source, a metadata path that
+ * JavaScript committed instead of a TypeScript source, a metadata path that
  * does not exist with that exact casing, a script that is never installed,
  * or two apps that write the same file on the SD card.
  *
@@ -37,6 +37,39 @@ import type { RawMetadata, StorageEntry } from '../types.ts';
 const rootDir = process.cwd();
 const problems: string[] = [];
 const warnings: string[] = [];
+
+/**
+ * The only entries allowed in an app or game folder. `storage/` holds the
+ * required files, the icon and the app's types; `optional/` holds the
+ * `storageOptional` files; `previews/` holds preview media.
+ */
+const ROOT_ENTRIES = new Set([
+  'ChangeLog',
+  'LICENSE',
+  'metadata.json',
+  'optional',
+  'previews',
+  'README.md',
+  'storage',
+]);
+
+/** `NAME.ext`: an upper-case stem, then lower-case extensions. */
+function hasRepoFileName(name: string): boolean {
+  const dot = name.indexOf('.');
+  const stem = dot < 0 ? name : name.slice(0, dot);
+  const extension = dot < 0 ? '' : name.slice(dot);
+  return (
+    stem.length > 0 &&
+    stem === stem.toUpperCase() &&
+    extension === extension.toLowerCase()
+  );
+}
+
+/** True for `<folder>/<file>` with no further nesting. */
+function isDirectlyUnder(folder: string, value: string): boolean {
+  const segments = value.split('/');
+  return segments.length === 2 && segments[0] === folder;
+}
 
 function relative(filePath: string): string {
   return normalizePath(path.relative(rootDir, filePath));
@@ -150,32 +183,40 @@ async function checkApp(
   }
 
   const referenced = new Set<string>();
-  const check = async (value: unknown, what: string): Promise<void> => {
+  const check = async (
+    value: unknown,
+    what: string,
+    folder?: string,
+  ): Promise<void> => {
     if (typeof value !== 'string') return;
     referenced.add(value);
+    if (folder && !isDirectlyUnder(folder, value)) {
+      problems.push(
+        `${label}: ${what} must be a file directly under ${folder}/: ${value}`,
+      );
+    }
     if (!(await existsExact(appDir, value))) {
       problems.push(`${label}: ${what} does not exist exactly: ${value}`);
     }
   };
 
   for (const [index, entry] of [...storage, ...optional].entries()) {
-    await check(entry.url, 'url');
-    await check(entry.previewMp3, 'previewMp3');
-    await check(entry.previewMp4, 'previewMp4');
+    await check(
+      entry.url,
+      'url',
+      index < storage.length ? 'storage' : 'optional',
+    );
+    await check(entry.previewMp3, 'previewMp3', 'previews');
+    await check(entry.previewMp4, 'previewMp4', 'previews');
 
     if (typeof entry.url === 'string') {
       if (/\.d\.ts$/i.test(entry.url)) {
         problems.push(
           `${label}: a .d.ts file cannot be installed: ${entry.url}`,
         );
-      } else if (/\.js$/i.test(entry.url) && !/\.min\.js$/i.test(entry.url)) {
+      } else if (/\.js$/i.test(entry.url)) {
         problems.push(
           `${label}: url must be the .ts source, not JavaScript: ${entry.url}`,
-        );
-      }
-      if (entry.minify !== undefined && !isScriptSource(entry.url)) {
-        problems.push(
-          `${label}: "minify" only applies to a .ts url: ${entry.url}`,
         );
       }
     }
@@ -204,11 +245,17 @@ async function checkApp(
   }
 
   for (const preview of metadata.previews ?? []) {
-    await check(preview, 'preview');
+    await check(preview, 'preview', 'previews');
   }
   await check(metadata.readme, 'readme');
 
   if (typeof metadata.icon === 'string') {
+    if (!isDirectlyUnder('storage', metadata.icon)) {
+      problems.push(
+        `${label}: icon must be a file directly under storage/: ` +
+          metadata.icon,
+      );
+    }
     if (await existsExact(appDir, metadata.icon)) {
       await checkIcon(appDir, metadata.icon);
     } else {
@@ -216,25 +263,40 @@ async function checkApp(
     }
   }
 
+  for (const entry of await fs.readdir(appDir)) {
+    if (!ROOT_ENTRIES.has(entry)) {
+      problems.push(
+        `${relative(path.join(appDir, entry))}: only ` +
+          `${[...ROOT_ENTRIES].join(', ')} belong in an app folder; move ` +
+          'this into storage/, optional/ or previews/',
+      );
+    }
+  }
+
   const files = await collectFiles(appDir, () => true);
-  const names = new Set(files.map((file) => relative(file)));
   for (const file of files) {
     const inApp = normalizePath(path.relative(appDir, file));
     const repoPath = relative(file);
+    const segments = inApp.split('/');
+
+    if (segments.length > 2) {
+      problems.push(
+        `${repoPath}: files sit directly under storage/, optional/ or ` +
+          'previews/, with no subfolders',
+      );
+    } else if (segments.length === 2 && !hasRepoFileName(segments[1])) {
+      problems.push(
+        `${repoPath}: use an upper-case name and a lower-case extension ` +
+          '(APP.ts, TITLE.bin); the path on the SD card is set by "name" ' +
+          'in metadata.json',
+      );
+    }
 
     if (/\.js$/i.test(file)) {
-      if (!/\.min\.js$/i.test(file)) {
-        problems.push(
-          `${repoPath}: JavaScript sources are not allowed; rename it to .ts`,
-        );
-      } else if (names.has(repoPath.replace(/\.min\.js$/i, '.ts'))) {
-        problems.push(
-          `${repoPath}: generated JavaScript must not be committed ` +
-            '(the build makes it from the .ts next to it)',
-        );
-      } else if (!referenced.has(inApp)) {
-        problems.push(`${repoPath}: prebuilt script is not in metadata.json`);
-      }
+      problems.push(
+        `${repoPath}: JavaScript is not allowed here; every script is a ` +
+          '.ts source and the build makes the .js and .min.js from it',
+      );
     }
 
     if (isScriptSource(file) && !referenced.has(inApp)) {

@@ -37,12 +37,12 @@ export function isScriptSource(name: string): boolean {
 
 /**
  * Maps a metadata `url` to the file that ships in the production build.
- * A `.ts` source becomes its `.min.js` build, or the readable `.js` build
- * when the entry sets `"minify": false`. Other files are left alone.
+ * A `.ts` source becomes its `.min.js` build, the same way for every script.
+ * Other files are left alone.
  */
-export function toProductionUrl(url: string, minify: boolean): string {
+export function toProductionUrl(url: string): string {
   if (!isScriptSource(url)) return url;
-  return url.replace(/\.ts$/i, minify ? '.min.js' : '.js');
+  return url.replace(/\.ts$/i, '.min.js');
 }
 
 /**

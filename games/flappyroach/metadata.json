@@ -4,29 +4,40 @@
   "author": "@JLDenson",
   "version": "1.1.1",
   "description": "A Fallout inspired version of the popular Flappy Bird game.",
-  "icon": "assets/flappyroach.png",
-  "previews": ["flappyroach.mp4"],
+  "icon": "storage/FLAPPYROACH.png",
+  "previews": ["previews/FLAPPYROACH.mp4"],
   "tags": "game",
   "type": "app",
   "readme": "README.md",
   "storage": [
-    { "name": "USER/flappyroach.js", "url": "app.ts" },
+    {
+      "name": "USER/flappyroach.js",
+      "url": "storage/APP.ts"
+    },
     {
       "name": "USER/FLAPPYROACH/flappyroach.js",
-      "url": "assets/flappyroach.ts",
-      "minify": false
+      "url": "storage/FLAPPYROACH.ts"
     },
     {
       "name": "USER/FLAPPYROACH/BeetleFlying.wav",
-      "url": "assets/BeetleFlying.wav"
+      "url": "storage/BEETLEFLYING.wav"
     },
-    { "name": "USER/FLAPPYROACH/GameOver.wav", "url": "assets/GameOver.wav" },
-    { "name": "USER/FLAPPYROACH/HitGround.wav", "url": "assets/HitGround.wav" },
+    {
+      "name": "USER/FLAPPYROACH/GameOver.wav",
+      "url": "storage/GAMEOVER.wav"
+    },
+    {
+      "name": "USER/FLAPPYROACH/HitGround.wav",
+      "url": "storage/HITGROUND.wav"
+    },
     {
       "name": "USER/FLAPPYROACH/SplatOnPipe.wav",
-      "url": "assets/SplatOnPipe.wav"
+      "url": "storage/SPLATONPIPE.wav"
     },
-    { "name": "USER/FLAPPYROACH/StartGame.wav", "url": "assets/StartGame.wav" }
+    {
+      "name": "USER/FLAPPYROACH/StartGame.wav",
+      "url": "storage/STARTGAME.wav"
+    }
   ],
   "storageOptional": []
 }

@@ -4,11 +4,16 @@
   "author": "@CodyTolene",
   "version": "2.2.1",
   "description": "Seamlessly browse your system's directories and view pre-approved images, videos, and text files. Designed for clarity, built for the future, just the way Vault-Tec intended.",
-  "icon": "fileexplorer.png",
-  "previews": ["fileexplorer.mp4"],
+  "icon": "storage/FILEEXPLORER.png",
+  "previews": ["previews/FILEEXPLORER.mp4"],
   "tags": "media,tool",
   "type": "app",
   "readme": "README.md",
-  "storage": [{ "name": "USER/fileexplorer.js", "url": "app.ts" }],
+  "storage": [
+    {
+      "name": "USER/fileexplorer.js",
+      "url": "storage/APP.ts"
+    }
+  ],
   "storageOptional": []
 }

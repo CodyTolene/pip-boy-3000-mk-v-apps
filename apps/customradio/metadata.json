@@ -4,16 +4,19 @@
   "author": "@CodyTolene",
   "version": "3.3.3",
   "description": "Custom Radio lets you browse and play your own `.wav` music files directly from the `/RADIO` folder and nested directories (playlists), giving you full control over your playlist for wasteland adventures.",
-  "icon": "assets/customradio.png",
+  "icon": "storage/CUSTOMRADIO.png",
   "previews": [],
   "tags": "media,system",
   "type": "app",
   "readme": "README.md",
   "storage": [
-    { "name": "USER/customradio.js", "url": "app.ts" },
+    {
+      "name": "USER/customradio.js",
+      "url": "storage/APP.ts"
+    },
     {
       "name": "USER/CUSTOM_RADIO/customradio.min.js",
-      "url": "assets/customradio.ts"
+      "url": "storage/CUSTOMRADIO.ts"
     }
   ],
   "storageOptional": []

@@ -67,14 +67,6 @@ async function checkPaths(
       missing.push(`${source}: ${relativePath} (TypeScript source in dist)`);
     }
   }
-  for (const entry of [
-    ...(metadata.storage ?? []),
-    ...(metadata.storageOptional ?? []),
-  ]) {
-    if ('minify' in entry) {
-      missing.push(`${source}: "minify" was not removed from ${entry.name}`);
-    }
-  }
   return { id: metadata.id, missing, source };
 }
 

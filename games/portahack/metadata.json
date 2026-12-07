@@ -4,18 +4,24 @@
   "author": "@pip-4111 @CodyTolene",
   "version": "1.2.0",
   "description": "A recreation of the in-game hacking sequence, played right from your wrist!",
-  "icon": "assets/portahack.png",
-  "previews": ["portahack.mp4"],
+  "icon": "storage/PORTAHACK.png",
+  "previews": ["previews/PORTAHACK.mp4"],
   "tags": "game",
   "type": "app",
   "readme": "README.md",
   "storage": [
-    { "name": "USER/portahack.js", "url": "app.ts" },
+    {
+      "name": "USER/portahack.js",
+      "url": "storage/APP.ts"
+    },
     {
       "name": "USER/PORTA_HACK/portahack.min.js",
-      "url": "assets/portahack.ts"
+      "url": "storage/PORTAHACK.ts"
     },
-    { "name": "USER/PORTA_HACK/STARTHACK.avi", "url": "assets/STARTHACK.avi" }
+    {
+      "name": "USER/PORTA_HACK/STARTHACK.avi",
+      "url": "storage/STARTHACK.avi"
+    }
   ],
   "storageOptional": []
 }

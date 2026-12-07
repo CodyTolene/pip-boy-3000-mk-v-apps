@@ -1,2 +1,6 @@
+1.0.1
+https://github.com/CodyTolene/pip-boy-3000-mk-v-apps/pull/
+- Release the keyboard by clearing its variable when a note is saved (TypeScript conversion; `delete` on a variable is not valid there).
+
 1.0.0
 - Initial release
