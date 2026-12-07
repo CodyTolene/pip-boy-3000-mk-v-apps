@@ -10,10 +10,11 @@
   "type": "app",
   "readme": "README.md",
   "storage": [
-    { "name": "USER/hamcoled.js", "url": "app.js" },
+    { "name": "USER/hamcoled.js", "url": "app.ts", "minify": false },
     {
       "name": "USER/HAMCO_LED/HamCoLedLoader.js",
-      "url": "HamCoLedLoader.js"
+      "url": "HamCoLedLoader.ts",
+      "minify": false
     }
   ],
   "storageOptional": []

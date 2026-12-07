@@ -4,19 +4,18 @@
 /apps/customradio/       @CodyTolene
 /apps/diceroller/        @CodyTolene
 /apps/fileexplorer/      @CodyTolene
+/apps/hamcoled/          @joemt
 /apps/idleframeworks/    @LlamaYeYe
-/apps/inventoryapp/      @AidansLab
 /apps/magic8ball/        @Theeohn
 /apps/mesmetron/         @Theeohn
 /apps/mtgtracker/        @tylerjbartlett
-/apps/pipboynotes/       @gnargle
+/apps/notes/             @gnargle
 /apps/piptube/           @CodyTolene
-/apps/pipuiplus/         @MercurialPony @CodyTolene @gnargle
 /apps/startupanimations/ @LlamaYeYe
 /apps/statsdisplay/      @gnargle
 /apps/sukechi/           @Theeohn
 /apps/thegoat/           @Theeohn
-/apps/vaulttectimer/     @Theeohn
+/apps/vaulttectimer/     @trekker87 @Theeohn
 /games/asteroid/         @rblakesley
 /games/asteropips/       @killes007
 /games/battlepip/        @Theeohn
@@ -28,10 +27,10 @@
 /games/pipdoom/          @CodyTolene
 /games/pippong/          @CodyTolene
 /games/pipsnake/         @CodyTolene
-/games/piptactoe/        @pip-4111
+/games/piptactoe/        @pip-4111 @JLDenson
 /games/piptris/          @CodyTolene
 /games/poker/            @Theeohn
 /games/portahack/        @pip-4111 @CodyTolene
-/games/radroachraces/    @Theeohn
+/games/radroachraces/    @Theeohn @CodyTolene
 /games/solitaire/        @Theeohn
 /games/vaultbreaker/     @TetrisKid48

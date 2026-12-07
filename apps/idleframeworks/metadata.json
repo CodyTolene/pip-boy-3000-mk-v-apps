@@ -12,7 +12,7 @@
   "storage": [
     {
       "name": "USER/idleframeworks.js",
-      "url": "app.min.js"
+      "url": "app.ts"
     },
     {
       "name": "USER/IDLE_FRAMEWORKS/RUNTIME.min.js",

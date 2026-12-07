@@ -12,7 +12,7 @@
   "storage": [
     {
       "name": "USER/poker.js",
-      "url": "app.min.js"
+      "url": "app.ts"
     }
   ],
   "storageOptional": []

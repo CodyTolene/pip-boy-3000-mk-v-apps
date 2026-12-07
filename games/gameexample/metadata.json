@@ -9,6 +9,6 @@
   "tags": "game,experiment",
   "type": "app",
   "readme": "README.md",
-  "storage": [{ "name": "USER/gameexample.js", "url": "app.min.js" }],
+  "storage": [{ "name": "USER/gameexample.js", "url": "app.ts" }],
   "storageOptional": []
 }

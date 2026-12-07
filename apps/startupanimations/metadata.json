@@ -12,7 +12,7 @@
   "storage": [
     {
       "name": "USER/startupanimations.js",
-      "url": "app.min.js"
+      "url": "app.ts"
     },
     {
       "name": "USER/STARTUP_ANIMATIONS/STARTUP_RUNTIME.min.js",

@@ -9,6 +9,6 @@
   "tags": "quiz,fun",
   "type": "app",
   "readme": "README.md",
-  "storage": [{ "name": "USER/thegoat.js", "url": "app.min.js" }],
+  "storage": [{ "name": "USER/thegoat.js", "url": "app.ts" }],
   "storageOptional": []
 }

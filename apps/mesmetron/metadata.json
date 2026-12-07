@@ -12,55 +12,55 @@
   "storage": [
     {
       "name": "USER/mesmetron.js",
-      "url": "app.min.js"
+      "url": "app.ts"
     },
     {
       "name": "USER/MESMETRON/title.min.js",
-      "url": "assets/title.min.js"
+      "url": "assets/title.ts"
     },
     {
       "name": "USER/MESMETRON/bouncer.min.js",
-      "url": "assets/bouncer.min.js"
+      "url": "assets/bouncer.ts"
     },
     {
       "name": "USER/MESMETRON/fireworks.min.js",
-      "url": "assets/fireworks.min.js"
+      "url": "assets/fireworks.ts"
     },
     {
       "name": "USER/MESMETRON/burst.min.js",
-      "url": "assets/burst.min.js"
+      "url": "assets/burst.ts"
     },
     {
       "name": "USER/MESMETRON/matrix.min.js",
-      "url": "assets/matrix.min.js"
+      "url": "assets/matrix.ts"
     },
     {
       "name": "USER/MESMETRON/ribbon.min.js",
-      "url": "assets/ribbon.min.js"
+      "url": "assets/ribbon.ts"
     },
     {
       "name": "USER/MESMETRON/spiral.min.js",
-      "url": "assets/spiral.min.js"
+      "url": "assets/spiral.ts"
     },
     {
       "name": "USER/MESMETRON/shapes.min.js",
-      "url": "assets/shapes.min.js"
+      "url": "assets/shapes.ts"
     },
     {
       "name": "USER/MESMETRON/vortex.min.js",
-      "url": "assets/vortex.min.js"
+      "url": "assets/vortex.ts"
     },
     {
       "name": "USER/MESMETRON/warp.min.js",
-      "url": "assets/warp.min.js"
+      "url": "assets/warp.ts"
     },
     {
       "name": "USER/MESMETRON/web.min.js",
-      "url": "assets/web.min.js"
+      "url": "assets/web.ts"
     },
     {
       "name": "USER/MESMETRON/bombs.min.js",
-      "url": "assets/bombs.min.js"
+      "url": "assets/bombs.ts"
     },
     {
       "name": "USER/MESMETRON/title.bin",

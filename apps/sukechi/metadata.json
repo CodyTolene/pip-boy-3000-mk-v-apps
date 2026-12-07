@@ -9,6 +9,6 @@
   "tags": "art,tool",
   "type": "app",
   "readme": "README.md",
-  "storage": [{ "name": "USER/sukechi.js", "url": "app.min.js" }],
+  "storage": [{ "name": "USER/sukechi.js", "url": "app.ts" }],
   "storageOptional": []
 }

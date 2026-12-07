@@ -10,10 +10,11 @@
   "type": "app",
   "readme": "README.md",
   "storage": [
-    { "name": "USER/pipBoyNotes.js", "url": "pipBoyNotes.min.js" },
+    { "name": "USER/pipBoyNotes.js", "url": "pipBoyNotes.ts" },
     {
       "name": "node_modules/pbkb.js",
-      "url": "assets/pbkb.js"
+      "url": "assets/pbkb.ts",
+      "minify": false
     }
   ],
   "storageOptional": []

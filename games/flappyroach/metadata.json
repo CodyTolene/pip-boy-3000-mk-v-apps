@@ -10,10 +10,11 @@
   "type": "app",
   "readme": "README.md",
   "storage": [
-    { "name": "USER/flappyroach.js", "url": "app.min.js" },
+    { "name": "USER/flappyroach.js", "url": "app.ts" },
     {
       "name": "USER/FLAPPYROACH/flappyroach.js",
-      "url": "assets/flappyroach.js"
+      "url": "assets/flappyroach.ts",
+      "minify": false
     },
     {
       "name": "USER/FLAPPYROACH/BeetleFlying.wav",

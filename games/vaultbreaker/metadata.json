@@ -9,6 +9,12 @@
   "tags": "game",
   "type": "app",
   "readme": "README.md",
-  "storage": [{ "name": "USER/vaultbreaker.js", "url": "VaultBreaker.js" }],
+  "storage": [
+    {
+      "name": "USER/vaultbreaker.js",
+      "url": "VaultBreaker.ts",
+      "minify": false
+    }
+  ],
   "storageOptional": []
 }

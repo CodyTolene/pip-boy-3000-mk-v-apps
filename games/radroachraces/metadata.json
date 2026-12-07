@@ -12,19 +12,19 @@
   "storage": [
     {
       "name": "USER/radroachraces.js",
-      "url": "app.min.js"
+      "url": "app.ts"
     },
     {
       "name": "USER/RADROACH_RACES/title.min.js",
-      "url": "assets/title.min.js"
+      "url": "assets/title.ts"
     },
     {
       "name": "USER/RADROACH_RACES/race.min.js",
-      "url": "assets/race.min.js"
+      "url": "assets/race.ts"
     },
     {
       "name": "USER/RADROACH_RACES/maps.min.js",
-      "url": "assets/maps.min.js"
+      "url": "assets/maps.ts"
     },
     {
       "name": "USER/RADROACH_RACES/roach.json",

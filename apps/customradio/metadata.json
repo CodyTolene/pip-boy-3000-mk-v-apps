@@ -10,10 +10,10 @@
   "type": "app",
   "readme": "README.md",
   "storage": [
-    { "name": "USER/customradio.js", "url": "app.min.js" },
+    { "name": "USER/customradio.js", "url": "app.ts" },
     {
       "name": "USER/CUSTOM_RADIO/customradio.min.js",
-      "url": "assets/customradio.min.js"
+      "url": "assets/customradio.ts"
     }
   ],
   "storageOptional": []

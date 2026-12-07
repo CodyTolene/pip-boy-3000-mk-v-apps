@@ -1,16 +1,14 @@
-# Ignore everything...
-/*
+# Generated production artifact.
+dist/
 
-# Except these files and directories:
-!.github/
-!.scripts/
-!.vscode/
-!README.md
-!package.json
-!apps/
-!games/
+node_modules/
+tmp/
 
-# Re-ignore
+# Prebuilt modules that have no source in this repo.
 **/*.min.css
 **/*.min.js
+
 ChangeLog
+
+# Wrapped at 80 columns by hand (see AGENTS.md 2.5).
+AGENTS.md

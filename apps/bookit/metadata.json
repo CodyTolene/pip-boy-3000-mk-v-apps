@@ -10,7 +10,7 @@
   "type": "app",
   "readme": "README.md",
   "storage": [
-    { "name": "USER/bookit.js", "url": "app.min.js" },
+    { "name": "USER/bookit.js", "url": "app.ts" },
     { "name": "USER/BOOK_IT/subs.json", "url": "assets/subs.json" }
   ],
   "storageOptional": []

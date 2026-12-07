@@ -1,7 +1,15 @@
 {
+  "json.schemas": [
+    {
+      "fileMatch": ["/apps/*/metadata.json", "/games/*/metadata.json"],
+      "url": "./.scripts/metadata.schema.json"
+    }
+  ],
   "editor.defaultFormatter": "esbenp.prettier-vscode",
   "editor.formatOnSave": true,
   "editor.tabSize": 2,
   "workbench.editor.enablePreview": false,
-  "workbench.editor.wrapTabs": true
+  "workbench.editor.wrapTabs": true,
+  "typescript.tsdk": "node_modules/typescript/lib",
+  "typescript.enablePromptUseWorkspaceTsdk": true
 }

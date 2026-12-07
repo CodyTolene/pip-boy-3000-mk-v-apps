@@ -10,7 +10,7 @@
   "type": "app",
   "readme": "README.md",
   "storage": [
-    { "name": "USER/magic8ball.js", "url": "app.min.js" },
+    { "name": "USER/magic8ball.js", "url": "app.ts" },
     { "name": "USER/MAGIC_8_BALL/title.bin", "url": "assets/title.bin" }
   ],
   "storageOptional": []

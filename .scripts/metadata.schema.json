@@ -1,0 +1,124 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/CodyTolene/pip-boy-3000-mk-v-apps/app-metadata.schema.json",
+  "title": "Mk V app metadata",
+  "description": "Metadata for a Pip-Boy 3000 Mk V app or game published to Pip-Boy.com",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "name",
+    "author",
+    "version",
+    "description",
+    "icon",
+    "type",
+    "readme",
+    "storage"
+  ],
+  "properties": {
+    "id": {
+      "description": "Unique id. Lowercase letters and digits for new apps; must match the USER/<id>.js file name.",
+      "type": "string",
+      "pattern": "^[A-Za-z0-9]+$"
+    },
+    "name": {
+      "description": "Display name in INV > APPS and on pip-boy.com.",
+      "type": "string",
+      "minLength": 3
+    },
+    "author": {
+      "description": "GitHub username(s) prefixed with @, space separated.",
+      "type": "string",
+      "pattern": "^@\\S+([ ,]+@\\S+)*$"
+    },
+    "version": {
+      "description": "Semver (1.0.0). Two-part versions are accepted for apps that predate this schema.",
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+(\\.\\d+)?$"
+    },
+    "description": {
+      "type": "string",
+      "minLength": 10
+    },
+    "icon": {
+      "$ref": "#/definitions/relativePath"
+    },
+    "previews": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/relativePath"
+      }
+    },
+    "tags": {
+      "description": "Comma separated tags. Games are marked with the game tag.",
+      "type": "string"
+    },
+    "type": {
+      "description": "Always \"app\", for apps and games.",
+      "enum": ["app"]
+    },
+    "readme": {
+      "$ref": "#/definitions/relativePath"
+    },
+    "custom": {
+      "description": "Legacy app loader field. Leave it out of new apps.",
+      "type": "string"
+    },
+    "storage": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/definitions/storageEntry"
+      }
+    },
+    "storageOptional": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/storageEntry"
+      }
+    }
+  },
+  "definitions": {
+    "relativePath": {
+      "description": "Path relative to the app directory. Must stay inside it: no leading slash, no backslashes, and no \"..\" segments.",
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?!.*(^|/)\\.\\.(/|$))[^/\\\\][^\\\\]*$"
+    },
+    "storageEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "url"],
+      "properties": {
+        "name": {
+          "description": "Destination path on the SD card, e.g. USER/myapp.js. No leading slash.",
+          "$ref": "#/definitions/relativePath"
+        },
+        "url": {
+          "description": "File in the app directory. A script entry points at its .ts source; the build ships the .min.js made from it.",
+          "$ref": "#/definitions/relativePath"
+        },
+        "minify": {
+          "description": "Set to false to install the readable .js build of a .ts source instead of the .min.js. For apps that were device-tested unminified.",
+          "type": "boolean"
+        },
+        "label": {
+          "description": "Shown in the optional file picker.",
+          "type": "string",
+          "minLength": 1
+        },
+        "sizeKB": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "previewMp3": {
+          "$ref": "#/definitions/relativePath"
+        },
+        "previewMp4": {
+          "$ref": "#/definitions/relativePath"
+        }
+      }
+    }
+  }
+}

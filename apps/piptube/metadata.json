@@ -10,8 +10,8 @@
   "type": "app",
   "readme": "README.md",
   "storage": [
-    { "name": "USER/piptube.js", "url": "app.min.js" },
-    { "name": "USER/PIPTUBE/piptube.min.js", "url": "assets/piptube.min.js" }
+    { "name": "USER/piptube.js", "url": "app.ts" },
+    { "name": "USER/PIPTUBE/piptube.min.js", "url": "assets/piptube.ts" }
   ],
   "storageOptional": []
 }

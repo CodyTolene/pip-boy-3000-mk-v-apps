@@ -10,8 +10,8 @@
   "type": "app",
   "readme": "README.md",
   "storage": [
-    { "name": "USER/piptris.js", "url": "app.min.js" },
-    { "name": "USER/PIPTRIS/piptris.min.js", "url": "assets/piptris.min.js" },
+    { "name": "USER/piptris.js", "url": "app.ts" },
+    { "name": "USER/PIPTRIS/piptris.min.js", "url": "assets/piptris.ts" },
     { "name": "USER/PIPTRIS/piptris.json", "url": "assets/piptris.json" },
     { "name": "USER/PIPTRIS/block.json", "url": "assets/block.json" },
     { "name": "USER/PIPTRIS/gear.json", "url": "assets/gear.json" },

@@ -10,7 +10,7 @@
   "readme": "README.md",
   "custom": "",
   "storage": [
-    { "name": "USER/PipTacToe.js", "url": "app.min.js" },
+    { "name": "USER/PipTacToe.js", "url": "app.ts" },
     { "name": "USER/PIPTACTOE/Loser.wav", "url": "assets/Loser.wav" },
     { "name": "USER/PIPTACTOE/PlaceO.wav", "url": "assets/PlaceO.wav" },
     { "name": "USER/PIPTACTOE/PlaceX.wav", "url": "assets/PlaceX.wav" },

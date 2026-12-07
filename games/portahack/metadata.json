@@ -10,10 +10,10 @@
   "type": "app",
   "readme": "README.md",
   "storage": [
-    { "name": "USER/portahack.js", "url": "app.min.js" },
+    { "name": "USER/portahack.js", "url": "app.ts" },
     {
       "name": "USER/PORTA_HACK/portahack.min.js",
-      "url": "assets/portahack.min.js"
+      "url": "assets/portahack.ts"
     },
     { "name": "USER/PORTA_HACK/STARTHACK.avi", "url": "assets/STARTHACK.avi" }
   ],

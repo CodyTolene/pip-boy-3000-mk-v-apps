@@ -10,7 +10,7 @@
   "type": "app",
   "readme": "README.md",
   "storage": [
-    { "name": "USER/statsdisplay.js", "url": "app.js" },
+    { "name": "USER/statsdisplay.js", "url": "app.ts", "minify": false },
     {
       "name": "USER/StatsDisplay/PERKS/ALL/actionboy.json",
       "url": "StatsDisplay/PERKS/ALL/actionboy.json"

@@ -10,18 +10,18 @@
   "type": "app",
   "readme": "README.md",
   "storage": [
-    { "name": "USER/vaulttectimer.js", "url": "app.min.js" },
+    { "name": "USER/vaulttectimer.js", "url": "app.ts" },
     {
       "name": "USER/VAULT_TEC_TIMER/title.min.js",
-      "url": "assets/title.min.js"
+      "url": "assets/title.ts"
     },
     {
       "name": "USER/VAULT_TEC_TIMER/timer.min.js",
-      "url": "assets/timer.min.js"
+      "url": "assets/timer.ts"
     },
     {
       "name": "USER/VAULT_TEC_TIMER/stopwatch.min.js",
-      "url": "assets/stopwatch.min.js"
+      "url": "assets/stopwatch.ts"
     },
     { "name": "USER/VAULT_TEC_TIMER/title.bin", "url": "assets/title.bin" }
   ],

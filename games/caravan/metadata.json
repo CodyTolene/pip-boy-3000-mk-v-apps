@@ -12,7 +12,7 @@
   "storage": [
     {
       "name": "USER/caravan.js",
-      "url": "app.min.js"
+      "url": "app.ts"
     },
     {
       "name": "USER/CARAVAN/CARAVAN_DRAW_SCREEN.min.js",

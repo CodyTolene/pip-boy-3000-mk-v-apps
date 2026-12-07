@@ -1,0 +1,129 @@
+name: Deploy Apps
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/deploy.yml'
+      - '.scripts/**'
+      - 'apps/**'
+      - 'games/**'
+      - 'types/**'
+      - 'eslint.config.js'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'prettier.config.cjs'
+      - 'tsconfig.json'
+
+concurrency:
+  group: apps-deploy-main
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Build and publish production release
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Verify sources and production build
+        run: npm run verify
+
+      - name: Reject committed build output
+        shell: bash
+        run: |
+          # Apps stay TypeScript sources in git; built JS and the catalogs are
+          # release artifacts only. A .min.js is allowed only as a prebuilt
+          # module with no .ts next to it (check-layout enforces that part).
+          stray=$(find apps games -type f -iname '*.js' ! -iname '*.min.js' -print -quit)
+          if [ -n "$stray" ] || [ -e apps/apps.json ] || [ -e games/games.json ]; then
+            echo 'Generated JavaScript and catalogs must not be committed.' >&2
+            exit 1
+          fi
+
+      - name: Package production output
+        working-directory: dist
+        run: zip -q -r pip-boy-3000-mk-v-apps.zip pip-boy-3000-mk-v-apps
+
+      # No Actions artifact here: those expire. The lasting zip lives on the
+      # "production" GitHub Release (never expires; always exactly one asset).
+      - name: Publish rolling production release
+        # GITHUB_TOKEN is enough to create/update releases in this repo.
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        # Zip lives next to the unpacked dist tree from the package step.
+        working-directory: dist
+        run: |
+          set -euo pipefail
+
+          # Query successfully before changing anything: API errors are not a
+          # missing release. Include drafts so an interrupted publish can resume.
+          releases=$(gh api "repos/$GITHUB_REPOSITORY/releases" --paginate \
+            --jq '.[] | select(.tag_name == "production" or .tag_name == "production-pending")')
+          production_name=$(jq -sr 'map(select(.tag_name == "production"))[0].name // empty' <<< "$releases")
+          pending_name=$(jq -sr 'map(select(.tag_name == "production-pending"))[0].name // empty' <<< "$releases")
+
+          build_number=1
+          if [[ "$production_name" =~ ^Build\ ([1-9][0-9]{0,4})$ ]]; then
+            build_number=$((BASH_REMATCH[1] + 1))
+          elif [[ -n "$production_name" ]]; then
+            echo "Unrecognized production release title: $production_name" >&2
+            exit 1
+          fi
+
+          # Keep a prepared draft until publication succeeds, including across
+          # retries after the old release was deleted. Drafts do not create tags.
+          if [[ -n "$pending_name" ]]; then
+            if [[ ! "$pending_name" =~ ^Build\ ([1-9][0-9]{0,4})$ ]]; then
+              echo "Unrecognized pending release title: $pending_name" >&2
+              exit 1
+            fi
+            pending_number=${BASH_REMATCH[1]}
+            if [[ -n "$production_name" && "$pending_number" -ne "$build_number" ]]; then
+              echo 'Pending build number does not follow the production release.' >&2
+              exit 1
+            fi
+            build_number=$pending_number
+          fi
+          if (( build_number > 99999 )); then
+            echo 'Production build numbering has reached Build 99999.' >&2
+            exit 1
+          fi
+
+          title="Build $build_number"
+          notes=$(printf 'Production build from %s\n\nBuilt at %s' "$GITHUB_SHA" "$(date -u +'%Y-%m-%d %H:%M:%S UTC')")
+          if [[ -n "$pending_name" ]]; then
+            gh release edit production-pending --title "$title" --notes "$notes" \
+              --target "$GITHUB_SHA" --repo "$GITHUB_REPOSITORY"
+          else
+            gh release create production-pending --draft --target "$GITHUB_SHA" \
+              --title "$title" --notes "$notes" --repo "$GITHUB_REPOSITORY"
+          fi
+          # Finish uploading before replacing the public release. --clobber
+          # also replaces a partial/stale draft asset when retrying a failed run.
+          gh release upload production-pending pip-boy-3000-mk-v-apps.zip \
+            --clobber --repo "$GITHUB_REPOSITORY"
+
+          # GitHub's source archives follow the tag, so move it to this commit.
+          # Tag pushes do not match this workflow's branches filter.
+          git -C "$GITHUB_WORKSPACE" tag -f production "$GITHUB_SHA"
+          git -C "$GITHUB_WORKSPACE" push -f origin refs/tags/production
+
+          # published_at is read-only. Replace the release, retaining the tag
+          # and download URL, then publish the prepared zip with a fresh date.
+          if [[ -n "$production_name" ]]; then
+            gh release delete production --yes --repo "$GITHUB_REPOSITORY"
+          fi
+          gh release edit production-pending --tag production --draft=false \
+            --latest=false --repo "$GITHUB_REPOSITORY"
