@@ -1,6 +1,6 @@
 // =============================================================================
 //  Name: Hanafuda (Koi-Koi) - Pip-Boy 3000 Mk V
-//  File: GAME.JS (scene)
+//  File: GAME.ts (scene)
 //  Description: One whole Koi-Koi match against the CPU. Cards are numbers
 //  0-47 (month = id >> 2) kept in typed arrays; card art is streamed from
 //  the SD card by app.card() only when a card is drawn. The screen is
@@ -19,7 +19,7 @@
 //  as a function-level one; keeping them all at function level rules that out.
 // =============================================================================
 
-(function (app: HanafudaApp): void {
+(Pip as HanafudaPip).HF = function (app: HanafudaApp): HanafudaScene {
   const G = app.G;
   // Card type per id: 0 Hikari, 1 Tane, 2 poem ribbon, 3 blue ribbon,
   // 4 red ribbon, 5 Kasu. Ids run month by month in CARDS.BIN order.
@@ -73,15 +73,15 @@
   let opt = 0; // choice cursor for pair / koi prompts
   let pair: number[] = []; // the two field slots to choose between
   let pairCard = 0;
-  let pairDone: (() => void) | null = null;
+  let pairDone: (() => void) | undefined;
   let flash: number[] = []; // field slots framed while a capture is shown
   let msg = '';
-  let T: number | null = null; // the one pending step timeout
-  let next: (() => void) | null = null; // what T will run
+  let T: number | undefined; // the one pending step timeout
+  let next: (() => void) | undefined; // what T will run
   let pay = 0; // mon paid in the round just ended
   let winner = -1; // winner of the round just ended, -1 for a draw
   let vback = 'pick'; // phase the captures view returns to
-  let B: number | null = null; // match-highlight blink timeout
+  let B: number | undefined; // match-highlight blink timeout
   let blink = 0; // 1 while match highlights show in colour 2
 
   // -------------------------------------------------------------------------
@@ -364,7 +364,7 @@
   /** CPU strip: score, month, captures, hand backs. */
   function drawTop(): void {
     'ram';
-    let i;
+    let i: number;
     G.clearRect(0, 0, 399, 50);
     G.setColor(3)
       .setFontMonofonto16()
@@ -394,7 +394,7 @@
     const m = phase === 'pick' && fcur < 0 && hp.length ? hp[cur] >> 2 : -1,
       a = xa === undefined ? 0 : xa,
       b = xa === undefined ? 399 : (xb as number);
-    let s, x, y, c;
+    let s: number, x: number, y: number, c: number;
     // Neighbouring frames share edges, so clear them first and draw the lit
     // ones after; otherwise a dark frame can cut a lit one's edge off.
     G.setColor(0);
@@ -433,7 +433,7 @@
    * card between colours 3 and 2. show() books the next flip.
    */
   function blinkTick(): void {
-    B = null;
+    B = undefined;
     if (phase !== 'pick' || fcur >= 0 || !hp.length) return;
     if (!matches(hp[cur] >> 2).length) return;
     blink = 1 - blink;
@@ -467,7 +467,7 @@
   /** Deck and field cards. */
   function drawField(): void {
     'ram';
-    let s;
+    let s: number;
     G.clearRect(0, 52, 399, 164);
     drawDeck();
     for (s = 0; s < 18; s++) {
@@ -496,7 +496,7 @@
   /** Your whole hand and the hint under it. */
   function drawHand(): void {
     'ram';
-    let i;
+    let i: number;
     G.clearRect(0, 165, 399, 248);
     for (i = 0; i < hp.length; i++) drawHandCard(i);
     G.setColor(2)
@@ -547,7 +547,7 @@
       y0 = y - 1,
       x1 = x + 34,
       y1 = y + 50;
-    let s, sx, sy, i;
+    let s: number, sx: number, sy: number, i: number;
     G.clearRect(x0, y0, x1, y1);
     if (y0 <= 51) drawTop();
     if (y0 <= 164 && y1 >= 52) {
@@ -628,7 +628,14 @@
    */
   function drawView(): void {
     'ram';
-    let w, g, k, n, i, x0, y0, step;
+    let w: number,
+      g: number,
+      k: number,
+      n: number,
+      i: number,
+      x0: number,
+      y0: number,
+      step: number;
     G.clear(0);
     G.setColor(3)
       .setFontMonofonto16()
@@ -675,12 +682,12 @@
     'ram';
     const tot = evalYaku(0);
     let lines = 0,
-      k,
-      b,
-      x,
-      y,
-      y1,
-      y2;
+      k: number,
+      b: number,
+      x: number,
+      y: number,
+      y1: number,
+      y2: number;
     for (k = 0; k < 12; k++) if (yp[k]) lines++;
     y1 = 150 - lines * 10 - 40;
     y2 = 150 + lines * 10 + 40;
@@ -721,12 +728,12 @@
   function drawResult(): void {
     'ram';
     const over = phase === 'over';
-    let y,
+    let y: number,
       n = 0,
       i = 0,
-      x0,
-      x1,
-      k;
+      x0: number,
+      x1: number,
+      k: number;
     G.clear(0);
     G.setColor(3)
       .setFontMonofonto28()
@@ -797,9 +804,9 @@
   /** Mon won in every month of the match, per player, and the totals. */
   function drawSummary(): void {
     'ram';
-    let r,
-      y,
-      x0,
+    let r: number,
+      y: number,
+      x0: number,
       a = 0,
       b = 0;
     G.clear(0);
@@ -857,9 +864,8 @@
   /** Runs the pending step when its timer fires. */
   function step(): void {
     const f = next;
-    if (T) clearTimeout(T);
-    T = null;
-    next = null;
+    T = undefined;
+    next = undefined;
     if (f) f();
   }
 
@@ -869,6 +875,7 @@
    * @param ms Delay.
    */
   function wait(fn: () => void, ms: number): void {
+    if (T) clearTimeout(T);
     next = fn;
     T = setTimeout(step, ms);
   }
@@ -903,9 +910,9 @@
       drawFrames();
       tcard(card, tx, ty);
       show();
-      wait(function () {
+      wait(function (): void {
         const got = [card];
-        let i;
+        let i: number;
         for (i = 0; i < ss.length; i++) {
           got.push(field[ss[i]]);
           field[ss[i]] = -1;
@@ -913,7 +920,7 @@
         flash = [];
         drawField();
         // The cards count as captured when they reach their owner's counts.
-        slide(card, tx, ty, PX, who ? 12 : 230, function () {
+        slide(card, tx, ty, PX, who ? 12 : 230, function (): void {
           for (i = 0; i < got.length; i++) own[got[i]] = who + 1;
           if (who) drawTop();
           else drawBottom();
@@ -1041,11 +1048,11 @@
     drawTop();
     drawBottom();
     show();
-    wait(function () {
+    wait(function (): void {
       const i = cpuPick(),
         card = hc.splice(i, 1)[0];
       drawTop();
-      play(1, card, 33 + i * 14, 15, -1, function () {
+      play(1, card, 33 + i * 14, 15, -1, function (): void {
         drawStep(1);
       });
     }, D);
@@ -1161,8 +1168,8 @@
     msg = (who ? 'CPU' : 'You') + ' drew ' + MON[card >> 2];
     drawBottom();
     show();
-    wait(function () {
-      play(who, card, DX, DY, -1, function () {
+    wait(function (): void {
+      play(who, card, DX, DY, -1, function (): void {
         after(who);
       });
     }, D);
@@ -1378,7 +1385,7 @@
     } else if (phase === 'pair' && done) {
       app.snd('SELECT');
       phase = 'busy';
-      pairDone = null;
+      pairDone = undefined;
       drawHand(); // clears the waiting card
       drawFrames(); // and the pair option frames
       take(0, pairCard, DX, HY, [pair[opt]], done);
@@ -1460,15 +1467,16 @@
   // -------------------------------------------------------------------------
   deal();
 
-  app.scene = {
+  return {
     knob1: onKnob1,
     knob2: onKnob2,
-    remove: function () {
+    remove: function (): void {
       if (T) clearTimeout(T);
+      T = undefined;
       if (B) clearTimeout(B);
-      T = null;
-      B = null;
-      next = null;
+      B = undefined;
+      next = undefined;
+      pairDone = undefined;
     },
   };
-})((Pip as HanafudaPip).HF!);
+};

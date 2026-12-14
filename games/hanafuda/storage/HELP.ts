@@ -1,11 +1,11 @@
 // =============================================================================
 //  Name: Hanafuda (Koi-Koi) - Pip-Boy 3000 Mk V
-//  File: HELP.JS (scene)
+//  File: HELP.ts (scene)
 //  Description: How to play, and every yaku with its cards drawn from the
 //  real card art. Turn either wheel to change page; press to go back.
 // =============================================================================
 
-(function (app: HanafudaApp): void {
+(Pip as HanafudaPip).HF = function (app: HanafudaApp): HanafudaScene {
   const G = app.G;
   let page = 0;
 
@@ -16,7 +16,7 @@
    */
   function row(ids: number[], y: number): void {
     const x0 = 200 - ids.length * 20;
-    let i;
+    let i: number;
     for (i = 0; i < ids.length; i++) app.card(ids[i], x0 + i * 40 + 3, y);
   }
 
@@ -26,7 +26,7 @@
    * @param y Top of the first line.
    */
   function text(lines: string[], y: number): void {
-    let i, hi;
+    let i: number, hi: boolean;
     G.setFontMonofonto16().setFontAlign(-1, -1);
     for (i = 0; i < lines.length; i++) {
       hi = lines[i][0] === '*';
@@ -152,11 +152,11 @@
 
   draw();
 
-  app.scene = {
+  return {
     knob1: onKnob,
     knob2: onKnob,
     remove: function (): void {
-      // Nothing to release: this scene holds no timers.
+      // The help pages hold no timers.
     },
   };
-})((Pip as HanafudaPip).HF!);
+};
