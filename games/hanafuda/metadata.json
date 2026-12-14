@@ -1,0 +1,21 @@
+{
+  "id": "hanafuda",
+  "name": "Hanafuda",
+  "author": "@Theeohn",
+  "version": "1.0.0",
+  "description": "Koi-Koi, the classic Hanafuda card game, against a CPU opponent. Match cards by month, build yaku, then call Koi-Koi to push your luck or Shobu to take the points. Real card art for all 48 cards, every classic yaku, and 3, 6 or 12 month matches.",
+  "icon": "storage/HANAFUDA.png",
+  "previews": ["previews/TITLE.png", "previews/GAME.png"],
+  "tags": "game",
+  "type": "app",
+  "readme": "README.md",
+  "storage": [
+    { "name": "USER/hanafuda.js", "url": "storage/APP.ts" },
+    { "name": "USER/HANAFUDA/TITLE.JS", "url": "storage/TITLE.ts" },
+    { "name": "USER/HANAFUDA/GAME.JS", "url": "storage/GAME.ts" },
+    { "name": "USER/HANAFUDA/HELP.JS", "url": "storage/HELP.ts" },
+    { "name": "USER/HANAFUDA/CARDS.BIN", "url": "storage/CARDS.bin" },
+    { "name": "USER/HANAFUDA/TITLE.BIN", "url": "storage/TITLE.bin" }
+  ],
+  "storageOptional": []
+}

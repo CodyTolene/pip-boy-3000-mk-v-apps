@@ -6,7 +6,7 @@
 //  Pip-Boy 3000 Mk V port of The G.O.A.T. 3000a holotape.
 // =============================================================================
 
-(function (): void {
+(function () {
   // Close the INV > APPS page that launched us (same as the official apps).
   if (Pip.removeSubmenu) Pip.removeSubmenu();
   delete Pip.removeSubmenu;
@@ -17,11 +17,11 @@
   // It lives in CCM RAM above the 32KB audio ring buffer (same technique as
   // the official Custom Image app), so it costs no JS heap. Colors 0-3 map to
   // the current Pip-Boy theme palette (0 = black, 3 = brightest).
-  let G: Graphics | undefined = Graphics.createArrayBuffer(400, 300, 2, {
+  let G = Graphics.createArrayBuffer(400, 300, 2, {
     msb: true,
     buffer: E.toArrayBuffer(E.memoryArea(0x10000000 + 32768, 30000)),
   });
-  G!.flip = () => Pip.blitImage(G, 40, 11);
+  G.flip = () => Pip.blitImage(G, 40, 11);
 
   // Keep the Pip-Boy awake during the test; restored on exit.
   const idle = settings.idleTimeout;
@@ -30,7 +30,7 @@
   Pip.idleTimer = undefined;
 
   // [question, [answers A-D], [skill for each answer]]
-  let Q: TheGoatQuestion[] | undefined = [
+  let Q = [
     [
       'A frenzied Vault scientist yells, "I\'m going to put my quantum harmonizer in your photonic resonation chamber!" What\'s your response?',
       [
@@ -128,7 +128,7 @@
     ],
   ];
   // skill: [job title, Mr. Brotch's comment]
-  let R: Record<string, [string, string]> | undefined = {
+  let R = {
     Barter: [
       'VAULT CHAPLAIN',
       "They say the G.O.A.T. never lies. According to this, you're slated to be the next Vault... Chaplain. God help us all.",
@@ -182,21 +182,20 @@
       "I always thought you'd have a career in professional sports. You're the new Vault Little League coach! Congratulations.",
     ],
   };
-  let scores: Record<string, number> | undefined = {},
+  let scores = {},
     qi = -1,
     sel = 0,
     lastKnob = 0,
-    wrapCache: TheGoatWrapCache | undefined,
-    flipInterval: number | undefined;
+    wrapCache,
+    flipInterval;
 
   // The Mk V screen bezel is a rounded squircle that hides the outer edge of
   // the display, so everything is drawn at least 8px inside the buffer
   // (x 8-391, y 8-291) and kept out of the rounded corners.
 
-  function drawTitle(): void {
-    G!.clear();
-    G!
-      .setColor(3)
+  function drawTitle() {
+    G.clear();
+    G.setColor(3)
       .setFontMonofonto23()
       .setFontAlign(0, 0)
       .drawString('The', 200, 52)
@@ -208,28 +207,27 @@
       .setFontMonofonto23()
       .drawString('Generalized Occupational', 200, 215)
       .drawString('Aptitude Test', 200, 243);
-    G!.flip();
+    G.flip();
   }
 
-  function wrap(i: number): TheGoatWrapCache {
+  function wrap(i) {
     if (wrapCache && wrapCache.i === i) return wrapCache;
-    G!.setFontMonofonto16();
+    G.setFontMonofonto16();
     wrapCache = {
       i: i,
-      q: G!.wrapString(Q![i][0], 368),
-      a: Q![i][1].map((t) => G!.wrapString(t, 344)),
+      q: G.wrapString(Q[i][0], 368),
+      a: Q[i][1].map((t) => G.wrapString(t, 344)),
     };
     return wrapCache;
   }
 
-  function drawQuestion(): void {
+  function drawQuestion() {
     'ram';
-    G!.clear();
+    G.clear();
     const w = wrap(qi);
 
     // Question header box, centered so it stays clear of the top corners
-    G!
-      .setColor(3)
+    G.setColor(3)
       .drawRect(122, 15, 278, 38)
       .setFontMonofonto16()
       .setFontAlign(0, -1)
@@ -239,7 +237,7 @@
     // Question text
     let y = 44;
     for (let i = 0; i < w.q.length; i++) {
-      G!.drawString(w.q[i], 16, y);
+      G.drawString(w.q[i], 16, y);
       y += 18;
     }
     y += 6;
@@ -249,50 +247,48 @@
     for (let i = 0; i < 4; i++) {
       const rows = w.a[i];
       const rh = 18 * rows.length + 6;
-      if (i === sel) G!.setColor(1).fillRect(18, y, 381, y + rh);
-      G!.setColor(i === sel ? 3 : 2);
+      if (i === sel) G.setColor(1).fillRect(18, y, 381, y + rh);
+      G.setColor(i === sel ? 3 : 2);
       for (let r = 0; r < rows.length; r++)
-        G!.drawString(rows[r], 26, y + 3 + r * 18);
+        G.drawString(rows[r], 26, y + 3 + r * 18);
       y += rh + 3;
     }
-    G!.flip();
+    G.flip();
   }
 
-  function drawResult(): void {
+  function drawResult() {
     let best = '',
       top = -1;
-    const keys = Object.keys(scores!).sort();
+    const keys = Object.keys(scores).sort();
     for (let k = 0; k < keys.length; k++)
-      if (scores![keys[k]] > top) {
-        top = scores![keys[k]];
+      if (scores[keys[k]] > top) {
+        top = scores[keys[k]];
         best = keys[k];
       }
-    const job = R![best];
-    G!.clear();
+    const job = R[best];
+    G.clear();
 
-    G!
-      .setColor(3)
+    G.setColor(3)
       .setFontMonofonto28()
       .setFontAlign(0, -1)
       .drawString('G.O.A.T. RESULTS', 200, 30);
 
     // Job title in a box sized to fit it
-    const hw = G!.setFontMonofonto23().stringWidth(job[0]) / 2 + 10;
-    G!.drawRect(200 - hw, 76, 200 + hw, 112).drawString(job[0], 200, 81);
+    const hw = G.setFontMonofonto23().stringWidth(job[0]) / 2 + 10;
+    G.drawRect(200 - hw, 76, 200 + hw, 112).drawString(job[0], 200, 81);
 
-    G!.setColor(2).setFontMonofonto16();
-    const flav = G!.wrapString(job[1], 372);
+    G.setColor(2).setFontMonofonto16();
+    const flav = G.wrapString(job[1], 372);
     for (let i = 0; i < flav.length; i++)
-      G!.drawString(flav[i], 200, 132 + i * 20);
+      G.drawString(flav[i], 200, 132 + i * 20);
 
-    G!
-      .setColor(3)
+    G.setColor(3)
       .setFontAlign(0, 1)
       .drawString('Press left wheel to retake the test.', 200, 282);
-    G!.flip();
+    G.flip();
   }
 
-  function nextQuestion(): void {
+  function nextQuestion() {
     qi++;
     if (qi >= 10) return drawResult();
     sel = 0;
@@ -300,7 +296,7 @@
   }
 
   // Move the answer selector (positive = down the list)
-  function move(dir: number): void {
+  function move(dir) {
     const s = E.clip(sel + dir, 0, 3);
     if (s === sel) return;
     sel = s;
@@ -308,7 +304,7 @@
   }
 
   // Left knob (Mk V: positive = up, 0 = press)
-  function onKnob1(dir: KnobDirection): void {
+  function onKnob1(dir) {
     'ram';
     const t = getTime();
     if (t - lastKnob < 0.03) return;
@@ -327,14 +323,14 @@
       }
     } else if (dir) move(-dir);
     else {
-      const skill = Q![qi][2][sel];
-      if (skill) scores![skill] = (scores![skill] || 0) + 1;
+      const skill = Q[qi][2][sel];
+      if (skill) scores[skill] = (scores[skill] || 0) + 1;
       nextQuestion();
     }
   }
 
   // Top knob also moves the selector (positive = down the list)
-  function onKnob2(dir: KnobDirection): void {
+  function onKnob2(dir) {
     if (!dir || qi < 0 || qi >= 10) return;
     const t = getTime();
     if (t - lastKnob < 0.03) return;
@@ -344,18 +340,18 @@
   }
 
   // Torch button cycles brightness, like the other Mk V apps
-  function onTorch(): void {
+  function onTorch() {
     Pip.brightness = [1, 5, 10, 15, 20].find((v) => v > Pip.brightness) || 1;
     Pip.updateBrightness();
   }
 
   // The power button watch (see onPower)
-  let powerWatch: number | undefined;
+  let powerWatch;
 
   // Unhooks the app. Called by the OS when the mode dial is turned, by
   // onPower() just before the power button restarts the Pip-Boy, and by the
   // screen timer if the Pip-Boy goes to sleep. Safe to run more than once.
-  function unhook(): void {
+  function unhook() {
     if (powerWatch) clearWatch(powerWatch);
     powerWatch = undefined;
     if (flipInterval) clearInterval(flipInterval);
@@ -373,7 +369,7 @@
   // One press of the power button restarts the Pip-Boy, the same as the
   // official apps. The app is unhooked first so the settings it changed
   // (sleep timeout, brightness) are put back before the restart.
-  function onPower(): void {
+  function onPower() {
     unhook();
     E.reboot();
   }
@@ -396,6 +392,6 @@
   // the Pip-Boy instead: see onPower).
   flipInterval = setInterval(() => {
     if (Pip.sleeping) unhook();
-    else G!.flip();
+    else G.flip();
   }, 50);
 })();
