@@ -1,0 +1,5 @@
+1.0.0
+https://github.com/CodyTolene/pip-boy-3000-mk-v-apps/pull/
+- First version: original line plus three styles (pure colour with headroom,
+  bright rows, balanced) and a glow-on-black setting. The choice is saved in
+  the OS settings, the way the built-in colour menu saves its palette.

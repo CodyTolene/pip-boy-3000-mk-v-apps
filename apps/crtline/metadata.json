@@ -1,0 +1,19 @@
+{
+  "id": "crtline",
+  "name": "Scan Line",
+  "author": "@BoS-Grim",
+  "version": "1.0.0",
+  "description": "Choose how the moving scan line looks: the original, or three styles that brighten along your theme colour instead of turning white, with an optional glow on black.",
+  "icon": "storage/CRTLINE.png",
+  "previews": [],
+  "tags": "system,tool",
+  "type": "app",
+  "readme": "README.md",
+  "storage": [
+    {
+      "name": "USER/crtline.js",
+      "url": "storage/APP.ts"
+    }
+  ],
+  "storageOptional": []
+}
