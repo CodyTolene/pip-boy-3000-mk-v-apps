@@ -1,4 +1,4 @@
-# Scan Line
+# CRT Theme Editor
 
 ### Description
 
