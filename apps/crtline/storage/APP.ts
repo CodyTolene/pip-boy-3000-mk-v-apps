@@ -1,5 +1,5 @@
 // =============================================================================
-//  Name: Scan Line
+//  Name: CRT Theme Editor
 //  Author: BoS-Grim
 //  License: MIT
 //  Repository: https://github.com/CodyTolene/pip-boy-3000-mk-v-apps
@@ -169,7 +169,7 @@
   function draw(): void {
     if (!G) return;
     G.clear().setFontAlign(0, 0).setColor(3).setFontMonofonto23();
-    G.drawString('SCAN LINE', 200, 24);
+    G.drawString('CRT THEME EDITOR', 200, 24);
     G.setColor(2).drawLine(24, 42, 376, 42);
     G.setFontMonofonto18();
     if (!ok) {

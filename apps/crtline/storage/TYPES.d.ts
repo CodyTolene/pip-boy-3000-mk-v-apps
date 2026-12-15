@@ -1,5 +1,5 @@
 /**
- * Types for the Scan Line app (`apps/crtline`, `storage/APP.ts`).
+ * Types for the CRT Theme Editor app (`apps/crtline`, `storage/APP.ts`).
  */
 
 /** The theme colour as the built-in colour menu stores it in `settings`. */
