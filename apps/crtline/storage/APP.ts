@@ -53,14 +53,17 @@
     exitTimeout: number | undefined;
 
   const ok = typeof Pip.setPalette === 'function';
+  // The theme colour the built-in colour menu saved, if it ever saved one.
+  // Read once: it cannot change while this app is open.
+  const col = settings.color as CrtColor | undefined;
 
   // The four colour tables for a style and glow strength.
   function build(s: number, gl: number): Uint16Array[] {
-    const col = (settings.color || {}) as CrtColor;
-    const top = Math.max(col.r || 0, col.g || 0, col.b || 0) >= 64;
-    const q = top ? [col.r / 255, col.g / 255, col.b / 255] : [0, 1, 0];
-    const d = 1 - (col.scanline === undefined ? 128 : col.scanline) / 255;
-    const e = (col.overscan === undefined ? 128 : col.overscan) / 1275;
+    const top = !!col && Math.max(col.r || 0, col.g || 0, col.b || 0) >= 64;
+    const q = col && top ? [col.r / 255, col.g / 255, col.b / 255] : [0, 1, 0];
+    const d =
+      1 - (!col || col.scanline === undefined ? 128 : col.scanline) / 255;
+    const e = (!col || col.overscan === undefined ? 128 : col.overscan) / 1275;
     const k = KEEP[s] / 100;
     const lift = LIFT[s] / 100;
     const fl = gl / 20;
@@ -124,7 +127,6 @@
 
   function store(): boolean {
     try {
-      const col = settings.color as CrtColor | undefined;
       if (!style && !col) delete settings.palette;
       else
         settings.palette = build(style, glow)
