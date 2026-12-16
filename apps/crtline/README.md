@@ -35,6 +35,12 @@ To go back to the stock line later, save `ORIGINAL` here, or choose
 that menu also replaces the tables with stock ones; open this app again to
 re-apply a style in the new colour.
 
+The STAT and MAP screens are videos, and the firmware draws video without the
+moving line, so there is no line to change there (the stock line is absent there
+too). With `TRIAL 1 PURE COLOUR` saved, video on those screens is about 15%
+dimmer, because that style dims the whole picture and the line that lifts it
+back never crosses video.
+
 Tested on a Pip-Boy 3000 Mk V with firmware 1.35.
 
 ### Controls
