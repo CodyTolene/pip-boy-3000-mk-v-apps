@@ -1063,6 +1063,10 @@ function CustomRadio(): CustomRadioApp {
     drawFooterBar();
     drawNowPlayingTitle();
     drawAllBoundaries();
+
+    // Loaded: stop the restart APP.ts set in case this ran out of memory
+    if (Pip.loadTimeout) clearTimeout(Pip.loadTimeout);
+    delete Pip.loadTimeout;
   };
 
   return self;
