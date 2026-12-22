@@ -377,5 +377,10 @@ delete global.memoryCheck;
 
 process.memory(true); // GC
 
+// The menu, sleep and power-off code is gone by now. If the app then runs out
+// of memory while it loads, nothing is left that the power button can use, so
+// restart instead. The app stops this once it is up.
+Pip.loadTimeout = setTimeout(() => E.reboot(), 4000);
+
 log('[CUSTOM RADIO] Loading app...');
 eval(fs.readFile('USER/CUSTOM_RADIO/customradio.min.js'));

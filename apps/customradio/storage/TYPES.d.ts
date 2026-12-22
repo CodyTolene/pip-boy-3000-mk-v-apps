@@ -34,8 +34,15 @@ interface CustomRadioBootPip {
   idleTimer?: number;
   /** FW.JS `Pip.typeText` timer handle. */
   typeTimer?: number;
+  /** Restarts the Pip-Boy unless the app has loaded and stopped it. */
+  loadTimeout?: number;
   [key: string]:
     PipValue | (() => void) | ((event?: string) => void) | undefined;
+}
+
+/** The same timer as the app sees it, to stop it once it is up. */
+interface PipController {
+  loadTimeout?: number;
 }
 
 /** The FW.JS radio state object; only its tuning timer is touched. */
