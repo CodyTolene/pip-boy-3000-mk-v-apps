@@ -71,10 +71,11 @@ interface ZionTrailScreen {
   tw?: ZionTrailTypewriter;
 }
 
+/** The value of any one field of a screen. */
+type ZionTrailField = ZionTrailScreen[keyof ZionTrailScreen];
+
 /** A screen read and written by field name, to copy its fields in a loop. */
-interface ZionTrailBag extends ZionTrailScreen {
-  [field: string]: ZionTrailScreen[keyof ZionTrailScreen];
-}
+type ZionTrailBag = ZionTrailScreen & Record<string, ZionTrailField>;
 
 /** A file opened for streaming, where `read` gives a string of bytes. */
 interface ZionTrailFile extends EspruinoFile {
