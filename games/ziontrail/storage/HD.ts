@@ -2,10 +2,14 @@
  * The talking-head loader. The colour code evals this file after HYB.ts and
  * calls the function it returns with the same four arguments; it returns "on",
  * or "off: the reason".
+ * The file is the one assignment `s = function …;`. `s` is the argument of the
+ * Function the code evals the file in, so nothing is left behind. A bare
+ * function would be dropped by the minifier, and the eval would return nothing.
  */
+declare let s: ZionTrailLoader;
 declare function peek32(address: number): number;
 
-(function (
+s = function (
   go: ZionTrailNative,
   D: string,
   B: ZionTrailLogger | 0,
@@ -106,4 +110,4 @@ declare function peek32(address: number): number;
         : 0;
   };
   return 'on';
-});
+};

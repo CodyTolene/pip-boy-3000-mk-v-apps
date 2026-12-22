@@ -71,6 +71,21 @@ interface ZionTrailScreen {
   tw?: ZionTrailTypewriter;
 }
 
+/** What HYB.ts and HD.ts return: the loader that takes the game's parts. */
+type ZionTrailLoader = (
+  go: ZionTrailNative,
+  D: string,
+  B: ZionTrailLogger | 0,
+  G: Graphics,
+) => string;
+
+/** What SAY.ts returns: shows one of the launcher's messages. */
+type ZionTrailMessage = (
+  n: number,
+  o: number | string | undefined,
+  e: number,
+) => void;
+
 /** The value of any one field of a screen. */
 type ZionTrailField = ZionTrailScreen[keyof ZionTrailScreen];
 

@@ -61,8 +61,15 @@ declare let /* OS settings: kept, and created if missing. */
     if (Pip.addWatches) Pip.addWatches();
   };
 
-  /** Shows one of the launcher's messages (SAY.ts): 0 loading, 1 low, 2 error. */
-  const showMsg = (k: number, f?: number | string): void => {
+  /**
+   * Shows one of the launcher's messages (SAY.ts): 0 loading, 1 low, 2 error.
+   * `s` is never passed: SAY.ts assigns its function to it, so that stays local.
+   */
+  const showMsg = (
+    k: number,
+    f?: number | string,
+    s?: ZionTrailMessage,
+  ): void => {
     try {
       eval(fs.readFileSync(D + 'say.js'))(k, f, MIN);
     } catch (e) {}

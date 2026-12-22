@@ -2,8 +2,12 @@
  * The launcher's messages: 0 "Loading Zion Trail", 1 "Not enough memory"
  * (`o` free blocks, `e` needed), anything else "Could not start" (`o` is the
  * error). The launcher evals this file and calls the function it returns.
+ * The file is the one assignment `s = function …;`. `s` is the argument of the
+ * Function the code evals the file in, so nothing is left behind. A bare
+ * function would be dropped by the minifier, and the eval would return nothing.
  */
-(function (n: number, o: number | string | undefined, e: number): void {
+declare let s: ZionTrailMessage;
+s = function (n: number, o: number | string | undefined, e: number): void {
   (g.reset().clear(),
     g.setColor(3).setFontAlign(0, 0),
     g.setFontMonofonto23 && g.setFontMonofonto23(),
@@ -33,4 +37,4 @@
       190,
     ),
     g.flip());
-});
+};

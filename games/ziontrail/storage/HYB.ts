@@ -3,12 +3,16 @@
  * calls the function it returns with the colour interface `go`, the game folder
  * `D`, a logger (0 when off) and the game's screen `G`. It returns "on", or
  * "off: the reason".
+ * The file is the one assignment `s = function …;`. `s` is the argument of the
+ * Function the code evals the file in, so nothing is left behind. A bare
+ * function would be dropped by the minifier, and the eval would return nothing.
  */
+declare let s: ZionTrailLoader;
 declare function peek32(address: number): number;
 declare function poke16(address: number, value: number): void;
 declare function poke32(address: number, value: number | number[]): void;
 
-(function (
+s = function (
   go: ZionTrailNative,
   D: string,
   B: ZionTrailLogger | 0,
@@ -289,4 +293,4 @@ declare function poke32(address: number, value: number | number[]): void;
     go.X();
   };
   return 'on';
-});
+};
