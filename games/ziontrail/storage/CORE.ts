@@ -278,16 +278,14 @@ function twl(t: ZionTrailTextLine[], r: string, e?: number): void {
 function L(t: string, r: number, e: number, n: number, a?: number): void {
   'ram';
   twl(
-    wl(t, e).map(
-      (t, a): ZionTrailTextLine => [
-        t,
-        48,
-        r + a * (16 == e ? 19 : 22),
-        e,
-        n,
-        -1,
-      ],
-    ),
+    wl(t, e).map((t, a): ZionTrailTextLine => [
+      t,
+      48,
+      r + a * (16 == e ? 19 : 22),
+      e,
+      n,
+      -1,
+    ]),
     t,
     a,
   );
