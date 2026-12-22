@@ -112,7 +112,7 @@ const NM: Record<number, string> = {
   ST = (t: number): ZionTrailStop | undefined => {
     'ram';
     let r = 0;
-    for (; t-- > 0 && r < STS.length; ) r = STS.indexOf('\n', r) + 1;
+    for (; t-- > 0 && r < STS.length;) r = STS.indexOf('\n', r) + 1;
     if (r >= STS.length) return;
     const e: Array<string | number> = STS.substring(
       r,
@@ -175,7 +175,7 @@ function dt(t: ZionTrailDate): number[] {
   'ram';
   let r = (S0[t.s] + t.d) % 365,
     e = 0;
-  for (; r >= MEL[e]; ) r -= MEL[e++];
+  for (; r >= MEL[e];) r -= MEL[e++];
   return [e, r + 1];
 }
 const dts = (t: ZionTrailDate): string => {
@@ -331,8 +331,8 @@ function ix(
       s >= 0 && (s + r.length + 14 > o!.length || c + s >= e) && (s = -1));
   return ((ix.q = c - 224), s < 0 ? 0 : o!.substr(s + r.length + 2, 12));
 }
+// ix.q is where the search stopped, so it can continue from there.
 declare namespace ix {
-  /** Where the search stopped, so it can continue from there. */
   let q: number;
 }
 function op(t: string): ZionTrailFile {
@@ -597,8 +597,7 @@ function menu(
 ): void {
   'ram';
   if (((cur = { t: t, it: r, f: e, c: 0, d: dMenu, a: mA, b: mB }), n))
-    // @ts-expect-error copies the extra screen fields by name, as the scenes do
-    for (const t in n) cur[t] = n[t];
+    for (const t in n) (cur as ZionTrailBag)[t] = (n as ZionTrailBag)[t];
   draw();
 }
 function page(
@@ -622,7 +621,7 @@ function page(
       t || sk() || e();
     },
     b() {
-      /* no top wheel on this screen */
+      // no top wheel on this screen
     },
   }),
     draw());
@@ -643,7 +642,7 @@ function logo(): void {
         t || ld('start', 'mainMenu');
       },
       b() {
-        /* no top wheel on this screen */
+        // no top wheel on this screen
       },
     }),
     draw());

@@ -278,12 +278,7 @@ function unhook(): void {
   try {
     global.ZN &&
       global.ZN.F &&
-      (global.ZN.f(
-        11,
-        // @ts-expect-error the flat-address flag is read as true or false
-        E.getAddressOf(global.ZN.P, 1),
-        0,
-      ),
+      (global.ZN.f(11, E.getAddressOf(global.ZN.P, 1 as never), 0),
       global.ZN.F.close());
   } catch (t) {}
   (delete global.ZN, (G = void 0 as never), g.clear());
@@ -330,7 +325,7 @@ function rp(): string {
   return s;
 }
 function lm(): void {
-  for (MD.p = 1; MD.p && MD.p < 9; ) eval(rp());
+  for (MD.p = 1; MD.p && MD.p < 9;) eval(rp());
 }
 function bad(t: string, r: string): void {
   ((cur = {
@@ -343,7 +338,7 @@ function bad(t: string, r: string): void {
       t || exitApp();
     },
     b() {
-      /* no top wheel on this screen */
+      // no top wheel on this screen
     },
   }),
     draw());
@@ -362,13 +357,13 @@ function aw(t: () => void, r: number): void {
 }
 const WT: ZionTrailScreen = {
   d() {
-    /* nothing to draw while a scene loads */
+    // nothing to draw while a scene loads
   },
   a() {
-    /* the wheels do nothing while a scene loads */
+    // the wheels do nothing while a scene loads
   },
   b() {
-    /* the wheels do nothing while a scene loads */
+    // the wheels do nothing while a scene loads
   },
 };
 function ld(t: string, r: string, e?: ZionTrailArg[] | IArguments): void {
