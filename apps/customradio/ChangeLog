@@ -1,3 +1,8 @@
+3.3.4
+- Fix the Pip-Boy locking up when Custom Radio runs out of memory while loading, for example with another app still
+  running in the background. It now restarts after 4 seconds instead.
+  Thanks to @BoS-Grim!
+
 3.3.3
 https://github.com/CodyTolene/pip-boy-apps/pull/63
 - Optimizations for large music libraries (100+ songs).

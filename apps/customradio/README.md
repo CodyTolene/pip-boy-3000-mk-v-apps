@@ -11,6 +11,10 @@
 - [Pip-Boy](https://www.Pip-Boy.com)
 - [Pip-Boy Apps](https://github.com/CodyTolene/pip-boy-apps)
 
+**Contributor(s):**
+
+- [BoS-Grim](https://github.com/BoS-Grim)
+
 ### Description
 
 Custom Radio lets you browse and play your own `.wav` music files directly from
@@ -44,6 +48,9 @@ Uploader feature here: https://pip-boy.com/3000-mk-v-maintenance.
   smooth.
 - Keep scrolling to get to the next/previous pages, the list paginates by 10
   songs at a time.
+- Custom Radio needs most of the memory. If another app is still running in the
+  background, there may not be enough left and the Pip-Boy restarts instead of
+  opening it. Turn that app off first.
 
 ### License(s)
 
