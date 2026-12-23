@@ -4,165 +4,196 @@
 
 **Author:** LlamaYeYe
 
+**Version:** 1.0.1
+
 **Website(s):**
 
 - [GitHub](https://github.com/LlamaYeYe)
 - [Pip-Boy](https://www.Pip-Boy.com)
 - [Pip-Boy 3000 Mk V Apps](https://github.com/CodyTolene/pip-boy-3000-mk-v-apps)
-- [Caravan for the Pip-Boy 3000](https://github.com/LlamaYeYe/CARAVAN)
+- [Caravan for the Pip-Boy 3000a](https://github.com/LlamaYeYe/Caravan-3000a)
+- [Caravan for the Pip-Boy 3000 Mk V](https://github.com/LlamaYeYe/Caravan-Mk.-V)
 
 ### Description
 
-A playable recreation of **Caravan from Fallout: New Vegas** for **The Wand
-Company Pip-Boy 3000 Mk V**, designed around the device's limited Espruino
-memory.
+Play **Caravan**, the card game from _Fallout: New Vegas_, on the **Pip-Boy 3000
+Mk V**. Build three caravans worth 21 to 26, beat one of fourteen Mojave
+opponents and take their bottle caps. Unofficial fan project.
 
-This is the Mk V version of the Caravan holotape for the Pip-Boy 3000 (Fallout 3
-/ Fallout: New Vegas). The rules, opponents, bottle caps, tutorial and audio are
-the same. The screens are laid out for the Mk V's 400x300 display, and both
-wheels scroll.
+Version 1.0.1 was rebuilt from scratch: a crisp two-colour **orange and green**
+screen laid out for the Mk V's rounded screen, new card art, and a small memory
+footprint so it runs match after match without running out of room. It plays and
+looks like the Pip-Boy 3000a version, which has its own repository, linked
+above.
+
+The Mk V has no Fallout 3 / Fallout: New Vegas modes of its own, so the main
+menu has a row, **Fallout Color Modes**, that switches the game between them. In
+**Fallout: New Vegas mode** all text and all cards are orange and everything
+else (frames, panels, bars, lines and the selection) is green. In **Fallout 3
+mode** it is the other way round: text and cards are green and everything else
+is orange. The choice is kept between sessions.
 
 ### Controls
 
-| Input                  | Action                                                |
-| ---------------------- | ----------------------------------------------------- |
-| Left wheel (rotate)    | Scroll menus, cards and targets.                      |
-| Right wheel (rotate)   | Scroll menus, cards and targets, like the left wheel. |
-| Left wheel (press)     | Open or confirm an action.                            |
-| Left wheel (hold 2 s)  | Quit to INV > APPS.                                   |
-| Top-right torch button | Cycles screen brightness.                             |
-| Power button           | Puts the Pip-Boy to sleep as usual.                   |
+| Input                  | Action                                                 |
+| ---------------------- | ------------------------------------------------------ |
+| Left wheel (turn)      | Scrolls menus, cards, caravans and targets.            |
+| Left wheel (press)     | Opens or confirms an action.                           |
+| Top wheel (turn)       | Scrolls as well, the same as the left wheel.           |
+| Left wheel (hold 2 s)  | Leaves Caravan and goes back to INV > APPS.            |
+| Top-right torch button | Cycles the screen brightness.                          |
+| Power button           | Closes Caravan and puts the Pip-Boy to sleep as usual. |
 
-In Volume Adjustment, either wheel changes the level while you are adjusting it.
-The in-game **Rules / Controls** screen shows the same summary.
+The ante is changed with the **Raise** row of the Bet screen: each press adds
+10, and it starts again at 10 at the limit.
+
+In a match, scroll LEFT past your first card to move onto your caravans
+(tracks). Press on a card for **Play Card / Discard Card / Cancel**, press on a
+caravan for **Disband Caravan / Cancel**. Face cards ask for a board (yours or
+the opponent's) and then for a target card. The in-game **Rules / Controls**
+screen and the **Tutorial** show the same summary.
 
 ### Features
 
-- Player-vs-CPU Caravan gameplay
-- Randomized 54-card decks
-- Number cards, Aces, Jacks, Queens, Kings, and Jokers
-- Three caravans per player
-- Ascending and descending caravan rules
-- Same-suit override behavior
-- 21–26 selling range
-- Proper tie handling
-- Two-of-three caravan win detection
-- Disband Caravan support
-- Opening discard/redraw support
-- 14 randomized Fallout: New Vegas Caravan opponents
-- Built-in Tutorial
-- Caravan Rules / Controls screen
-- Rematch support
-- Challenge New Opponent
-- Player and opponent bottle-cap bankrolls
-- Betting limited by available bottle caps
-- Bottle-cap reset flow when funds run out
-- Animated win/loss Results screen
-- Dedicated Game Over Win audio
-- Configurable sound effects and background music
-- Individual audio preview controls
-- Persistent volume settings
-- Low-memory menu and gameplay architecture designed for repeated matches
+- Player-vs-CPU Caravan with randomized 54-card decks
+- Number cards, Aces, Jacks, Queens, Kings and Jokers
+- Three caravans per player, ascending and descending, with same-suit overrides
+- 21-26 selling range, proper tie handling, two-of-three win detection
+- Disband Caravan, and the opening discard / redraw
+- 14 Fallout: New Vegas Caravan opponents, picked at random
+- Rematch, or Challenge New Opponent
+- Built-in Tutorial and a Rules / Controls screen
+- Bottle caps: you and your opponent each start with 500, the ante can never be
+  more than either side owns, and when a side runs out Caravan offers a reset
+  that puts both sides back to 500
+- Animated win / loss Results screen
+- Sound effects, background music and a Game Over Win sound, with separate
+  volumes and a preview for every sound, kept between sessions
+- **Fallout Color Modes** switch in the main menu
 
 ### Opponents
 
-Caravan randomly selects from 14 Fallout: New Vegas Caravan players:
+Cliff Briscoe, Dale Barton, Ambassador Dennis Crocker, Isaac, Private Jake
+Erwin, Johnson Nash, Jules, Keith, Lacey, Little Buster, Quartermaster Mayes,
+No-bark Noonan, Ringo and Jed Masterson.
 
-- Cliff Briscoe
-- Dale Barton
-- Ambassador Dennis Crocker
-- Isaac
-- Private Jake Erwin
-- Johnson Nash
-- Jules
-- Keith
-- Lacey
-- Little Buster
-- Quartermaster Mayes
-- No-bark Noonan
-- Ringo
-- Jed Masterson
-
-**Rematch** keeps the current opponent.
-
-**Challenge New Opponent** selects a different opponent without requiring the
-entire game to be reloaded.
+**Rematch** keeps the current opponent. **Challenge New Opponent** picks a
+different one.
 
 ### Instructions
-
-Caravan includes the major card mechanics from Fallout: New Vegas:
 
 - **Jack** removes a targeted numbered card and its attached face cards.
 - **Queen** reverses caravan direction and changes its effective suit.
 - **King** doubles the value of the targeted numbered card.
 - **Joker** removes matching ranks or suits depending on the targeted card.
 
-A caravan must total **21–26** and beat the opposing caravan to count as
-**SOLD**. Equal totals remain tied.
+A caravan must total **21-26** and beat the opposing caravan to count as
+**SOLD**. Equal totals remain tied. The game ends when one side controls two of
+the three caravans, when both players run out of cards, or when the turn limit
+is reached. The **Tutorial** in the main menu walks through all of it.
 
-The game determines the winner once one side controls at least two of the three
-caravan lanes with no unresolved ties preventing the result.
+### Colour Screen
 
-The built-in **Tutorial** covers the major controls and gameplay rules: card
-placement, caravan direction, same-suit overrides, selling caravans, Jacks,
-Queens, Kings, Jokers, disbanding caravans, winning and losing, and bottle-cap
-behavior. It uses a compact standalone renderer and can be left open without
-running any background animation.
+The Pip-Boy's own screen shows one colour (the theme colour). Caravan shows
+orange and green by sending its picture to the LCD with a very small piece of
+compiled C code, `CNAT.BIN` (564 bytes, built from `storage/CNAT.c`). The first
+start copies it into the Pip-Boy's flash Storage (about 570 bytes); if that does
+not work, Caravan runs it from memory instead.
 
-### Bottle Caps
+The game picture is 400x300 and sits in the Mk V's screen window. All text and
+frames stay inside the visible part of the screen, away from the edges and from
+the rounded corners, because the bezel hides the outer pixels. The screen has
+four shades: the dark background, a dim shade that is only the soft edge of the
+letters and the track of the score bars, the text and card colour, and the frame
+colour. The selected row of a menu, the choice in a pop-up, a button and the
+selected card in your hand are a solid fill with black text.
 
-The player and opponent both maintain their own bottle-cap totals, starting at
-500 each.
+If the colour screen cannot start, the game plays exactly the same on the
+Pip-Boy's own screen, and the main menu says why in a short line ("Color is off:
+...").
 
-Winning and losing updates each bankroll based on the current wager, and bets
-cannot exceed the available funds of either side.
+| Message                               | Meaning                                                                                                                                                   |
+| ------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `no CNAT.BIN`                         | The file `USER/CARAVAN/CNAT.BIN` is missing.                                                                                                              |
+| `CNAT.TRY found (delete it)`          | The first colour start did not finish (for example the Pip-Boy was switched off during it). Delete `USER/CARAVAN/CNAT.TRY` from the SD card to try again. |
+| `the screen is not 400x300 at 2 bits` | The game picture is not the expected size.                                                                                                                |
 
-If the player runs out of caps, Caravan provides a reset flow that restores both
-bankrolls so another game can be started. If the opponent runs out of caps,
-Caravan prevents another match from starting until the bankrolls are reset.
-
-### Results
-
-The Results screen includes animated bottle-cap artwork for wins and losses.
-Depending on the current bankroll and match state, it provides:
-
-- **Rematch**
-- **Challenge New Opponent**
-- **Back**
-- Bottle-cap reset / out-of-caps flows
-
-The result artwork uses its own compact graphics bank,
-`CARAVAN_RESULT_CAPS.bin`, so the result animation can run without loading the
-larger gameplay graphics bank during an already memory-heavy transition.
+To change the colours, put a text file named `CUI.TXT` into `USER/CARAVAN/` with
+four lines of six hex digits: the background, the dim colour of the text, the
+colour of the text and cards, and the colour of the frames and the selection
+(for example `FF9410` for orange). It replaces the colours of both modes.
 
 ### Low-Memory Runtime
 
-Caravan is split into several modules for the Pip-Boy's constrained Espruino
-environment. `app.js` is a small launcher that owns the screen buffer, the wheel
-and torch input, the bottle-cap bankroll and the sound volume, and loads one
-piece of the game at a time from `USER/CARAVAN/`.
+The Pip-Boy has very little memory, so Caravan keeps only what is on screen in
+memory (the game picture itself lives outside the JavaScript memory):
 
-The game uses cleanup, garbage collection, and memory defragmentation around the
-heavier menu, gameplay, audio, and Results transitions. The Caravan Engine stays
-loaded between matches instead of being rebuilt. When extra memory is needed for
-the heavier menus such as **Volume Adjustment** or **Tutorial**, Caravan
-releases the gameplay renderer and game audio, then loads them again when
-gameplay resumes.
+- `caravan.js` is a small launcher. It owns the screen buffer, the wheels and
+  the torch button, the 2 second hold that leaves the game and the idle setting,
+  and runs `CORE.JS`.
+- `CORE.JS` (screen, colours, wheel handlers, settings and the scene loader)
+  stays loaded.
+- The menu, match, results, tutorial, volume and music-volume screens are
+  separate files that are read from the card when they open and thrown away when
+  they close. A large screen is cut into pieces (`GAME.JS`, `GAME.J1`, `GAME.J2`
+  ... are one screen; keep them together) that are read one after the other, so
+  the whole text is never in memory twice.
+- The card pictures are tiny built-in bitmaps, so no picture bank has to be
+  loaded during a match.
 
-This allows repeated **Game → Results → Main Menu → Volume / Tutorial → Game**
-cycles. Caravan does not write diagnostic log files during normal use.
+Each screen is loaded one at a time and the old one is removed first, so memory
+does not grow when you move between menu, match and results. Caravan needs about
+3,300 free memory blocks at the start to run a match. If the Pip-Boy has fewer
+than 3,100 free when Caravan starts, it shows how much is free: press the **left
+wheel** to try anyway, or hold the **left wheel** to leave. When a match would
+not fit into the memory that is left, Caravan does not start it: the screen says
+how many blocks are free and how many are needed, and **Back** returns to the
+main menu. Restarting the Pip-Boy and opening Caravan first frees the most
+memory.
+
+Files erased from the Pip-Boy's flash Storage keep taking room until the Storage
+is compacted. Caravan compacts it when you leave the game (a short "Cleaning up
+memory..." line) if anything erased is waiting. Nothing is compacted when the
+game starts.
+
+### Files
+
+Caravan writes no log files. The only files it creates on the SD card are:
+
+- `VOLUME_SOUND.CFG`: your sound settings;
+- `COLOR.CFG`: your Fallout Color Modes choice (`1` Fallout: New Vegas, `0`
+  Fallout 3);
+- `CNAT.TRY`: a tiny marker that exists for a moment while the colour screen
+  starts, and is removed right after;
+- `CARAVAN_SFX_PLAY.WAV`: a short sound used by the preview in the Volume
+  Adjustment screen.
+
+When you leave Caravan the Pip-Boy's volume is set back to its normal level and
+the idle setting is put back. When the music volume is changed, Caravan
+re-writes the music file's volume once before the next match (about 5 seconds,
+with a "RE-ADJUSTING VOLUME" screen).
 
 ### Audio
-
-Caravan includes the Playing Card sound, Discard sound, Bottle Cap result audio,
-Game Over Win sound and background music, each with a preview. Sound effects and
-music have separate volume settings, and the settings are saved.
 
 - **Background music:** _Lazy Day - Tired_ by Geoff Harvey from Pixabay
 - **Playing Card and Discard sounds:** Alex from Pixabay
 - **Bottle Cap result audio:** The Wand Company Pip-Boy 3000
 - **Game Over Win audio:** Sound distributed from Wand Company MK V (TV Series)
   PIP-BOY
+
+### Tested
+
+- Tested on one Pip-Boy 3000 Mk V, firmware 1.35. It has not been tried on other
+  Pip-Boys.
+- The `.min.js` files that this repository builds from the `.ts` sources have
+  **not** been run on a device yet. The same game code, minified with a separate
+  script, has.
+
+### Credits
+
+- The way the native screen routine is loaded and writes to the screen follows
+  **PipStream** by Aidan Lee-Calamera (@AidansLab):
+  https://github.com/AidansLab/PipStreamApp
 
 ### Thank You
 
