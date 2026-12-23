@@ -48,7 +48,7 @@ function sfx(): number {
     f = E.openFile(D + 'CARAVAN_SFX.BIN', 'r');
     g = E.openFile(D + 'CARAVAN_SFX_PLAY.WAV', 'w');
     f.seek(o);
-    for (r = n; r > 0; ) {
+    for (r = n; r > 0;) {
       c = f.read(r > 1024 ? 1024 : r);
       if (!c || !c.length) throw 'read';
       g.write(c);

@@ -15,7 +15,7 @@ declare let K1: ((d: number) => void) | 0;
 declare let K2: ((d: number) => void) | 0;
 declare let NAT: number;
 declare let RF: (() => void) | 0;
-declare const G: Graphics;
+declare const G: Graphics & CaravanFontMethods;
 declare const GA: number;
 declare function quit(): void;
 // shared state
@@ -88,8 +88,7 @@ function tx(
 ): void {
   s = '' + s;
   if (!s) return;
-  (G as Graphics & CaravanFontMethods)
-    ['setFontMonofonto' + f]()
+  G['setFontMonofonto' + f]()
     .setColor(c)
     .setBgColor(b || 0)
     .setFontAlign(a, 0)
