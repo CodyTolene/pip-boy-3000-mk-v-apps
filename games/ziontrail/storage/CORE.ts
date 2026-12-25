@@ -14,7 +14,7 @@ declare const global: {
 };
 declare let ZT_TCPS: number | undefined;
 declare function ld(name: string, fn: string, args?: ZionTrailArg[]): void;
-declare function oops(t: unknown): void;
+declare function oops(t: ZionTrailArg): void;
 declare function musicPlay(t: number, r?: number): number | void;
 
 const tl = (): Array<() => void> => {
