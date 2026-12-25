@@ -1,0 +1,99 @@
+{
+  "id": "ziontrail",
+  "name": "Zion Trail",
+  "author": "@LlamaYeYe",
+  "version": "1.0.0",
+  "description": "An Oregon Trail-style survival game set in the Fallout world. Lead your party 2,000 miles from the Capital Wasteland to Zion Canyon, with full-colour pictures.",
+  "icon": "storage/ZIONTRAIL.png",
+  "previews": [],
+  "tags": "game",
+  "type": "app",
+  "readme": "README.md",
+  "storage": [
+    {
+      "name": "USER/ziontrail.js",
+      "url": "storage/APP.ts"
+    },
+    {
+      "name": "USER/ZION_TRAIL/core.js",
+      "url": "storage/CORE.ts"
+    },
+    {
+      "name": "USER/ZION_TRAIL/core2.js",
+      "url": "storage/CORE2.ts"
+    },
+    {
+      "name": "USER/ZION_TRAIL/core3.js",
+      "url": "storage/CORE3.ts"
+    },
+    {
+      "name": "USER/ZION_TRAIL/say.js",
+      "url": "storage/SAY.ts"
+    },
+    {
+      "name": "USER/ZION_TRAIL/HYB.JS",
+      "url": "storage/HYB.ts"
+    },
+    {
+      "name": "USER/ZION_TRAIL/HD.JS",
+      "url": "storage/HD.ts"
+    },
+    {
+      "name": "USER/ZION_TRAIL/ART.PAK",
+      "url": "storage/ART.pak"
+    },
+    {
+      "name": "USER/ZION_TRAIL/ZTC.PAK",
+      "url": "storage/ZTC.pak"
+    },
+    {
+      "name": "USER/ZION_TRAIL/ZNAT.BIN",
+      "url": "storage/ZNAT.bin"
+    },
+    {
+      "name": "USER/ZION_TRAIL/HELP.TXT",
+      "url": "storage/HELP.txt"
+    },
+    {
+      "name": "USER/ZION_TRAIL/BOTTLE_CAPS-AI-SFX.wav",
+      "url": "storage/BOTTLE_CAPS-AI-SFX.wav"
+    },
+    {
+      "name": "USER/ZION_TRAIL/GAME_OVER.wav",
+      "url": "storage/GAME_OVER.wav"
+    },
+    {
+      "name": "USER/ZION_TRAIL/HOT_PURSUIT.wav",
+      "url": "storage/HOT_PURSUIT.wav"
+    },
+    {
+      "name": "USER/ZION_TRAIL/LAZY_MORNING_COFFEE.wav",
+      "url": "storage/LAZY_MORNING_COFFEE.wav"
+    },
+    {
+      "name": "USER/ZION_TRAIL/MYSTERIOUS_STRANGER.wav",
+      "url": "storage/MYSTERIOUS_STRANGER.wav"
+    },
+    {
+      "name": "USER/ZION_TRAIL/PRAIRIE_DOGS.wav",
+      "url": "storage/PRAIRIE_DOGS.wav"
+    },
+    {
+      "name": "USER/ZION_TRAIL/RADAWAY-AI-SFX.wav",
+      "url": "storage/RADAWAY-AI-SFX.wav"
+    },
+    {
+      "name": "USER/ZION_TRAIL/REPAIRWEAPON-AI-SFX.wav",
+      "url": "storage/REPAIRWEAPON-AI-SFX.wav"
+    },
+    {
+      "name": "USER/ZION_TRAIL/STIMPAK-AI-SFX.wav",
+      "url": "storage/STIMPAK-AI-SFX.wav"
+    },
+    {
+      "name": "USER/ZION_TRAIL/WIN.wav",
+      "url": "storage/WIN.wav"
+    }
+  ],
+  "storageOptional": []
+}
