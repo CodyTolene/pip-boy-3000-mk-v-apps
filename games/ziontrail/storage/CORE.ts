@@ -14,6 +14,7 @@ declare const global: {
 };
 declare let ZT_TCPS: number | undefined;
 declare function ld(name: string, fn: string, args?: ZionTrailArg[]): void;
+declare function oops(t: unknown): void;
 declare function musicPlay(t: number, r?: number): number | void;
 
 const tl = (): Array<() => void> => {
@@ -499,7 +500,13 @@ const bk = (): number | undefined => art(BN, 28, 8),
   };
 function draw(): void {
   'ram';
-  G && cur && (cur.t0 || ((cur.t0 = 1), (sc0 = getTime())), cur.d(), G.flip());
+  try {
+    G &&
+      cur &&
+      (cur.t0 || ((cur.t0 = 1), (sc0 = getTime())), cur.d(), G.flip());
+  } catch (t) {
+    oops(t);
+  }
 }
 const items = (): string[] =>
     'function' == typeof cur.it ? cur.it() : cur.it!,
