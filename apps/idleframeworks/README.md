@@ -23,6 +23,9 @@ lightweight as possible when the screensaver is not active.
 This is the Mk V version of the PIP-CO Idle Frameworks holotape for the Pip-Boy
 3000 (Fallout 3 / Fallout: New Vegas). It opens from **INV > APPS**.
 
+**MAKE SURE TO SET "DISPLAY TIMEOUT" TO "NEVER"** -> through **DATA** ->
+**MAINTENANCE**.
+
 ### Controls
 
 | Input                                                    | Action                                                 |
