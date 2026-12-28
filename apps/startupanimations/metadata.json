@@ -2,8 +2,8 @@
   "id": "startupanimations",
   "name": "PIP-CO Startup Systems",
   "author": "@LlamaYeYe",
-  "version": "1.0.0",
-  "description": "Pick a custom Pip-Boy startup animation from Special, Faction, NPC, and Custom Bootup categories, with a low-RAM runtime that swaps the stock boot video for your choice and puts the stock boot back when you pick Default Bootup.",
+  "version": "1.1.0",
+  "description": "Pick a custom Pip-Boy startup animation from Special, Faction, NPC, Fallout OS, and Custom Bootup categories, with a low-RAM runtime that swaps the stock boot video for your choice and puts the stock boot back when you pick Default Bootup.",
   "icon": "storage/STARTUPANIMATIONS.png",
   "previews": [],
   "tags": "system,video",
@@ -25,88 +25,226 @@
   ],
   "storageOptional": [
     {
+      "label": "Abraxodyne",
+      "name": "USER/STARTUP_ANIMATIONS/ABRAXODYNE.avi",
+      "sizeKB": 1266,
+      "url": "optional/ABRAXODYNE.avi"
+    },
+    {
+      "label": "Brotherhood of Steel",
+      "name": "USER/STARTUP_ANIMATIONS/BROTHERHOOD_OF_STEEL.avi",
+      "sizeKB": 1323,
+      "url": "optional/BROTHERHOOD_OF_STEEL.avi"
+    },
+    {
+      "label": "Caesar's Legion",
+      "name": "USER/STARTUP_ANIMATIONS/CAESARS_LEGION.avi",
+      "sizeKB": 868,
+      "url": "optional/CAESARS_LEGION.avi"
+    },
+    {
+      "label": "Chryslus Motors",
+      "name": "USER/STARTUP_ANIMATIONS/CHRYSLUS_MOTORS.avi",
+      "sizeKB": 1268,
+      "url": "optional/CHRYSLUS_MOTORS.avi"
+    },
+    {
       "label": "Classic Mr. House",
       "name": "USER/STARTUP_ANIMATIONS/CLASSIC_MRHOUSE.avi",
-      "sizeKB": 85,
+      "sizeKB": 1503,
       "url": "optional/CLASSIC_MRHOUSE.avi"
     },
     {
       "label": "Classic Mr. House Animated",
       "name": "USER/STARTUP_ANIMATIONS/CLASSIC_MRHOUSE_ANIMATED.avi",
-      "sizeKB": 324,
+      "sizeKB": 1988,
       "url": "optional/CLASSIC_MRHOUSE_ANIMATED.avi"
     },
     {
       "label": "Classic Mr. House Fully Animated",
       "name": "USER/STARTUP_ANIMATIONS/CLASSIC_MRHOUSE_FULLY_ANIMATED.avi",
-      "sizeKB": 567,
+      "sizeKB": 2366,
       "url": "optional/CLASSIC_MRHOUSE_FULLY_ANIMATED.avi"
     },
     {
-      "label": "Deathclaw Vault Experiment",
-      "name": "USER/STARTUP_ANIMATIONS/DEATHCLAW.avi",
-      "sizeKB": 184,
-      "url": "optional/DEATHCLAW.avi"
+      "label": "Deathclaw Girl",
+      "name": "USER/STARTUP_ANIMATIONS/DEATHCLAW_GIRL.avi",
+      "sizeKB": 1957,
+      "url": "optional/DEATHCLAW_GIRL.avi"
     },
     {
       "label": "Dogmeat",
       "name": "USER/STARTUP_ANIMATIONS/DOGMEAT.avi",
-      "sizeKB": 1275,
+      "sizeKB": 3105,
       "url": "optional/DOGMEAT.avi"
     },
     {
-      "label": "Enclave PIP-BOY",
-      "name": "USER/STARTUP_ANIMATIONS/ENCLAVE_PIPBOY.avi",
-      "sizeKB": 3830,
-      "url": "optional/ENCLAVE_PIPBOY.avi"
+      "label": "Enclave Phase 2",
+      "name": "USER/STARTUP_ANIMATIONS/ENCLAVE_PHASE_2.avi",
+      "sizeKB": 3991,
+      "url": "optional/ENCLAVE_PHASE_2.avi"
+    },
+    {
+      "label": "General Atomics International",
+      "name": "USER/STARTUP_ANIMATIONS/GENERAL_ATOMICS_INTERNATIONAL.avi",
+      "sizeKB": 1323,
+      "url": "optional/GENERAL_ATOMICS_INTERNATIONAL.avi"
+    },
+    {
+      "label": "Great Khans",
+      "name": "USER/STARTUP_ANIMATIONS/GREAT_KHANS.avi",
+      "sizeKB": 1741,
+      "url": "optional/GREAT_KHANS.avi"
+    },
+    {
+      "label": "Gunners",
+      "name": "USER/STARTUP_ANIMATIONS/GUNNERS.avi",
+      "sizeKB": 903,
+      "url": "optional/GUNNERS.avi"
+    },
+    {
+      "label": "Hallucigen",
+      "name": "USER/STARTUP_ANIMATIONS/HALLUCIGEN.avi",
+      "sizeKB": 1305,
+      "url": "optional/HALLUCIGEN.avi"
+    },
+    {
+      "label": "Mass Fusion",
+      "name": "USER/STARTUP_ANIMATIONS/MASS_FUSION.avi",
+      "sizeKB": 1299,
+      "url": "optional/MASS_FUSION.avi"
     },
     {
       "label": "Mister Handy",
-      "name": "USER/STARTUP_ANIMATIONS/MISTER.avi",
-      "sizeKB": 383,
-      "url": "optional/MISTER.avi"
+      "name": "USER/STARTUP_ANIMATIONS/MISTER_HANDY.avi",
+      "sizeKB": 4375,
+      "url": "optional/MISTER_HANDY.avi"
+    },
+    {
+      "label": "Mister uhhh Handy?",
+      "name": "USER/STARTUP_ANIMATIONS/MISTER_UHHH_HANDY.avi",
+      "sizeKB": 4655,
+      "url": "optional/MISTER_UHHH_HANDY.avi"
     },
     {
       "label": "Mothman",
       "name": "USER/STARTUP_ANIMATIONS/MOTHMAN.avi",
-      "sizeKB": 414,
+      "sizeKB": 1888,
       "url": "optional/MOTHMAN.avi"
     },
     {
-      "label": "Mr. House",
-      "name": "USER/STARTUP_ANIMATIONS/MRHOUSE.avi",
-      "sizeKB": 773,
-      "url": "optional/MRHOUSE.avi"
+      "label": "Mr. House (TV Show)",
+      "name": "USER/STARTUP_ANIMATIONS/MRHOUSE_TV.avi",
+      "sizeKB": 4808,
+      "url": "optional/MRHOUSE_TV.avi"
     },
     {
-      "label": "The Brotherhood of Steel",
-      "name": "USER/STARTUP_ANIMATIONS/BOS.avi",
-      "sizeKB": 475,
-      "url": "optional/BOS.avi"
+      "label": "NCR",
+      "name": "USER/STARTUP_ANIMATIONS/NCR.avi",
+      "sizeKB": 1202,
+      "url": "optional/NCR.avi"
     },
     {
-      "label": "The Enclave",
-      "name": "USER/STARTUP_ANIMATIONS/ENCLAVE.avi",
-      "sizeKB": 119,
-      "url": "optional/ENCLAVE.avi"
+      "label": "Nuka-Cola",
+      "name": "USER/STARTUP_ANIMATIONS/NUKA_COLA.avi",
+      "sizeKB": 1355,
+      "url": "optional/NUKA_COLA.avi"
+    },
+    {
+      "label": "Poseidon Energy",
+      "name": "USER/STARTUP_ANIMATIONS/POSEIDON_ENERGY.avi",
+      "sizeKB": 1280,
+      "url": "optional/POSEIDON_ENERGY.avi"
+    },
+    {
+      "label": "Pulowski Preservation Services",
+      "name": "USER/STARTUP_ANIMATIONS/PULOWSKI_PRESERVATION_SERVICES.avi",
+      "sizeKB": 1261,
+      "url": "optional/PULOWSKI_PRESERVATION_SERVICES.avi"
+    },
+    {
+      "label": "Red Rocket",
+      "name": "USER/STARTUP_ANIMATIONS/RED_ROCKET.avi",
+      "sizeKB": 1397,
+      "url": "optional/RED_ROCKET.avi"
+    },
+    {
+      "label": "RobCo Industries",
+      "name": "USER/STARTUP_ANIMATIONS/ROBCO_INDUSTRIES.avi",
+      "sizeKB": 1232,
+      "url": "optional/ROBCO_INDUSTRIES.avi"
+    },
+    {
+      "label": "Sexy Vault Girl",
+      "name": "USER/STARTUP_ANIMATIONS/SEXY_VAULT_GIRL.avi",
+      "sizeKB": 1901,
+      "url": "optional/SEXY_VAULT_GIRL.avi"
+    },
+    {
+      "label": "Super-Duper Mart",
+      "name": "USER/STARTUP_ANIMATIONS/SUPER_DUPER_MART.avi",
+      "sizeKB": 1356,
+      "url": "optional/SUPER_DUPER_MART.avi"
+    },
+    {
+      "label": "The Institute",
+      "name": "USER/STARTUP_ANIMATIONS/INSTITUTE.avi",
+      "sizeKB": 1118,
+      "url": "optional/INSTITUTE.avi"
+    },
+    {
+      "label": "The Kings",
+      "name": "USER/STARTUP_ANIMATIONS/KINGS.avi",
+      "sizeKB": 1415,
+      "url": "optional/KINGS.avi"
     },
     {
       "label": "The Minutemen",
       "name": "USER/STARTUP_ANIMATIONS/MINUTEMEN.avi",
-      "sizeKB": 1224,
+      "sizeKB": 824,
       "url": "optional/MINUTEMEN.avi"
+    },
+    {
+      "label": "The Railroad",
+      "name": "USER/STARTUP_ANIMATIONS/RAILROAD.avi",
+      "sizeKB": 990,
+      "url": "optional/RAILROAD.avi"
+    },
+    {
+      "label": "Tunnel Snakes",
+      "name": "USER/STARTUP_ANIMATIONS/TUNNEL_SNAKES.avi",
+      "sizeKB": 1257,
+      "url": "optional/TUNNEL_SNAKES.avi"
     },
     {
       "label": "Vault Girl",
       "name": "USER/STARTUP_ANIMATIONS/VAULTGIRL.avi",
-      "sizeKB": 136,
+      "sizeKB": 1592,
       "url": "optional/VAULTGIRL.avi"
     },
     {
-      "label": "YES MAN",
-      "name": "USER/STARTUP_ANIMATIONS/YESMAN.avi",
-      "sizeKB": 123,
-      "url": "optional/YESMAN.avi"
+      "label": "Vault-Tec",
+      "name": "USER/STARTUP_ANIMATIONS/VAULT_TEC.avi",
+      "sizeKB": 1547,
+      "url": "optional/VAULT_TEC.avi"
+    },
+    {
+      "label": "Vault-Tec Industries",
+      "name": "USER/STARTUP_ANIMATIONS/VAULT_TEC_INDUSTRIES.avi",
+      "sizeKB": 1216,
+      "url": "optional/VAULT_TEC_INDUSTRIES.avi"
+    },
+    {
+      "label": "West Tek",
+      "name": "USER/STARTUP_ANIMATIONS/WEST_TEK.avi",
+      "sizeKB": 1290,
+      "url": "optional/WEST_TEK.avi"
+    },
+    {
+      "label": "Yes Man",
+      "name": "USER/STARTUP_ANIMATIONS/YES_MAN.avi",
+      "sizeKB": 1470,
+      "url": "optional/YES_MAN.avi"
     }
   ]
 }
