@@ -1,3 +1,13 @@
+1.1.0
+https://github.com/CodyTolene/pip-boy-3000-mk-v-apps/pull/
+- New menu look, the same as PIP-CO Startup Systems and the 3000a version: the logo on the left with Screensaver Enabled (which one is on, or NONE; a long name takes up to three lines), Wait Time and "n of N", and the list on the right with a scroll bar. Each screensaver has its own screen with Idle: ENABLED / DISABLED, Preview Screensaver and < Back. Everything is drawn inside the visible screen, in the Pip-Boy's own Monofonto font.
+- Added the built-in screensavers 3D PIP-PIPES and 3D PIP-BALL PIPES (PIPESRUN.ts): the classic 3D pipes in the Pip-Boy's green, the second with shiny ball joints, drawn inside the visible screen. RUNTIME.ts (resident runtime version 10) starts them as @PIPES and @PIPESB.
+- Added a Disable Screensaver row right above < Back: one press switches every screensaver off, and when you leave the app the small program that waits for the 2 minutes is removed from memory.
+- New PIP-CO Idle Frameworks logo: the menu logo (TITLE.bin, now 136x76 and drawn at its real size) and the app icon (IDLEFRAMEWORKS.png) are redrawn.
+- If the Pip-Boy has not been restarted since an older Idle Frameworks was installed, the new app swaps the old resident runtime for the new one by itself.
+- Added previews of the menu, a screensaver's screen and both 3D pipes screensavers (rendered on a PC copy of the Espruino from the built files).
+- Tested on a PC copy of the Espruino with the built files. Not tried on a real Pip-Boy 3000 Mk V yet.
+
 1.0.0
 https://github.com/CodyTolene/pip-boy-3000-mk-v-apps/pull/
 - Add new app. Pip-Boy 3000 Mk V port of the PIP-CO Idle Frameworks 3000a holotape (https://github.com/LlamaYeYe/PIP-CO-Idle-Framworks).
