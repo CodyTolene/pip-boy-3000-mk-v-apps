@@ -1,0 +1,163 @@
+{
+  "id": "piptwist",
+  "name": "Pip-Twist",
+  "author": "@LlamaYeYe",
+  "version": "1.0.0",
+  "description": "Idle bottle-cap game for the Pip-Boy 3000 Mk V: twist the cap off with the left wheel, pop it and stack your caps, with Nuka-Cola and Sunset Sarsaparilla modes and true-colour caps.",
+  "icon": "storage/ICON.png",
+  "previews": ["previews/SCREENS.png"],
+  "tags": "game",
+  "type": "app",
+  "readme": "README.md",
+  "storage": [
+    {
+      "name": "USER/piptwist.js",
+      "url": "storage/APP.ts"
+    },
+    {
+      "name": "USER/PIP_TWIST/STATE.min.js",
+      "url": "storage/STATE.ts"
+    },
+    {
+      "name": "USER/PIP_TWIST/NUKA.min.js",
+      "url": "storage/NUKA.ts"
+    },
+    {
+      "name": "USER/PIP_TWIST/NUKAM.min.js",
+      "url": "storage/NUKAM.ts"
+    },
+    {
+      "name": "USER/PIP_TWIST/SUNSET.min.js",
+      "url": "storage/SUNSET.ts"
+    },
+    {
+      "name": "USER/PIP_TWIST/SUNSETM.min.js",
+      "url": "storage/SUNSETM.ts"
+    },
+    {
+      "name": "USER/PIP_TWIST/PLAY.min.js",
+      "url": "storage/PLAY.ts"
+    },
+    {
+      "name": "USER/PIP_TWIST/SCENE.min.js",
+      "url": "storage/SCENE.ts"
+    },
+    {
+      "name": "USER/PIP_TWIST/SETUP.min.js",
+      "url": "storage/SETUP.ts"
+    },
+    {
+      "name": "USER/PIP_TWIST/MENU.min.js",
+      "url": "storage/MENU.ts"
+    },
+    {
+      "name": "USER/PIP_TWIST/ACTS.min.js",
+      "url": "storage/ACTS.ts"
+    },
+    {
+      "name": "USER/PIP_TWIST/COLOR.BIN",
+      "url": "storage/COLOR.bin"
+    },
+    {
+      "name": "USER/PIP_TWIST/BOTTLE.BIN",
+      "url": "storage/BOTTLE.bin"
+    },
+    {
+      "name": "USER/PIP_TWIST/BOTTLE.RAW",
+      "url": "storage/BOTTLE.raw"
+    },
+    {
+      "name": "USER/PIP_TWIST/BOTTLE2.BIN",
+      "url": "storage/BOTTLE2.bin"
+    },
+    {
+      "name": "USER/PIP_TWIST/BOTTLE2.RAW",
+      "url": "storage/BOTTLE2.raw"
+    },
+    {
+      "name": "USER/PIP_TWIST/CAPS.COL",
+      "url": "storage/CAPS.col"
+    },
+    {
+      "name": "USER/PIP_TWIST/CAPS.IMG",
+      "url": "storage/CAPS.img"
+    },
+    {
+      "name": "USER/PIP_TWIST/SUNSET.COL",
+      "url": "storage/SUNSET.col"
+    },
+    {
+      "name": "USER/PIP_TWIST/SUNSET.IMG",
+      "url": "storage/SUNSET.img"
+    },
+    {
+      "name": "USER/PIP_TWIST/LOGO.IMG",
+      "url": "storage/LOGO.img"
+    },
+    {
+      "name": "USER/PIP_TWIST/SMALL.BIN",
+      "url": "storage/SMALL.bin"
+    },
+    {
+      "name": "USER/PIP_TWIST/POP.WAV",
+      "url": "storage/POP.wav"
+    },
+    {
+      "name": "USER/PIP_TWIST/POP1.WAV",
+      "url": "storage/POP1.wav"
+    },
+    {
+      "name": "USER/PIP_TWIST/POP2.WAV",
+      "url": "storage/POP2.wav"
+    },
+    {
+      "name": "USER/PIP_TWIST/POP3.WAV",
+      "url": "storage/POP3.wav"
+    },
+    {
+      "name": "USER/PIP_TWIST/POP4.WAV",
+      "url": "storage/POP4.wav"
+    },
+    {
+      "name": "USER/PIP_TWIST/POP5.WAV",
+      "url": "storage/POP5.wav"
+    },
+    {
+      "name": "USER/PIP_TWIST/POP6.WAV",
+      "url": "storage/POP6.wav"
+    },
+    {
+      "name": "USER/PIP_TWIST/POP7.WAV",
+      "url": "storage/POP7.wav"
+    },
+    {
+      "name": "USER/PIP_TWIST/POP8.WAV",
+      "url": "storage/POP8.wav"
+    },
+    {
+      "name": "USER/PIP_TWIST/POP9.WAV",
+      "url": "storage/POP9.wav"
+    },
+    {
+      "name": "USER/PIP_TWIST/POP10.WAV",
+      "url": "storage/POP10.wav"
+    },
+    {
+      "name": "USER/PIP_TWIST/POP11.WAV",
+      "url": "storage/POP11.wav"
+    },
+    {
+      "name": "USER/PIP_TWIST/POP12.WAV",
+      "url": "storage/POP12.wav"
+    },
+    {
+      "name": "USER/PIP_TWIST/POP13.WAV",
+      "url": "storage/POP13.wav"
+    },
+    {
+      "name": "USER/PIP_TWIST/POP14.WAV",
+      "url": "storage/POP14.wav"
+    }
+  ],
+  "storageOptional": []
+}
