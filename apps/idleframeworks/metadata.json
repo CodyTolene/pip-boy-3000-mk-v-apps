@@ -2,10 +2,15 @@
   "id": "idleframeworks",
   "name": "PIP-CO Idle Frameworks",
   "author": "@LlamaYeYe",
-  "version": "1.0.0",
-  "description": "Adds a 2-minute Pip-Boy idle screensaver you can point at the built-in PIP-BOY 3000 animation, or hand off to an installed Mesmetron screensaver or Pipquarium, with a live preview for whichever is selected.",
+  "version": "1.1.0",
+  "description": "Adds a 2-minute Pip-Boy idle screensaver you can point at the built-in PIP-BOY 3000 animation, the new 3D PIP-PIPES or 3D PIP-BALL PIPES, or hand off to an installed Mesmetron screensaver or Pipquarium, with a live preview for whichever is selected and a Disable Screensaver row.",
   "icon": "storage/IDLEFRAMEWORKS.png",
-  "previews": [],
+  "previews": [
+    "previews/MENU.png",
+    "previews/SCREENSAVER.png",
+    "previews/PIPES.png",
+    "previews/BALLPIPES.png"
+  ],
   "tags": "system,screensaver",
   "type": "app",
   "readme": "README.md",
@@ -17,6 +22,10 @@
     {
       "name": "USER/IDLE_FRAMEWORKS/RUNTIME.min.js",
       "url": "storage/RUNTIME.ts"
+    },
+    {
+      "name": "USER/IDLE_FRAMEWORKS/PIPESRUN.min.js",
+      "url": "storage/PIPESRUN.ts"
     },
     {
       "name": "USER/IDLE_FRAMEWORKS/BOMBRUN.min.js",

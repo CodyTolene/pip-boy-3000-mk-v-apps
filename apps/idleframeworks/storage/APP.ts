@@ -9,9 +9,17 @@
  *
  * Screensavers offered:
  *   PIP-BOY 3000  built-in (BOMBRUN.min.js)
+ *   3D PIP-PIPES, 3D PIP-BALL PIPES
+ *                 built-in, from PIPESRUN.min.js, if on the card
  *   Mesmetron     every screensaver listed by the installed Mesmetron app
  *                 (USER/MESMETRON/title.min.js); it is read, never changed
  *   Pipquarium    the installed Pipquarium app (USER/pipquarium.js), if present
+ * Then "Disable Screensaver" (nothing is enabled, so leaving the app removes the
+ * resident watcher and its memory is free again) and "< Back".
+ *
+ * The look is the one of PIP-CO Startup Systems and of the 3000a version: the logo
+ * and which screensaver is enabled on the left, the list on the right with a
+ * scroll bar.
  *
  * Controls
  *   Left wheel   rotate: move   | press: select   | hold 2 s: leave the app
@@ -39,13 +47,13 @@
   // Screensaver id that stands for the Pipquarium app.
   const PIPQUARIUM_ID = '@PIPQUARIUM';
   // Version of the resident runtime this app was written for (RUNTIME.min.js).
-  const RUNTIME_VERSION = 2;
+  const RUNTIME_VERSION = 10;
   // The resident watcher (Pip.idleframeworks) once RUNTIME.min.js is loaded.
   let runtime: IdleFrameworksRuntime | undefined;
-  // 176x98 1-bit title logo (TITLE.bin); undefined if the file is missing.
+  // 136x76 1-bit title logo (TITLE.bin), drawn at 1:1; undefined if the file is missing.
   let titleImage: GraphicsImageObject | undefined;
-  // Screensaver chosen as the idle screen: 0 = built-in, '@PIPQUARIUM', or a
-  // Mesmetron file name (for example 'bombs.min.js'); undefined = off.
+  // Screensaver chosen as the idle screen: 0 = built-in, '@PIPES', '@PIPESB',
+  // '@PIPQUARIUM', or a Mesmetron file name (for example 'bombs.min.js'); undefined = off.
   let selected: IdleFrameworksId | undefined;
   // The running preview's { stop() } object.
   let previewing: IdleFrameworksRunner | undefined;
@@ -71,7 +79,7 @@
   let inSubmenu = 0;
   // Highlighted row of the screensaver list.
   let listRow = 0;
-  // First visible row of the list (5 rows fit).
+  // First visible row of the list (9 rows fit).
   let scrollTop = 0;
   // List entry whose page is open.
   let openItem = 0;
@@ -91,91 +99,159 @@
       return ids![index - 1];
     }
   }
-  // Draws one line of menu text at height `y`.
-  function drawText(y: number, text: string): void {
+  // Rows of the list that fit on the screen.
+  const ROWS = 9;
+  // Draws text with its top left corner at (x, y) in Monofonto16; colour 3 is
+  // the brightest, 2 and 1 are dimmer.
+  function put(x: number, y: number, text: string, color: number): void {
     G!
-      .setColor(3)
+      .setColor(color)
       .setFontMonofonto16()
       .setFontAlign(-1, -1)
-      .drawString(text, 38, y);
+      .drawString(text, x, y);
   }
-  // Draws one menu row: optional highlight bar, text, and an ENABLED tag.
+  // A name cut to n characters, with two dots at the end.
+  function cut(text: string, n: number): string {
+    if (text.length > n) {
+      text = text.slice(0, n - 2);
+      while (text.charAt(text.length - 1) == ' ') {
+        text = text.slice(0, -1);
+      }
+      text += '..';
+    }
+    return text;
+  }
+  // A name in at most `count` lines of at most n characters, broken at spaces
+  // (the last line is cut if it is still too long).
+  function wrap(text: string, n: number, count: number): string[] {
+    const out: string[] = [];
+    let at: number;
+    while (text.length > n && out.length < count - 1) {
+      at = text.lastIndexOf(' ', n);
+      if (at < 1) {
+        at = n;
+      }
+      out.push(text.slice(0, at));
+      text = text.slice(text.charAt(at) == ' ' ? at + 1 : at);
+    }
+    out.push(cut(text, n));
+    return out;
+  }
+  // Text of list row `row`: PIP-BOY 3000, the installed screensavers, then
+  // Disable Screensaver and < Back.
+  function rowLabel(row: number): string {
+    if (row == 0) {
+      return 'PIP-BOY 3000';
+    } else if (row <= names!.length) {
+      return names![row - 1];
+    } else if (row == names!.length + 1) {
+      return 'Disable Screensaver';
+    } else {
+      return '< Back';
+    }
+  }
+  // The list row of the enabled screensaver, -1 when none is enabled.
+  function enabledRow(): number {
+    let row = 0;
+    if (selected !== undefined) {
+      for (; row <= names!.length; row++) {
+        if (providerIdAt(row) === selected) {
+          return row;
+        }
+      }
+    }
+    return -1;
+  }
+  // One row of the right side: the chosen row gets a box of dim lines inside an outline and keeps its bright text. line is a spare variable.
   function drawRow(
     y: number,
     text: string,
     highlighted: boolean,
-    enabled?: boolean,
+    line?: number,
   ): void {
     if (highlighted) {
-      G!.setColor(1).fillRect(26, y - 4, 373, y + 22);
+      G!.setColor(1);
+      for (line = y - 3; line < y + 22; line += 2) {
+        G!.fillRect(152, line, 372, line);
+      }
+      G!.setColor(3).drawRect(152, y - 4, 372, y + 22);
     }
-    drawText(y, text);
-    if (enabled) {
-      G!.setFontAlign(1, -1).drawString('ENABLED', 368, y);
+    put(158, y, cut(text, 26), 3);
+  }
+  // The scroll bar at the right edge: a dim track and a bright block that shows
+  // which part of the list is on the screen.
+  function drawScroll(total: number, first: number, visible: number): void {
+    let thumb: number;
+    let top: number;
+    if (total > visible) {
+      thumb = Math.max(20, Math.floor((232 * visible) / total));
+      top = 30 + Math.floor(((232 - thumb) * first) / (total - visible));
+      G!.setColor(1).fillRect(381, 30, 385, 262);
+      G!.setColor(3).fillRect(379, top, 387, top + thumb - 1);
     }
   }
-  // Redraws the whole screen: the title, then either the screensaver list or
+  // The left side: the logo, which screensaver is enabled (a long name takes up
+  // to three lines), the wait time, and where you are in the list.
+  function drawLeft(counter: string): void {
+    const on = enabledRow();
+    const lines = wrap(on < 0 ? 'NONE' : rowLabel(on), 16, 3);
+    let i: number;
+    if (titleImage) {
+      G!.setColor(3).drawImage(titleImage, 16, 17);
+    } else {
+      put(14, 30, 'PIP-CO IDLE', 3);
+      put(14, 48, 'FRAMEWORKS', 3);
+    }
+    G!.setColor(2).drawLine(150, 12, 150, 286);
+    put(14, 100, 'Screensaver', 2);
+    put(14, 118, 'Enabled:', 2);
+    for (i = 0; i < lines.length; i++) {
+      put(14, 140 + i * 18, lines[i], 3);
+    }
+    put(14, 212, 'Wait Time', 2);
+    put(14, 230, '2 Minutes', 3);
+    if (counter) {
+      put(14, 262, counter, 3);
+    }
+  }
+  // Redraws the whole screen: the left side, then either the screensaver list or
   // one screensaver's page.
   function render(): void {
     let row: number;
     let totalRows: number;
-    let thumbHeight: number;
-    let thumbTop: number;
-    let id: IdleFrameworksId | undefined;
     if (G && !previewing && !previewTimer) {
-      G.clear().setColor(3);
-      if (titleImage) {
-        G.drawImage(titleImage, 112, 8);
-      } else {
-        G.setFontMonofonto23()
-          .setFontAlign(0, 0)
-          .drawString('PIP-CO IDLE FRAMEWORKS', 200, 56);
-      }
+      G.clear();
       if (inSubmenu) {
-        id = providerIdAt(openItem);
+        drawLeft('');
+        put(158, 16, cut(rowLabel(openItem), 26), 3);
+        G.setColor(2).drawLine(152, 46, 372, 46);
         drawRow(
-          120,
-          (openItem == 0 ? 'PIP-BOY 3000' : names![openItem - 1]) +
-            ' Idle: ' +
-            (id === selected ? 'ENABLED' : 'DISABLED'),
+          58,
+          'Idle: ' +
+            (providerIdAt(openItem) === selected ? 'ENABLED' : 'DISABLED'),
           subRow == 0,
         );
-        drawRow(160, 'Preview Screensaver', subRow == 1);
-        drawRow(200, '< Back', subRow == 2);
-        drawText(240, 'Idle Time: 2 Minutes');
+        drawRow(96, 'Preview Screensaver', subRow == 1);
+        drawRow(134, '< Back', subRow == 2);
+        put(158, 196, 'Wait Time: 2 Minutes', 2);
       } else {
-        drawText(110, 'Screensaver Idle Animations:');
-        totalRows = names!.length + 2;
+        totalRows = names!.length + 3;
+        drawLeft(listRow + 1 + ' of ' + totalRows);
         if (listRow < scrollTop) {
           scrollTop = listRow;
         }
-        if (listRow > scrollTop + 4) {
-          scrollTop = listRow - 4;
+        if (listRow > scrollTop + ROWS - 1) {
+          scrollTop = listRow - ROWS + 1;
         }
-        scrollTop = E.clip(scrollTop, 0, Math.max(0, totalRows - 5));
-        row = scrollTop;
-        for (; row < totalRows && row < scrollTop + 5; row++) {
-          id = row < totalRows - 1 ? providerIdAt(row) : undefined;
-          drawRow(
-            136 + (row - scrollTop) * 30,
-            row == 0
-              ? 'PIP-BOY 3000'
-              : row < totalRows - 1
-                ? names![row - 1]
-                : '< Back',
-            row == listRow,
-            row < totalRows - 1 && id === selected,
-          );
+        scrollTop = E.clip(scrollTop, 0, Math.max(0, totalRows - ROWS));
+        for (
+          row = scrollTop;
+          row < totalRows && row < scrollTop + ROWS;
+          row++
+        ) {
+          drawRow(16 + (row - scrollTop) * 28, rowLabel(row), row == listRow);
         }
-        if (totalRows > 5) {
-          thumbHeight = Math.max(18, Math.floor(730 / totalRows));
-          thumbTop =
-            132 +
-            Math.floor(((146 - thumbHeight) * scrollTop) / (totalRows - 5));
-          G.setColor(3)
-            .drawRect(380, 132, 384, 278)
-            .fillRect(381, thumbTop + 1, 383, thumbTop + thumbHeight - 1);
-        }
+        drawScroll(totalRows, scrollTop, ROWS);
       }
       G.flip();
     }
@@ -237,7 +313,7 @@
   }
   // Moves the highlight by `delta`, wrapping around.
   function moveSelection(delta: number): void {
-    const totalRows = names!.length + 2;
+    const totalRows = names!.length + 3;
     if (inSubmenu) {
       subRow = (subRow + delta + 3) % 3;
     } else {
@@ -245,8 +321,8 @@
     }
     render();
   }
-  // Left-wheel press. In the list: open the highlighted screensaver's page, or
-  // leave on Back. On a page: toggle Idle on/off, start a preview, or go back.
+  // Left-wheel press. In the list: open the highlighted screensaver's page,
+  // switch every screensaver off (Disable Screensaver), or leave on Back. On a page: toggle Idle on/off, start a preview, or go back.
   // The anonymous function inside starts the preview after a 120 ms delay.
   function onPress(): void {
     const id = providerIdAt(openItem);
@@ -291,8 +367,14 @@
       }
     } else {
       clickSound(0);
-      if (listRow == names!.length + 1) {
+      if (listRow == names!.length + 2) {
         quit();
+        return;
+      } else if (listRow == names!.length + 1) {
+        // Disable Screensaver: nothing is enabled, so leaving the app removes the
+        // resident watcher and its memory is free again.
+        selected = undefined;
+        render();
         return;
       } else {
         openItem = listRow;
@@ -424,6 +506,10 @@
     // screensaver.
     if (resident && resident.version !== RUNTIME_VERSION) {
       old = resident.sel;
+      // the maze and the flower box are gone: a choice of one of them is not kept
+      if (old === '@MAZE' || old === '@FLOWER') {
+        old = undefined;
+      }
       try {
         resident.destroy();
       } catch (error) {}
@@ -443,6 +529,15 @@
   // Find the installed screensavers. Both lookups only read; nothing of
   // Mesmetron or Pipquarium is copied, changed or started here.
   (function (): void {
+    // The built-in 3D screensavers are offered when their file is on the card.
+    try {
+      if (fs.statSync(BASE + 'PIPESRUN.min.js')) {
+        names!.push('3D PIP-PIPES');
+        ids!.push('@PIPES');
+        names!.push('3D PIP-BALL PIPES');
+        ids!.push('@PIPESB');
+      }
+    } catch (error) {}
     // Mesmetron: run its title.min.js against a stand-in for Pip.MSM and ask it
     // for each file in its own list. Nothing is drawn because no screen is
     // given.
@@ -493,10 +588,10 @@
   }
   try {
     const titleData = fs.readFileSync(BASE + 'TITLE.bin');
-    if (titleData && titleData.length == 2156) {
+    if (titleData && titleData.length == 1292) {
       titleImage = {
-        width: 176,
-        height: 98,
+        width: 136,
+        height: 76,
         bpp: 1,
         transparent: 0,
         buffer: titleData,

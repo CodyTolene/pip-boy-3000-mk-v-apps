@@ -114,6 +114,15 @@
         busy,
       ]);
     }
+    if (id === '@PIPES' || id === '@PIPESB') {
+      screen = createScreen(300);
+      screen.flip = (): void => Pip.blitImage(screen, 40, 11);
+      // The second argument is 1 for the 3D PIP-PIPES with ball joints.
+      return loadModule(BASE + 'PIPESRUN.min.js', 'idleframeworksModule', [
+        screen,
+        id === '@PIPESB' ? 1 : 0,
+      ]);
+    }
     if (id === '@PIPQUARIUM') {
       return loadModule(BASE + 'PIPQRUN.min.js', 'idleframeworksModule', [
         'USER/pipquarium.js',
@@ -322,7 +331,7 @@
     return result;
   }
   runtime = {
-    version: 2,
+    version: 10,
     sel: undefined,
     set: function (id: IdleFrameworksId): void {
       selected = runtime.sel = id;
