@@ -18,6 +18,7 @@ declare let oppFunds: CaravanCore['oppFunds'];
 declare const opp: CaravanCore['opp'];
 declare const bx: CaravanCore['bx'];
 declare const fb: CaravanCore['fb'];
+declare const hx: CaravanCore['hx'];
 declare const rl: CaravanCore['rl'];
 declare const hd: CaravanCore['hd'];
 declare const mr: CaravanCore['mr'];
@@ -75,7 +76,7 @@ function bet(): void {
   tx('Your ante', 32, 114, 16, 2, -1);
   tx(ante + ' caps', 368, 114, 16, 2, 1);
   if (funds < 10 || oppFunds < 10) {
-    fb(16, 201, 384, 226, 3);
+    hx(16, 201, 384, 226);
     tx(
       funds < 10
         ? 'Not enough bottle caps to play...CLICK HERE!'
@@ -83,9 +84,8 @@ function bet(): void {
       200,
       214,
       16,
+      2,
       0,
-      0,
-      3,
     );
     return;
   }
@@ -129,8 +129,8 @@ function reset(): void {
   bx(40, 66, 360, 196, 3);
   tx('RESET', 200, 86, 23, 2, 0);
   rl(60, 340, 106, 3);
-  fb(70, 130, 330, 166, 3);
-  tx('Reset Total Ante', 200, 148, 16, 0, 0, 3);
+  hx(70, 130, 330, 166);
+  tx('Reset Total Ante', 200, 148, 16, 2, 0);
 }
 function draw(): void {
   if (screen === 0) main();

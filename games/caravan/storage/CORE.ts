@@ -126,6 +126,11 @@ function bx(x1: number, y1: number, x2: number, y2: number, c: number): void {
 function fb(x1: number, y1: number, x2: number, y2: number, c: number): void {
   G.setColor(c).fillRect(x1, y1, x2, y2);
 }
+// the mark of the selected row: dim lines on every second row inside an outline (no solid fill, so the text keeps its normal colour); e is a spare variable
+function hx(x1: number, y1: number, x2: number, y2: number, e?: number): void {
+  for (e = y1; ++e < y2; e++) fb(x1, e, x2, e, 1);
+  G.setColor(3).drawRect(x1, y1, x2, y2);
+}
 // a 2 pixel line across (the same on the even and the odd rows of the LCD)
 function rl(x1: number, x2: number, y: number, c: number): void {
   fb(x1, y, x2, y + 1, c);
@@ -138,7 +143,7 @@ function hd(title: string, note?: string): void {
   rl(16, 383, 44, 3);
 }
 
-// a menu row: text on black; the row on the cursor is a solid bar with black text and a black arrow
+// a menu row: text on black; the row on the cursor gets the box of dim lines and an arrow in the text colour
 // y is the middle of the row, x the start of the text (default 40), r the right end of the bar (default 380), l its left end (default 20)
 function mr(
   t: string,
@@ -151,11 +156,11 @@ function mr(
   r = r || 380;
   l = l === undefined ? 20 : l;
   if (sel) {
-    fb(l, y - 13, r, y + 12, 3);
+    hx(l, y - 13, r, y + 12);
     for (let i = 0; i < 6; i++)
-      fb(l + 8 + i, y - 6 + i, l + 8 + i, y + 5 - i, 0);
+      fb(l + 8 + i, y - 6 + i, l + 8 + i, y + 5 - i, 2);
   }
-  tx(t, x || l + 20, y, 16, sel ? 0 : 2, -1, sel ? 3 : 0);
+  tx(t, x || l + 20, y, 16, 2, -1);
 }
 
 // a card of the hand, 62 x 66, with an edge in the text colour; inv: the card on the cursor (a solid face, black text and picture)

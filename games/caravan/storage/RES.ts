@@ -15,6 +15,7 @@ declare const funds: CaravanCore['funds'];
 declare let oppFunds: CaravanCore['oppFunds'];
 declare let opp: CaravanCore['opp'];
 declare const fb: CaravanCore['fb'];
+declare const hx: CaravanCore['hx'];
 declare const hd: CaravanCore['hd'];
 declare const mr: CaravanCore['mr'];
 declare const tx: CaravanCore['tx'];
@@ -73,7 +74,7 @@ function cap(): void {
 function choices(): void {
   fb(0, 192, 399, 299, 0);
   if (funds < 10 || oppFunds < 10) {
-    fb(16, 224, 384, 252, 3);
+    hx(16, 224, 384, 252);
     tx(
       funds < 10
         ? 'Not enough bottle caps to play...EXIT GAME!'
@@ -81,9 +82,8 @@ function choices(): void {
       200,
       238,
       16,
+      2,
       0,
-      0,
-      3,
     );
     return;
   }

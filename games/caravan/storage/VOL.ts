@@ -67,16 +67,7 @@ function drawList(): void {
   for (let i = 0; i < 6; i++) {
     const y = i < 4 ? 90 + i * 28 : i === 4 ? 236 : 266;
     mr(LS[i], y, i === row);
-    if (i < 5)
-      tx(
-        C[EN[i]] ? 'ON  ' + C[VL[i]] : 'OFF',
-        364,
-        y,
-        16,
-        i === row ? 0 : 2,
-        1,
-        i === row ? 3 : 0,
-      );
+    if (i < 5) tx(C[EN[i]] ? 'ON  ' + C[VL[i]] : 'OFF', 364, y, 16, 2, 1);
   }
   fl();
 }
@@ -89,11 +80,8 @@ function drawDetail(): void {
   );
   mr(editing ? 'Volume: < ' + lv() + ' >' : 'Volume: ' + lv(), 108, row === 1);
   // the level: 15 bars, bright up to the level (inside the row)
-  for (let i = 0; i < 15; i++) {
-    if (row === 1)
-      fb(200 + i * 10, i < lv() ? 114 - i : 114, 206 + i * 10, 115, 0); // on the bar: black bars
-    else fb(200 + i * 10, 114 - i, 206 + i * 10, 115, i < lv() ? 3 : 1);
-  }
+  for (let i = 0; i < 15; i++)
+    fb(200 + i * 10, 114 - i, 206 + i * 10, 115, i < lv() ? 3 : 1);
   mr(
     pv ? 'Preview: PLAYING' : wt ? 'Preview: WAIT' : 'Preview: PLAY',
     140,

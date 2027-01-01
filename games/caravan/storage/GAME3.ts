@@ -7,6 +7,7 @@ declare let ante: CaravanCore['ante'];
 declare const opp: CaravanCore['opp'];
 declare const bx: CaravanCore['bx'];
 declare const fb: CaravanCore['fb'];
+declare const hx: CaravanCore['hx'];
 declare const rl: CaravanCore['rl'];
 declare const tx: CaravanCore['tx'];
 declare const card: CaravanCore['card'];
@@ -120,8 +121,8 @@ function popup(): void {
   rl(96, 304, y0 + 28, 3);
   for (let i = 0; i < t.length; i++) {
     const y = y0 + 46 + i * 28;
-    if (i === sel) fb(90, y - 12, 310, y + 12, 3);
-    tx(t[i], 200, y, 16, i === sel ? 0 : 2, 0, i === sel ? 3 : 0);
+    if (i === sel) hx(90, y - 12, 310, y + 12);
+    tx(t[i], 200, y, 16, 2, 0);
   }
 }
 function all(): void {

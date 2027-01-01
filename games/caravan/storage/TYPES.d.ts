@@ -86,11 +86,13 @@ interface CaravanCore {
   bx: (x1: number, y1: number, x2: number, y2: number, c: number) => void;
   /** A filled box. */
   fb: (x1: number, y1: number, x2: number, y2: number, c: number) => void;
+  /** The mark of the selected row: dim lines inside an outline. */
+  hx: (x1: number, y1: number, x2: number, y2: number) => void;
   /** A line two pixels high across the screen. */
   rl: (x1: number, x2: number, y: number, c: number) => void;
   /** A screen title with a note on the right and a rule under it. */
   hd: (title: string, note?: string) => void;
-  /** A menu row: the row on the cursor is a solid bar with black text. */
+  /** A menu row: the row on the cursor gets the box of dim lines and an arrow. */
   mr: (
     t: string,
     y: number,

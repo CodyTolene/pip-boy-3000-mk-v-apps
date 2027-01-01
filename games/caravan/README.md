@@ -105,8 +105,9 @@ frames stay inside the visible part of the screen, away from the edges and from
 the rounded corners, because the bezel hides the outer pixels. The screen has
 four shades: the dark background, a dim shade that is only the soft edge of the
 letters and the track of the score bars, the text and card colour, and the frame
-colour. The selected row of a menu, the choice in a pop-up, a button and the
-selected card in your hand are a solid fill with black text.
+colour. The selected row of a menu, the choice in a pop-up and a button are
+drawn as a box of dim lines inside an outline, and the text keeps its normal
+colour. The selected card in your hand is a solid fill with black text.
 
 If the colour screen cannot start, the game plays exactly the same on the
 Pip-Boy's own screen, and the main menu says why in a short line ("Color is off:
