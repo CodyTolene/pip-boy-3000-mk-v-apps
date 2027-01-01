@@ -162,12 +162,21 @@
     }
     return -1;
   }
-  // One row of the right side: the chosen row is a bright bar with dark text.
-  function drawRow(y: number, text: string, highlighted: boolean): void {
+  // One row of the right side: the chosen row gets a box of dim lines inside an outline and keeps its bright text. line is a spare variable.
+  function drawRow(
+    y: number,
+    text: string,
+    highlighted: boolean,
+    line?: number,
+  ): void {
     if (highlighted) {
-      G!.setColor(3).fillRect(152, y - 4, 372, y + 22);
+      G!.setColor(1);
+      for (line = y - 3; line < y + 22; line += 2) {
+        G!.fillRect(152, line, 372, line);
+      }
+      G!.setColor(3).drawRect(152, y - 4, 372, y + 22);
     }
-    put(158, y, cut(text, 26), highlighted ? 0 : 3);
+    put(158, y, cut(text, 26), 3);
   }
   // The scroll bar at the right edge: a dim track and a bright block that shows
   // which part of the list is on the screen.
