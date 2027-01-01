@@ -512,7 +512,8 @@ const items = (): string[] =>
     'function' == typeof cur.it ? cur.it() : cur.it!,
   more = (t: string, r?: string): string =>
     r && t.length + r.length < 44 ? t + '   ' + r : t;
-function dMenu(): void {
+// v is a spare variable for the lines of the selected row
+function dMenu(v?: number): void {
   'ram';
   (qk && cur.hv && cur.hd && cur.hd.s
     ? G.setColor(0).fillRect(0, 196, 399, 299)
@@ -523,16 +524,16 @@ function dMenu(): void {
     e = cur.hd && cur.hd.s,
     n = cur.rw || (e ? 3 : 7),
     a = cur.y0 || (e ? 208 : 64),
-    o = E.clip(cur.c! - Math.min(3, n - 1), 0, Math.max(0, r - n));
+    o = E.clip(cur.c! - Math.min(3, n - 1), 0, Math.max(0, r - n)),
+    w = cur.w || 360;
   for (let e = 0; e < n && o + e < r; e++) {
     const r = a + 22 * e,
       n = o + e == cur.c;
-    (n &&
-      G.setColor(1)
-        .fillRect(40, r - 10, cur.w || 360, r + 10)
-        .setColor(2)
-        .drawRect(40, r - 10, cur.w || 360, r + 10),
-      T(t[o + e], 48, r, cur.fs || 18, n ? HT : 3, -1));
+    // the row on the cursor: a box of dim lines inside an outline, the text keeps its normal colour
+    for (v = r - 9; n && v < r + 10; v += 2)
+      G.setColor(1).fillRect(40, v, w, v);
+    if (n) G.setColor(3).drawRect(40, r - 10, w, r + 10);
+    T(t[o + e], 48, r, cur.fs || 18, 3, -1);
   }
   const s = r - o - n,
     c = a + 22 * (n - 1);
