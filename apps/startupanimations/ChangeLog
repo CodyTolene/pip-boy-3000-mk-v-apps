@@ -1,3 +1,15 @@
+1.1.0
+https://github.com/CodyTolene/pip-boy-3000-mk-v-apps/pull/20
+- 37 startups, the same as the 3000a version, all videos the Pip-Boy plays itself, with their own sound. Of the 24 outside the Fallout OS category, 12 are new: Mister uhhh Handy?, Sexy Vault Girl, Vault-Tec, The Institute, NCR, Caesar's Legion, The Railroad, Great Khans, Gunners, The Kings, Tunnel Snakes and Mr. House (TV Show). The others were remade and the Enclave is now Enclave Phase 2. Enclave PIP-BOY and the plain Mr. House are no longer included.
+- Every video is now 385x320, the size of the Mk V's own boot movie, so it fills the whole screen, centred on the middle of the Mk V screen.
+- New Fallout OS category with 13 startups that look like the boot screen of a Fallout company (RobCo Industries, Vault-Tec Industries, West Tek, General Atomics International, Hallucigen, Poseidon Energy, Mass Fusion, Red Rocket, Chryslus Motors, Nuka-Cola, Abraxodyne, Super-Duper Mart, Pulowski Preservation Services). Each begins with the PIP-CO BIOS screen.
+- New category layout: Mothman and Vault-Tec are under Faction Bootups and Yes Man under NPC Bootups.
+- New menu look, the same as PIP-CO Idle Frameworks and the 3000a version: logo and the enabled bootup on the left, the list with a scroll bar on the right, and a Preview / Select / < Back screen for each startup. All text is Monofonto16.
+- When your startup ends, the Pip-Boy waits 2 seconds and opens the main menu; the Vault Boy "Success!" screen and its done sound are left out. With Default Bootup the stock boot is untouched.
+- Custom Bootups now find every `.avi` in `USER/STARTUP_ANIMATIONS/` that is not a built-in startup (sorted by name, up to 30) and read the folder in both spellings.
+- New PIP-CO Startup Systems logo on the menu (`TITLE.bin`).
+- The app and the boot wrapper are rewritten as TypeScript sources; the code is the same as the version tested on a PC copy of the Espruino. Not tested on a real Pip-Boy yet.
+
 1.0.0
 https://github.com/CodyTolene/pip-boy-3000-mk-v-apps/pull/
 - Add new app. Pip-Boy 3000 Mk V port of the PIP-CO Startup Systems 3000a holotape (https://github.com/LlamaYeYe/PIP-CO-Startup-Systems).
