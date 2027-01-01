@@ -233,12 +233,23 @@
     return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2);
   }
 
-  // a row of the right side: the chosen row is a bright bar with dark text; `right` is a dim count at the end of the row
-  function drawRow(y: number, text: string, on: boolean, right?: string): void {
+  // a row of the right side: the chosen row gets a box of dim lines inside an outline and keeps its bright text; `right` is a dim count at the end of the row; line is a spare variable
+  function drawRow(
+    y: number,
+    text: string,
+    on: boolean,
+    right?: string,
+    line?: number,
+  ): void {
     'ram';
-    if (on) G.setColor(3).fillRect(152, y - 4, 372, y + 22);
-    put(158, y, cut(text, right ? 22 : 26), on ? 0 : 3);
-    if (right) put(366, y, right, on ? 0 : 2, 1);
+    if (on) {
+      G.setColor(1);
+      for (line = y - 3; line < y + 22; line += 2)
+        G.fillRect(152, line, 372, line);
+      G.setColor(3).drawRect(152, y - 4, 372, y + 22);
+    }
+    put(158, y, cut(text, right ? 22 : 26), 3);
+    if (right) put(366, y, right, on ? 3 : 2, 1);
   }
 
   // the scroll bar at the right edge: a dim track and a bright block that shows which part of the list is on the screen
