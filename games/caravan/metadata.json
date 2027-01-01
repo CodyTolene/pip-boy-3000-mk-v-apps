@@ -2,8 +2,8 @@
   "id": "caravan",
   "name": "Caravan",
   "author": "@LlamaYeYe",
-  "version": "1.0.0",
-  "description": "Playable Fallout: New Vegas Caravan for The Wand Company Pip-Boy 3000 Mk V, with a low-memory runtime that loads one piece of the game at a time for stable repeated play.",
+  "version": "1.0.1",
+  "description": "Playable Fallout: New Vegas Caravan card game for the Pip-Boy 3000 Mk V, with a two-colour orange and green screen and a low-memory runtime that loads one screen at a time for stable repeated play.",
   "icon": "storage/CARAVAN.png",
   "previews": [],
   "tags": "game",
@@ -15,107 +15,115 @@
       "url": "storage/APP.ts"
     },
     {
-      "name": "USER/CARAVAN/CARAVAN_DRAW_SCREEN.min.js",
-      "url": "storage/CARAVAN_DRAW_SCREEN.ts"
+      "name": "USER/CARAVAN/CORE.JS",
+      "url": "storage/CORE.ts"
     },
     {
-      "name": "USER/CARAVAN/CARAVAN_GAME.min.js",
-      "url": "storage/CARAVAN_GAME.ts"
+      "name": "USER/CARAVAN/MENU.JS",
+      "url": "storage/MENU.ts"
     },
     {
-      "name": "USER/CARAVAN/CARAVAN_GAME_AUDIO.min.js",
-      "url": "storage/CARAVAN_GAME_AUDIO.ts"
+      "name": "USER/CARAVAN/MENU.J1",
+      "url": "storage/MENU1.ts"
     },
     {
-      "name": "USER/CARAVAN/CARAVAN_GAME_ENGINE.min.js",
-      "url": "storage/CARAVAN_GAME_ENGINE.ts"
+      "name": "USER/CARAVAN/GAME.JS",
+      "url": "storage/GAME.ts"
     },
     {
-      "name": "USER/CARAVAN/CARAVAN_MENU.min.js",
-      "url": "storage/CARAVAN_MENU.ts"
+      "name": "USER/CARAVAN/GAME.J1",
+      "url": "storage/GAME1.ts"
     },
     {
-      "name": "USER/CARAVAN/CARAVAN_PLAY_MENU.min.js",
-      "url": "storage/CARAVAN_PLAY_MENU.ts"
+      "name": "USER/CARAVAN/GAME.J2",
+      "url": "storage/GAME2.ts"
     },
     {
-      "name": "USER/CARAVAN/CARAVAN_RESULT_MENU.min.js",
-      "url": "storage/CARAVAN_RESULT_MENU.ts"
+      "name": "USER/CARAVAN/GAME.J3",
+      "url": "storage/GAME3.ts"
     },
     {
-      "name": "USER/CARAVAN/CARAVAN_SFX_ENGINE.min.js",
-      "url": "storage/CARAVAN_SFX_ENGINE.ts"
+      "name": "USER/CARAVAN/GAME.J4",
+      "url": "storage/GAME4.ts"
     },
     {
-      "name": "USER/CARAVAN/CARAVAN_TUTORIAL.min.js",
-      "url": "storage/CARAVAN_TUTORIAL.ts"
+      "name": "USER/CARAVAN/GAME.J5",
+      "url": "storage/GAME5.ts"
     },
     {
-      "name": "USER/CARAVAN/CARAVAN_VOLUME_APPLY.min.js",
-      "url": "storage/CARAVAN_VOLUME_APPLY.ts"
+      "name": "USER/CARAVAN/RES.JS",
+      "url": "storage/RES.ts"
     },
     {
-      "name": "USER/CARAVAN/CARAVAN_VOLUME_PREVIEW.min.js",
-      "url": "storage/CARAVAN_VOLUME_PREVIEW.ts"
+      "name": "USER/CARAVAN/TUT.JS",
+      "url": "storage/TUT.ts"
     },
     {
-      "name": "USER/CARAVAN/CARAVAN_VOLUME_SOUND.min.js",
-      "url": "storage/CARAVAN_VOLUME_SOUND.ts"
+      "name": "USER/CARAVAN/TUT.J1",
+      "url": "storage/TUT1.ts"
     },
     {
-      "name": "USER/CARAVAN/CARAVAN_WIN_AUDIO.min.js",
-      "url": "storage/CARAVAN_WIN_AUDIO.ts"
+      "name": "USER/CARAVAN/VOL.JS",
+      "url": "storage/VOL.ts"
     },
     {
-      "name": "USER/CARAVAN/BOTTLE_CAP_PREVIEW.wav",
+      "name": "USER/CARAVAN/VOL.J1",
+      "url": "storage/VOL1.ts"
+    },
+    {
+      "name": "USER/CARAVAN/APPLY.JS",
+      "url": "storage/APPLY.ts"
+    },
+    {
+      "name": "USER/CARAVAN/CNAT.BIN",
+      "url": "storage/CNAT.bin"
+    },
+    {
+      "name": "USER/CARAVAN/BOTTLE_CAP_PREVIEW.WAV",
       "url": "storage/BOTTLE_CAP_PREVIEW.wav"
     },
     {
-      "name": "USER/CARAVAN/BOTTLE_CAP_RESULT1.wav",
+      "name": "USER/CARAVAN/BOTTLE_CAP_RESULT1.WAV",
       "url": "storage/BOTTLE_CAP_RESULT1.wav"
     },
     {
-      "name": "USER/CARAVAN/BOTTLE_CAP_RESULT2.wav",
+      "name": "USER/CARAVAN/BOTTLE_CAP_RESULT2.WAV",
       "url": "storage/BOTTLE_CAP_RESULT2.wav"
     },
     {
-      "name": "USER/CARAVAN/BOTTLE_CAP_RESULT3.wav",
+      "name": "USER/CARAVAN/BOTTLE_CAP_RESULT3.WAV",
       "url": "storage/BOTTLE_CAP_RESULT3.wav"
     },
     {
-      "name": "USER/CARAVAN/CARAVAN_GRAPHICS.bin",
-      "url": "storage/CARAVAN_GRAPHICS.bin"
-    },
-    {
-      "name": "USER/CARAVAN/CARAVAN_RESULT_CAPS.bin",
+      "name": "USER/CARAVAN/CARAVAN_RESULT_CAPS.BIN",
       "url": "storage/CARAVAN_RESULT_CAPS.bin"
     },
     {
-      "name": "USER/CARAVAN/CARAVAN_SFX.bin",
+      "name": "USER/CARAVAN/CARAVAN_SFX.BIN",
       "url": "storage/CARAVAN_SFX.bin"
     },
     {
-      "name": "USER/CARAVAN/CARAVAN_SFX.idx",
+      "name": "USER/CARAVAN/CARAVAN_SFX.IDX",
       "url": "storage/CARAVAN_SFX.idx"
     },
     {
-      "name": "USER/CARAVAN/CARAVAN_VOLUME.bin",
+      "name": "USER/CARAVAN/CARAVAN_VOLUME.BIN",
       "url": "storage/CARAVAN_VOLUME.bin"
     },
     {
-      "name": "USER/CARAVAN/GAME_OVER_WIN.wav",
+      "name": "USER/CARAVAN/GAME_OVER_WIN.WAV",
       "url": "storage/GAME_OVER_WIN.wav"
     },
     {
-      "name": "USER/CARAVAN/LAZY_DAYS-TIRED_PREVIEW.wav",
+      "name": "USER/CARAVAN/LAZY_DAYS-TIRED_PREVIEW.WAV",
       "url": "storage/LAZY_DAYS-TIRED_PREVIEW.wav"
     },
     {
-      "name": "USER/CARAVAN/LAZY_DAYZ-TIRED.wav",
+      "name": "USER/CARAVAN/LAZY_DAYZ-TIRED.WAV",
       "url": "storage/LAZY_DAYZ-TIRED.wav"
     },
     {
-      "name": "USER/CARAVAN/VOLUME_SOUND.cfg",
+      "name": "USER/CARAVAN/VOLUME_SOUND.CFG",
       "url": "storage/VOLUME_SOUND.cfg"
     }
   ],

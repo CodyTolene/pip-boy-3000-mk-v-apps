@@ -1,3 +1,12 @@
+1.0.1
+https://github.com/CodyTolene/pip-boy-3000-mk-v-apps/pull/
+- Rebuilt from scratch with the same rules, opponents, betting, tutorial, results and sounds, and the screens laid out again for the Mk V (a 400x300 picture inside the rounded screen, everything kept away from the edges and corners). The old `APP.ts` and the thirteen `CARAVAN_*.ts` modules are replaced by `APP`, `CORE`, `MENU`, `GAME`, `RES`, `TUT`, `VOL` and `APPLY` (the large screens are cut into pieces that are read one after the other), plus the native screen routine `CNAT.c` / `CNAT.bin`.
+- New orange and green screen, drawn through the small native routine `CNAT.bin` (564 bytes). If it cannot start, the game plays the same on the Pip-Boy's own screen.
+- New main-menu row "Fallout Color Modes": switches between Fallout: New Vegas colours (orange text and cards, green for the rest) and Fallout 3 colours. The choice is saved.
+- Both wheels scroll the menus, cards and targets. Hold the left wheel for 2 seconds to leave. The torch button changes the brightness. The power button closes the game and the volume and idle settings are put back.
+- Screens are loaded one at a time and in small pieces, so memory no longer fills up between menu, match and results. About 3,300 free blocks are needed; below 3,100 at the start the game asks first, and a match that would not fit is not started.
+- No log files are written. `CARAVAN_GRAPHICS.bin` is no longer used and is removed; the sound and data files are unchanged, so an existing `VOLUME_SOUND.cfg` keeps working.
+
 1.0.0
 https://github.com/CodyTolene/pip-boy-3000-mk-v-apps/pull/
 - Add new game. Pip-Boy 3000 Mk V port of the Caravan 3000a holotape (https://github.com/LlamaYeYe/CARAVAN).
