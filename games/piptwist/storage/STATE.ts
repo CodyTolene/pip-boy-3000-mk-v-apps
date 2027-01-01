@@ -205,6 +205,8 @@ let hurried = false;
 let tick: number | undefined;
 // Whether the cap and bottle pictures are in memory. A menu lets them go.
 let pictured = false;
+// How many times running the bottle screen has come up short of memory.
+let misses = 0;
 
 // The bottle screen's functions. SCENE.JS sets them when the bottle is shown,
 // and they are let go again in a menu.

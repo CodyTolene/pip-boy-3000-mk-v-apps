@@ -66,6 +66,7 @@ declare let period: number;
 declare let hurried: boolean;
 declare let tick: number | undefined;
 declare let pictured: boolean;
+declare let misses: number;
 declare let tinted: (pic: string | Uint8Array) => boolean;
 declare let drawCap: (
   pic: string | Uint8Array,
@@ -405,11 +406,14 @@ function block(size: number): Uint8Array | undefined {
   // all it takes. Tidying moves everything, and takes long enough to notice.
   process.memory();
   let b: Uint8Array | undefined = new Uint8Array(size);
-  if (!E.getAddressOf(b, true)) {
+  let tidied = 0;
+  // One tidy moves things up only so far, so it can take more than one.
+  while (b && !E.getAddressOf(b, true)) {
     b = undefined;
-    E.defrag();
-    b = new Uint8Array(size);
-    if (!E.getAddressOf(b, true)) b = undefined;
+    if (tidied++ < 3) {
+      E.defrag();
+      b = new Uint8Array(size);
+    }
   }
   return b;
 }
@@ -531,17 +535,30 @@ function update(): void {
 
 function onFrame(): void {
   const t = getTime();
+  const was = problem;
   // Back on the bottle: a frame after the press.
   if (!phase) {
     if (!pictured) {
       // The bottle screen was let go: now the menu makes way for it.
       dropMenu();
+      // What the menu left is in small pieces, and each picture needs one big
+      // one: tidy up first.
+      if (colour) E.defrag();
       // The picture blocks are taken before the code is read in, while the
       // space the menu left is still in one piece. Short of memory the code
       // goes first, as it needs the most room while it is being read.
       if (colour && process.memory().free > 1100) hold();
       scene();
       pictures();
+      // Still short, so there would be no bottle: let it all go and take it in
+      // again on the next frame.
+      if (colour && (!tin || !packed) && misses < 3) {
+        misses++;
+        problem = was;
+        dropScene();
+        return;
+      }
+      misses = 0;
     } else if (capFor !== drink) {
       // Another mode's bottle is not here yet: read it in with the cap.
       if (colour && bottleFor !== kind) pictures();
