@@ -1,0 +1,141 @@
+{
+  "id": "hamcolock",
+  "name": "HAMCo Lock",
+  "author": "@joemto20-tech",
+  "version": "1.0.0",
+  "description": "A faction-themed PIN screen with optional automatic wake and startup prompts.",
+  "icon": "storage/ICON.png",
+  "previews": ["previews/LOGIN.png", "previews/SETTINGS.png"],
+  "tags": "system,tool",
+  "type": "app",
+  "readme": "README.md",
+  "storage": [
+    {
+      "name": "USER/hamcolock.js",
+      "url": "storage/APP.ts"
+    },
+    {
+      "name": "USER/HAMCOLOCK/A.WAV",
+      "url": "storage/A.wav"
+    },
+    {
+      "name": "USER/HAMCOLOCK/ATOMCATS.BIN",
+      "url": "storage/ATOMCATS.bin"
+    },
+    {
+      "name": "USER/HAMCOLOCK/BIGMT.BIN",
+      "url": "storage/BIGMT.bin"
+    },
+    {
+      "name": "USER/HAMCOLOCK/BROTHERHOOD.BIN",
+      "url": "storage/BROTHERHOOD.bin"
+    },
+    {
+      "name": "USER/HAMCOLOCK/ENCLAVE.BIN",
+      "url": "storage/ENCLAVE.bin"
+    },
+    {
+      "name": "USER/HAMCOLOCK/ENCLAVE1.BIN",
+      "url": "storage/ENCLAVE1.bin"
+    },
+    {
+      "name": "USER/HAMCOLOCK/FIENDS.BIN",
+      "url": "storage/FIENDS.bin"
+    },
+    {
+      "name": "USER/HAMCOLOCK/FOLLOWERS.BIN",
+      "url": "storage/FOLLOWERS.bin"
+    },
+    {
+      "name": "USER/HAMCOLOCK/G.AVI",
+      "url": "storage/G.avi"
+    },
+    {
+      "name": "USER/HAMCOLOCK/GREATKHANS.BIN",
+      "url": "storage/GREATKHANS.bin"
+    },
+    {
+      "name": "USER/HAMCOLOCK/GUNNERS.BIN",
+      "url": "storage/GUNNERS.bin"
+    },
+    {
+      "name": "USER/HAMCOLOCK/HAM.BIN",
+      "url": "storage/HAM.bin"
+    },
+    {
+      "name": "USER/HAMCOLOCK/INTERSTATE80.BIN",
+      "url": "storage/INTERSTATE80.bin"
+    },
+    {
+      "name": "USER/HAMCOLOCK/KINGS.BIN",
+      "url": "storage/KINGS.bin"
+    },
+    {
+      "name": "USER/HAMCOLOCK/LEGION.BIN",
+      "url": "storage/LEGION.bin"
+    },
+    {
+      "name": "USER/HAMCOLOCK/MOTHMAN.BIN",
+      "url": "storage/MOTHMAN.bin"
+    },
+    {
+      "name": "USER/HAMCOLOCK/NCR.BIN",
+      "url": "storage/NCR.bin"
+    },
+    {
+      "name": "USER/HAMCOLOCK/NCRSEAL.BIN",
+      "url": "storage/NCRSEAL.bin"
+    },
+    {
+      "name": "USER/HAMCOLOCK/OPERATORS.BIN",
+      "url": "storage/OPERATORS.bin"
+    },
+    {
+      "name": "USER/HAMCOLOCK/RANGERS.BIN",
+      "url": "storage/RANGERS.bin"
+    },
+    {
+      "name": "USER/HAMCOLOCK/REDTALON.BIN",
+      "url": "storage/REDTALON.bin"
+    },
+    {
+      "name": "USER/HAMCOLOCK/RESPONDERS.BIN",
+      "url": "storage/RESPONDERS.bin"
+    },
+    {
+      "name": "USER/HAMCOLOCK/SMUGGLERS.BIN",
+      "url": "storage/SMUGGLERS.bin"
+    },
+    {
+      "name": "USER/HAMCOLOCK/TUNNELSNAKES.BIN",
+      "url": "storage/TUNNELSNAKES.bin"
+    },
+    {
+      "name": "USER/HAMCOLOCK/VANGRAFFS.BIN",
+      "url": "storage/VANGRAFFS.bin"
+    },
+    {
+      "name": "USER/HAMCOLOCK/VAULTTEC.BIN",
+      "url": "storage/VAULTTEC.bin"
+    },
+    {
+      "name": "USER/HAMCOLOCK/VIPERS.BIN",
+      "url": "storage/VIPERS.bin"
+    },
+    {
+      "name": "USER/HAMCOLOCK/WHITEGLOVE.BIN",
+      "url": "storage/WHITEGLOVE.bin"
+    },
+    {
+      "name": "USER/HAMCOLOCK/SERVICE.JS",
+      "url": "storage/SERVICE.ts"
+    }
+  ],
+  "storageOptional": [
+    {
+      "name": "USER_BOOT/HAMCOLOCK.js",
+      "url": "optional/BOOT.ts",
+      "label": "Optional startup script (requires compatible boot loader or CFW bridge)"
+    }
+  ]
+}
