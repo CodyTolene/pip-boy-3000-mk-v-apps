@@ -1,0 +1,31 @@
+{
+  "id": "armed",
+  "name": "ARMED",
+  "author": "@joemto20-tech",
+  "version": "1.0.0",
+  "description": "A fictional timed tile-routing puzzle for the Pip-Boy 3000 Mk V.",
+  "icon": "storage/ICON.png",
+  "previews": [
+    "previews/SETUP.png",
+    "previews/COUNTDOWN.png",
+    "previews/PUZZLE.png"
+  ],
+  "tags": "game,puzzle",
+  "type": "app",
+  "readme": "README.md",
+  "storage": [
+    {
+      "name": "USER/armed.js",
+      "url": "storage/APP.ts"
+    },
+    {
+      "name": "USER/ARMEDENCLAVEPROTOCOL/RENDER.BIN",
+      "url": "storage/RENDER.bin"
+    },
+    {
+      "name": "USER/ARMEDENCLAVEPROTOCOL/EMERGENCY.AVI",
+      "url": "storage/EMERGENCY.avi"
+    }
+  ],
+  "storageOptional": []
+}

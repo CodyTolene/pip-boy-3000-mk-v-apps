@@ -1,0 +1,5 @@
+1.0.0
+- Initial Mk V port of the fictional tile-routing game.
+- Full-color native renderer with optimized static scanlines and partial redraws.
+- Centered Enclave header, adjustable timer and directional wheel controls.
+- Optional personal intro with built-in fallback.
